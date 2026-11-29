@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>屏上那个数卡住了 — 涵哥（Alan）</title>
+<meta name="description" content="从 11 月 29 日 IT之家 酷态科 10 Ultra（AD1204U）补偿方案说起：协议芯片不响应、端口卡在 20V、屏显功率卡死而电压未归零、11 月 18 日 OTA 固件、18 个月退货与三个小礼品，以及带屏充电器的可信度问题。">
+<link rel="canonical" href="https://www.gulangma.com/notes/wattage-display-froze/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="屏上那个数卡住了 — 涵哥（Alan）">
+<meta property="og:description" content="从 11 月 29 日 IT之家 酷态科 10 Ultra（AD1204U）补偿方案说起：协议芯片不响应、端口卡在 20V、屏显功率卡死而电压未归零、11 月 18 日 OTA 固件、18 个月退货与三个小礼品，以及带屏充电器的可信度问题。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/wattage-display-froze-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/wattage-display-froze/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 11 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 11 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">The Wattage Froze<br>The Port Kept The Volts</span><span class="t-cn">屏上那个数卡住了<br>端口里的电压没跟着停</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 29 November IT Home published Cuktech's compensation plan for the 10 Ultra (AD1204U). It reads like a screen fault. It is a firmware fault — the screen is only the one part that told you.</span><span class="t-cn">11 月 29 日 IT之家 放出酷态科 10 Ultra（型号 AD1204U）的补偿方案。看着像屏坏了，其实是固件坏了 —— 屏只是那台机器上唯一一个会告诉你的零件。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-11-29 10:20:00</span><span class="t-cn">发布于 2026-11-29 10:20:00</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/wattage-display-froze-cover.webp" alt="A matte black GaN wall charger with two black USB-C cables on beige linen" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A black GaN charger and its two USB-C cables on beige linen</span><span class="t-cn">一台黑色氮化镓充电器，和它的两根 USB-C 线</span><span class="cover-time">封面 · Cover · 2026-11-29 10:20:00</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">11 月 29 日早上八点零四分，IT之家发了一条不长的稿子：《酷态科 10 Ultra 充电器存在低压设备损坏隐患，官方补偿方案公布》。型号写得很清楚，AD1204U。</p>
+<p class="story-lede">这个型号我留过意。10 Ultra 是酷态科那台 120W 的带屏充，3C1A 四个口，正面一块 1.57 英寸的 TFT，200×320，峰值亮度 700 nits，长按能把界面转 90 度，首发 219 元。我柜台上摆过一类的货，客人第一眼都是被那块屏吸过去的 —— 屏上有数字在跳，你会觉得这台机器「懂事」，它知道自己正在干什么。</p>
+<p class="dropcap">今天这条稿子里，最刺人的不是「隐患」两个字，是一句描述故障现象的话：充电头长时间通电后，会出现功率显示卡死、端口无输出但电压未归零。</p>
+<p>屏上写着零。端口里还有二十伏。</p>
+<p>这两句话如果分开看，都不严重。合在一起，就是一个人插上耳机，耳机没了。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>今天早上八点零四分，方案下来了</span></h2>
+<p>补偿分两条。第一条，支持 18 个月内退货退款。第二条，升级固件后可以继续使用，联系客服申请补偿，三个小礼品三选一，挂绳线、磁吸短线、20W 快充头。</p>
+<p>我把这两个数字看了两遍。</p>
+<p>18 个月。国内消费电子的保修默认是 12 个月，有些配件写 6 个月。一个充电头给到 18 个月，说明厂家自己知道这东西的潜伏期有多长。这不是大方，是算过的 —— 极低概率的故障，如果只在头三个月暴露，12 个月保修就够盖住；给 18 个月，等于承认「现在还没坏的用户，明年也可能坏」。</p>
+<p>三个小礼品也值得看。挂绳线、磁吸短线、20W 快充头 —— 三样都是他们自己在卖的东西，都是低单价、高毛利的小配件。这个补偿设计很实在：不发现金，不发券，用自家库存里的东西抵一次情绪。我在手机壳这行见过同样的做法，壳厂发错货，赔的往往是一条钢化膜或者一个挂绳，成本几块钱，客人反而觉得被认真对待了。</p>
+<p>但有一件事这次赔不了。已经烧坏的耳机、键盘、鼠标，不是三个小礼品能换回来的。IT之家 11 月 19 日那篇里写过酷态科的说法：对于已核实损失的用户，经完整售后流程已完成鉴定和理赔；但鉴于近期网络上出现大量设备损坏索赔主张，公司需要对送检设备逐一鉴定，以确认损坏与充电头故障之间的因果关系。</p>
+<p>「逐一鉴定」这四个字，是整件事里最贵的一句话。它意味着每一台被烧的设备，都要有人去证明「是这个充电头烧的」，而不是「你自己插错了」「你用了杂牌线」「你那个耳机本来就坏了」。举证这件事，落在谁头上，成本就落在谁头上。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>「协议芯片不响应」，翻译过来就是没人回话</span></h2>
+<p>官方给的技术描述是：产品在极低概率下会出现协议芯片不响应问题，导致为耳机、键盘、鼠标等低压设备充电时可能输出异常电压并造成损坏，修复固件已于 11 月 18 日通过 OTA 推送。</p>
+<p>「协议芯片不响应」这句话，翻译成日常的说法就是：没人回话。</p>
+<p>正常的充电是一次对话。插上之后，充电头先开口，报出自己能给几档电压；设备回一句「我要 5V」或者「我要 9V」；充电头再把端口调到那一档。耳机基本只要 5V，手机多数要 9V，笔记本要 20V 甚至 28V。这套流程行业里叫握手，握手完成了才通电。</p>
+<p>协议芯片卡在「不响应」的状态，等于这场对话没人接。端口不知道该给多少，就可能停在最高那一档 —— 20V —— 然后照常供电。IT之家 11 月 19 日的稿子把这条机理写得很直白：当协议芯片因固件缺陷卡在不响应状态时，端口可能未经协商即维持最高 20V 的输出。</p>
+<p>那为什么屏幕上的功率是零？</p>
+<p>因为「端口无输出」和「电压未归零」是两件不同的事。端口没有电流通过，功率自然是零，屏如实显示零。可电压还挂在那里，像一根没关的水管，管子口没有水流出来，压力一直在。你把一个只按 5V 设计的东西接上去，它就成了那个出水口。</p>
+<figure class="story-figure"><img src="/assets-founder/wattage-display-froze-scene1.webp" alt="一台黑色氮化镓充电器，旁边盘着一圈黑色编织充电线" loading="eager"><figcaption><span class="t-en">A black GaN charger with a neatly coiled black braided cable</span><span class="t-cn">一台黑色氮化镓充电器，旁边盘着一圈黑色编织充电线</span></figcaption></figure>
+<p>差评君那篇援引行业信源的说法，把根源指向充电头内 MCU 的固件 bug，故障案例最早可追溯到 2026 年 1 月。酷态科对这条的回应是：首个经确认的用户受损案例发生于 2026 年 6 月，而非 1 月；由于初期反馈样本极少，项目组无法有效复现故障，直至近期才成功定位问题逻辑，客观上延缓了固件修复的进度。</p>
+<p>这段话我信一半。信的是「无法复现」这四个字 —— 做过硬件的人都知道，极低概率的 bug 最难修，不是因为难改，是因为工程师手上没有一块能稳定重现的板子。你不信的是「6 月」这个起点：NGA 等论坛的讨论里，有用户认为类似故障在 2024 年底就已经零星出现。零星这两个字，既是「早就有」，也是「少到没人当回事」。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>五伏的耳机，撞上二十伏的端口</span></h2>
+<p>耳机、键盘、鼠标这一类东西，是充电生态里最没有防备的一群。</p>
+<p>它们大多连 PD 都不支持，插上去就是老老实实吃 5V。它们的输入端整个电路都是围绕 5V 设计的：多出来的十几伏没有地方去，先倒下的通常是输入端的电容和充电管理芯片，然后整台设备就不开机了。这类损坏有个特点 —— 外壳完好，看不出任何痕迹，你只会觉得「它突然就不亮了」。</p>
+<p>而手机、笔记本不一样。它们本来就要吃 20V，端口上挂着 20V 对它们是正常工作电压。所以酷态科强调：常规耐压 20V 及以上的设备（如手机、笔记本电脑）不受此次 bug 影响，没有设备损毁风险。</p>
+<p>这句话在电路上讲得通。但它和用户的体验对不上。IT之家两篇稿子都提到了同一个案例：小红书用户反馈其 10 Ultra 先后烧坏了 iPhone 16 Pro 的电源芯片和 Switch 2，相关帖子的互动量达到十余万级别。iPhone 16 Pro 和 Switch 2 都不是 5V 设备。</p>
+<p>我不替任何一方下结论。官方口径限定在低压设备，用户报的范围里有手机和游戏机，这两个范围不是同一个范围 —— 这句话本身值得记一笔。大概率这是因为「20V 耐压」讲的是整机，而电源芯片那一颗器件在异常状态下承受的可能不只是稳态 20V，还有切换瞬间的过冲；也大概率只是用户把别的故障归到了充电头上。两种可能都存在，我没有仪器，不装懂。</p>
+<p>我能确定的只有一件事：低压设备这一头，风险是真实存在的，而且是最容易被忽略的那一头。你花两千块买耳机，会研究它的降噪和延迟，不会去翻它输入端能扛多少伏。这个参数从来不在包装上。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>屏是唯一一个会汇报的零件，所以它卡住的时候最像谎话</span></h2>
+<p>写到这儿，我想说点跟屏有关的事，因为这件事真正的教训不在电压，在「你怎么知道」。</p>
+<p>一块屏把机器内部的状态，变成了你看得见的东西。看得见，就有信任。你插上笔记本，屏上跳到 100W，你会点头；你插上耳机，屏上跳到 3W，你也会点头。这块屏成了你和这台机器之间唯一的对话窗口。</p>
+<p>问题是，屏和电压是两条独立的链。屏由 MCU 驱动，走的是显示那一路；端口电压由协议芯片、VBUS 开关管和二次降压电路控制，走的是供电那一路。这两条链共享一个大脑，但不共享同一条命。屏死了，电压不一定死；电压死了，屏有可能还亮着，还亮得很正常。</p>
+<p>这就是带屏充电器的结构性风险：它给了你一个读数，却没给你验证这个读数的手段。你的手机上有电量百分比，你还能看电池图标、看掉电速度、看充电曲线；充电器上那块屏，你没有任何第二个来源可以对照。它说 0W，你只能信；它说 140W，你也只能信。</p>
+<p>我在手机壳这行待久了，对这件事有一种本能的敏感。手机壳上没有仪表，所以壳厂从来不需要为「显示错误」负责 —— 壳的承诺只有三条：合得上、摔不坏、不发黄，全是能用手验证的。一旦在壳上加了灯、加了电量显示、加了按键，责任边界立刻就变了。你卖的就不再是一块塑料，而是一个「会说话」的物件。会说话的东西，说错话是要赔的。</p>
+<p>大概率，带屏充电器接下来会走一条回头路：屏上那些精细的读数会慢慢退成状态提示。成立条件是，再出现两三次「屏上数字和实际不符」的公开案例 —— 不需要是烧设备这么大的事，只要读数错了，信任就断了。反向信号也很清楚：如果明年各家新品反而把屏做得更大、读数更细，甚至加上实时的电压电流曲线，那说明厂商判断用户要的是数据密度，不是安全提示，我这个判断就错了。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>固件成了充电器的新零件，售后成本要重新算</span></h2>
+<p>把三段时间排在一起，这件事的形状就出来了。</p>
+<p>11 月 18 日，修复固件通过 OTA 推送。11 月 19 日，官方公开确认存在低压设备损坏隐患。11 月 29 日，补偿方案公布。前后 11 天。</p>
+<p>这 11 天里发生了一件以前不会发生的事：一个充电头，被远程改好了。</p>
+<p>传统的充电头坏了就是坏了。它没有中间状态，要么通电要么不通电，你要么用要么换。现在多了一种状态 —— 你的头没坏，屏还亮着，口还能充，但它需要你去升个固件，而且升固件的方式是用手机 App 通过蓝牙连上去。IT之家 11 月 19 日那篇里，官方的建议原话是：尽快通过米家 App 以蓝牙方式连接充电头，将固件升级至修复版本。</p>
+<p>这句话对渠道是个麻烦。我在柜台后面站过，知道售后最怕的不是坏货，是「说不清」。客人拿一个头回来说「它把我耳机烧了」，你要怎么判断？以前的办法是当场试充、看输出电压，试不出来就是「没坏，您再用用」。现在你得先问一句「您固件升了吗」。这句话一旦进了售后流程，检测成本、沟通成本、责任鉴定的成本，全都上来了。</p>
+<p>大概率，18 个月退货会变成带屏品类的标准动作。成立条件是，带屏充电器的出货量继续往上走，而固件 bug 又没法靠产线老化完全覆盖 —— 老化台跑的是硬件在标准工况下的表现，测不出「连续通电三十天后某个状态机卡住」这种时序问题。反向信号是：如果下一代产品把自检和回滚做进硬件，比如加一颗独立的看门狗芯片、把固件做双分区，故障窗口被压到接近零，那 18 个月这个数字就不必给了。</p>
+<figure class="story-figure"><img src="/assets-founder/wattage-display-froze-scene2.webp" alt="三个大小不同的黑色充电器在浅色木桌上一字排开" loading="eager"><figcaption><span class="t-en">Three black chargers of different sizes in a row on a light wooden desk</span><span class="t-cn">三个大小不同的黑色充电器在浅色木桌上一字排开</span></figcaption></figure>
+<p>还有一条我盯着的信号。差评君那篇里提到，另有某厂商的充电头使用了同款 MCU，也存在发生类似故障的概率，但截至目前尚未收到该厂商产品的用户受损报告。这句话是整件事的引线。如果那家也出报告，问题就从「一个品牌的固件」变成「一颗器件的通用缺陷」，性质完全不同 —— 那时候谈的就不是补偿方案，是器件级的排查。反过来，如果半年过去那边一直安静，说明问题确实出在酷态科自己的固件逻辑上，跟 MCU 无关，这一页就能翻过去。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我敢押的几句，和什么算我错</span></h2>
+<p>第一句，大概率，这一轮之后「屏显功率」这个卖点会降级。厂商会继续做屏，但重点从「我能显示多少个数」转到「我能告诉你哪里不对」。成立条件是，用户开始把屏当仪表而不是当装饰。反向信号是明年一季度新品发布会 —— 如果台上还在比谁的屏分辨率高、谁的界面能换主题，说明这个判断没成立。</p>
+<p>第二句，大概率不会出现带屏充电器的集体召回。成立条件是，故障能被固件覆盖，且受影响的范围能按批次划清。反向信号是上面那条：同款 MCU 的其他品牌出现受损报告。那一天来了，我的判断就错。</p>
+<p>第三句，大概率，低压设备这个坑会被写进产品说明书。以后带屏、带多口、带私有协议的大功率充，会在包装或 App 里加一句「为耳机、手表等小功率设备充电前请确认端口状态」。成立条件是这次事件被行业当成案例消化掉。反向信号是明年同类产品一个字的提醒都不加 —— 那说明大家还是把它当成一次偶然。</p>
+<p>第四句，我押屏不会消失。一块 1.57 英寸的 TFT 在这类产品的物料成本里占比很小，它带来的「懂事感」却很大，这是最划算的一笔钱。成立条件是多口大功率这个方向不变。反向信号是价格带整体下移 —— 如果不带屏的 65W 回到百元内成为主力，带屏款退到小众，那屏就只是这一轮过渡期的装饰。</p>
+<p>我 16 岁，做的是配件这门生意。屏是我见过最好卖的零件 —— 它不需要解释，亮起来就有人掏钱。这半年我慢慢明白另一件事：屏也是最难负责的零件。它亮着的时候替你说话，它卡住的时候，说的每一句都是谎话，而你还得替它赔。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
