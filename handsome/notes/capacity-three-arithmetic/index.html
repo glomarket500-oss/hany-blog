@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大容量充电宝的三道算术题 — 涵哥（Alan）</title>
+<meta name="description" content="2026 年 11 月 29 日品胜召回 11860 个充电宝、荣耀 Life 20000mAh 卖到 144 元。从盒上标称 mAh、民航 100Wh 天花板、到 5V 口实际输出 mAh，讲清大容量充电宝真正在算的三道题。">
+<link rel="canonical" href="https://www.gulangma.com/notes/capacity-three-arithmetic/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="大容量充电宝的三道算术题 — 涵哥（Alan）">
+<meta property="og:description" content="2026 年 11 月 29 日品胜召回 11860 个充电宝、荣耀 Life 20000mAh 卖到 144 元。从盒上标称 mAh、民航 100Wh 天花板、到 5V 口实际输出 mAh，讲清大容量充电宝真正在算的三道题。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/capacity-three-arithmetic-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/capacity-three-arithmetic/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 11 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 11 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">The Three Arithmetic Questions of a Big Capacity Bank</span><span class="t-cn">大容量充电宝的三道算术题</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 29 November Pisen recalled 11,860 power banks over overheating, and the same day IT Home listed the Honore Life 20000mAh at a subsidised price. Behind both stories sits the arithmetic a big-capacity bank actually performs: the mAh on the box, the Wh that fits in the cabin, and the mAh that comes out at 5V.</span><span class="t-cn">11 月 29 日，品胜召回 11860 个充电宝；同一天，荣耀 Life 20000mAh 在政府补贴下卖到 144 元。两件事背后，是同一道大容量充电宝真正在算的账：盒子上那个 mAh、机舱里那个 Wh、还有 5V 口上真正出来的那个 mAh。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-11-29 18:05:33</span><span class="t-cn">发布于 2026-11-29 18:05:33</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/capacity-three-arithmetic-cover.webp" alt="A large matte dark grey power bank on beige linen with a coiled black cable beside it" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">Cover · 2026-11-29 18:05:33</span><span class="t-cn">封面 · Cover · 2026-11-29 18:05:33</span><span class="cover-time">封面 · Cover · 2026-11-29 18:05:33</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">11 月 29 日上午十点四十八分，IT之家发了一条：品胜主动召回 6 款移动电源，一共 11860 个，2025 年 5 月 1 日到 2026 年 7 月 31 日生产的那批，原因写的是「设计裕度不足、生产制造偏差」，极少数会过热。到下午两点二十七分央视跟进，下午三点二十九分凤凰网也发了，三家的数字对得上：六款，11860 个。</p>
+<p class="story-lede">同一天下午，IT之家还推了一条好价：荣耀 Life 自带线充电宝 20000mAh，日常 198 元，政府补贴后 144 元就能拿，330 克。</p>
+<p class="dropcap">一个召回，一个促销，放在同一天，看起来没关系。我在柜台边上把这两条都看完，心里冒出来的是同一组问题：一台大容量充电宝，盒子上印的那个 mAh，跟机舱里算的那个 Wh，跟 5V 口上真正出来的那个 mAh，为什么是三个数？</p>
+<p>我做手机壳，也管过充电宝的货。这三道算术题，是我这几年在柜台上跟客人解释最多次的东西。今天趁着这个召回的日子，我想把它从头到尾算一遍。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>第一道题：盒子上那个 mAh 是谁的容量</span></h2>
+<p>先看召回本身。品胜这次召回的六款里，TP-D133 一个批次就 3175 个，KC-DY08 一个批次 3965 个，加起来占了大头。处理方式写得干脆：广东就近地区快递上门取件，偏远地区指导无害化处理，全部全额退款，零花费零退费。</p>
+<p>我盯着「零花费零退费」看了两遍。这三个字是厂家自己掏钱的另一种写法：退货是一对一，用户不满意退一台，成本算得清；召回是一对多，厂家主动把一整批叫回来，钱先付，收益那栏写的是「没有出事」。</p>
+<p>然后我翻回九月那一次。今年 9 月 8 日，品胜已经召回过一次，当时点名的是 TP-D114、TP-D133 两款，公开说法是电芯来料、保护电路及生产工艺三方面的问题。三个月不到，同一批型号又出现在名单里。这说明什么？说明这两款机器的毛病不是单点，是整条链上「留的余度不够」——第一次修了它觉得修好了的地方，第二次又漏了别处。</p>
+<p>这里有个客人最常问的问题：为什么 20000mAh 的充电宝，给一台 5000mAh 的手机充，充不满四次？</p>
+<p>因为盒子上那个「20000mAh」是电芯的容量，不是它能喂给手机的量。电芯标称是按 3.7V 算的，手机电池也是 3.7V 体系，听起来应该差不多。但中间隔着一层升压：电芯 3.7V 要升到 5V 才能从 USB 口出去，这层升压有转换效率，好的机器八九成，差的只有六成多。再扣掉机器自己待机、显示、保护电路吃的电，一台标称 20000mAh 的机器，5V 口真正能放出来的，普遍在 12000 到 14000mAh 之间。</p>
+<p>换句话说，客人拿回家的是「一台标称 20000mAh 的机器」，但真正在给手机续命的是「一台额定 13000mAh 上下的机器」。这两个数，盒子上通常只印一个。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>第二道题：机舱里那个 Wh，是另一套算法</span></h2>
+<p>第一道题是电芯对输出。第二道题是产品对行李舱，用的是完全不同的单位：Wh，瓦时。</p>
+<p>民航的规矩我很熟，因为做贸易的人一年飞几十趟。充电宝额定能量不超过 100Wh 的，随身带，不用申报；超过 100Wh 但不超过 160Wh 的，要航空公司批准，每人限带两块；超过 160Wh，禁止。飞行全程不许用充电宝给设备充电。</p>
+<p>把 mAh 换成 Wh，有个固定公式：Wh = mAh × 电压 ÷ 1000。电芯标称电压按 3.7V 算。</p>
+<p>我算过很多遍，背都背下来了：10000mAh 是 37Wh；20000mAh 是 74Wh；25000mAh 是 92.5Wh；26000mAh 是 96.2Wh；26800mAh 是 99.2Wh；30000mAh 是 111Wh；40000mAh 是 148Wh。</p>
+<p>所以那个「20000mAh 随便带」的说法，其实是对的——74Wh 离 100Wh 的红线还远，安检基本不看你。但「30000mAh 也能带」就要打个问号了：111Wh 落在 100 到 160 之间，要航司批准，而且每人最多两块。至于「40000mAh 差旅神器」，148Wh，得先过航司那一关，很多柜台直接告诉你不行。</p>
+<p>这里有个坑，我在柜台上踩过不止一次：很多人以为「30000mAh 是 20000mAh 的一点五倍，那 Wh 也是一点五倍」。不是的。Wh 是线性翻的，20000mAh 是 74Wh，30000mAh 是 111Wh，40000mAh 是 148Wh——容量翻倍，Wh 跟着翻倍，所以「30000mAh 差旅够用、40000mAh 也差不多」这个直觉，在机场安检那里是错的，因为 40000mAh 已经越过了那道 160Wh 的线。</p>
+<figure class="story-figure"><img src="/assets-founder/capacity-three-arithmetic-scene1.webp" alt="一块黑色充电宝立在浅木色桌面上，一根线从它侧边接出去" loading="eager"><figcaption><span class="t-en">A black power bank standing on a light wooden desk with one cable running out</span><span class="t-cn">一块黑色充电宝立在浅木色桌面上，一根线从它侧边接出去</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">03</span><span>第三道题：5V 口出来的 mAh，才是你真正买到的</span></h2>
+<p>第一题讲电芯对输出，第二题讲产品对机舱，第三题最实在：你到底买到了多少。</p>
+<p>我在 01 里说了，标称 20000mAh 的机器，5V 口实际放出来 12000 到 14000mAh。这个数不叫标称容量，叫额定容量，是产品在 5V 输出条件下能放出的电量。新国标 GB 47372-2026 把「额定容量」从可标可不标，改成了必须标，而且是按 5V 实际输出算的。</p>
+<p>为什么这件事这么重要？因为 2022 年那次国家监督抽查，108 批次里 27 批次不合格，不合格率 25%，其中 9 批次就是常温下有效输出容量不合格。最严重的一台，标称额定容量 4000mAh，实测只有 2160mAh，一半多一点。</p>
+<p>一半多一点是什么概念？你买一台标称「能充一台 4000mAh 手机一次半」的机器，实际只能充一半。那不是虚标，那是明着抢。</p>
+<p>质检院的人当时点破了一件事：很多厂家标的不叫额定容量，叫「容量」或者「电池容量」，这两个词指的是电芯那部分，不是机器能放出来的部分。如果标的是电池容量，那输出容量肯定达不到标称——因为升压损耗、待机损耗、发热损耗，全是真实存在的，没有哪台机器能把自己吃进的电，一分不差地全吐出来。</p>
+<p>所以新国标把「额定容量」顶到包装正面，等于告诉厂家：你标多少，就得放出多少，放不出来就是你的事。这是大容量充电宝这条线上，这几年最实的一条规则。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>三道题怎么连起来看：一台 20000mAh 的完整账</span></h2>
+<p>把三道题拼起来，一台标称 20000mAh 的机器，它的完整账是这样的：</p>
+<p>- 电芯标称：20000mAh，按 3.7V 算，74Wh。- 5V 口额定输出：按 65% 到 70% 的转换效率，约 13000mAh，也就是约 65Wh 能真正给到设备。- 机舱判定：74Wh 在 100Wh 以内，随身带，不用申报，每人限两块。</p>
+<p>所以那台荣耀 Life 20000mAh，144 元，330 克，它的卖点从来不是「20000」，而是「13000 上下 + 74Wh 随便带」。你拿着它过安检不用申报，登机后插上手机能充个两次半，这才是它真实的画像。</p>
+<p>我去年在柜台上跟一个常飞深圳的客人讲过这笔账。他当时指着一台 30000mAh 的问我能不能带，我说能，但要航司批，而且你只有两块的名额。他说那我不如带两台 20000mAh。我说对，两台 74Wh 加起来 148Wh，比一台 30000mAh 的 111Wh 还多，而且两台都不用申报，随便带。他想了想，买了三台 20000mAh。</p>
+<p>那个场景我记到现在，因为它把三道题一次讲完了：mAh 是电芯的，Wh 是机舱的，两台 74Wh 加起来 148Wh，比一台 111Wh 的 30000mAh 更自由。</p>
+<figure class="story-figure"><img src="/assets-founder/capacity-three-arithmetic-scene2.webp" alt="一排竖起来的圆柱形电芯，顶端是正极" loading="eager"><figcaption><span class="t-en">A row of cylindrical battery cells standing upright, positive terminals on top</span><span class="t-cn">一排竖起来的圆柱形电芯，顶端是正极</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">05</span><span>召回与促销同一天：行业在换挡</span></h2>
+<p>11 月 29 日这两条消息摆在一起，我看到的不是巧合，是换挡。</p>
+<p>一边是品胜的召回：六款、11860 个，从「设计裕度不足」这个角度切入，等于行业自己承认，过去几年大容量充电宝最缺的，不是容量，是余度。容量往上顶，余度就得往下降，这个交换在 20000mAh 以上尤其明显——电芯压实密度上去、充电截止电压上去，电解液氧化副反应加快，产气和界面劣化跟着来，这些都是「多出来的容量」的真实代价。</p>
+<p>另一边是荣耀 Life 20000mAh 卖到 144 元：一台 330 克、22.5W、带数显屏和自带线的机器，政府补贴后一百四十四块。这个价格放在两年前是 20000mAh 的底线价，今天已经是主流价的六折。大容量充电宝的零售价，正在被补贴和规模一起往下拽。</p>
+<p>两件事连起来，我的判断是：大概率这一轮之后，20000mAh 以上这条线的竞争，会从「谁标得高」转向「谁标得真」。成立条件很直白：召回一次的下架损失、退款、运费加信誉折损，要大过「多标五千毫安时」带来的那点溢价；同时新国标把额定容量顶成强制标注，让「标得真」从口号变成合规成本。反向信号也直白：如果明年一季度电商上还有大量只标「电池容量」、不标额定容量的 30000mAh 机器在卖，价格还一路往下走，说明市场仍在奖励虚标，那我这句话就得收回去。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我给自己留的那条规则</span></h2>
+<p>最后说点自己的。</p>
+<p>我现在管充电宝的货，进 20000mAh 以上的大容量，第一件事不是看标称容量，是看三行字：电芯标称多少、额定容量多少、Wh 多少。三行齐的，我才进；只标一行「20000mAh」的，我连价格都不看。</p>
+<p>这个习惯是被 2022 年那次国抽打出来的。25% 的不合格率，9 批次容量虚标，那之后我进货单上就多了一栏：额定容量 / 标称容量，这个比值低于 0.6 的，一律不进。</p>
+<p>比值 0.6 是个经验数，不是国标。国标里没有这一条，它是我自己拿尺子量的——因为我见过太多标称 20000mAh、实际连 11000 都放不出来的机器，而好的机器能做到 0.68 甚至 0.7。差的那 0.08，就是厂家把余度吃干净、把虚标写进包装的那部分。</p>
+<p>今天这 11860 个召回，我把它当成一次提醒：大容量充电宝的账，从来不是一道题。盒子上那个 mAh 是给货架看的，机舱里那个 Wh 是给安检看的，5V 口那个 mAh 才是给你手机看的。三道题，一道都不能只看前面那个数。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
