@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>65W 充电头的热：终于量到接头这一端 — 涵哥（Alan）</title>
+<meta name="description" content="2026 年 11 月 30 日 Real Sound Tech 报道 Elecom GaN Core 65W 充电器。涵哥从接头温升保护、线缆接触电阻、低发热设计与四年保修看高功率充电器的安全边界。">
+<link rel="canonical" href="https://www.gulangma.com/notes/gan-core-connector-heat/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="65W 充电头的热：终于量到接头这一端 — 涵哥（Alan）">
+<meta property="og:description" content="2026 年 11 月 30 日 Real Sound Tech 报道 Elecom GaN Core 65W 充电器。涵哥从接头温升保护、线缆接触电阻、低发热设计与四年保修看高功率充电器的安全边界。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/gan-core-connector-heat-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/gan-core-connector-heat/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero essay">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 11 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 11 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">The Heat at the Connector<br>A 65W Charger Has a New Boundary</span><span class="t-cn">65W 充电头的热<br>终于量到接头这一端</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 30 November, Real Sound Tech covered Elecom's GaN Core 65W charger. The interesting change is not another wattage race; it is a protection boundary moved to the connector.</span><span class="t-cn">11 月 30 日，Real Sound Tech 报道了 Elecom 的 GaN Core 65W 充电器。值得看的不是又多一个瓦数，而是温度保护终于伸到了接头这一端。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-11-30 10:11:46</span><span class="t-cn">发布于 2026-11-30 10:11:46</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/gan-core-connector-heat-cover.webp" alt="A black charger and black braided cable on pale fabric" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A black charger and a braided cable on pale fabric</span><span class="t-cn">浅色布面上的黑色充电器和编织线</span><span class="cover-time">封面 · Cover · 2026-11-30 10:11:46</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">11 月 30 日，Real Sound Tech 报道了 Elecom 与日本电源技术厂商合作开发的 GaN Core 65W 充电器，型号 ACDC-PD13365BK。报道写到，它在温度管理之外增加了一个很具体的动作：如果连接器部位检测到异常温度，就停止输出。它不是今天才宣布的新品——Elecom 的官方新闻稿日期是 11 月 25 日；今天这篇报道，让我重新注意到一个以前常被机身温度盖过去的地方：USB-C 接头。</p>
+<p class="story-lede">做配件生意的人，常把温度想成充电头外壳上的一片热。手摸上去烫不烫，似乎就是产品安全不安全的答案。但电从墙上插脚进来，经过内部转换，再从接口和线材出去，真正的发热并不只在一个位置。插头、变压器、开关器件、输出口、线材接触点，各有各的损耗和温升。你摸外壳觉得还好，不代表连接处没有局部热点；屏幕报一个整机温度，也不必然等于它测到了插头里面。</p>
+<p class="dropcap">Elecom 对这款产品的公开规格是最大输出 65W、单 USB-C 口，支持 USB PD、AVS 与 PPS；标称尺寸约 41.1×36×40 毫米、重量约 93 克，并提供四年保修。11 月 25 日的官方稿还说明，比较测试是在周围温度 25℃、65W 连续通电两小时后进行。这个条件比一句「低发热」更有用，因为它告诉我：讨论温度，必须连同环境、负载和持续时间一起说。厂商公布的产品数据是厂商口径，不是我亲手复测的结论，我不会把它写成自己的实测。</p>
+<figure class="story-figure"><img src="/assets-founder/gan-core-connector-heat-scene2.webp" alt="浅色布面上的黑色充电器和编织线" loading="eager"><figcaption><span class="t-en">A black charger and braided cable on pale fabric</span><span class="t-cn">浅色布面上的黑色充电器和编织线</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">01</span><span>今天这条消息，真正新在哪儿</span></h2>
+<p>Real Sound Tech 在 11 月 30 日 10:40 发布的报道，重点写了 GaN Core、低发热、65W 持续输出，以及「Thermal Protection Plus」会监测连接器部位异常温度并停止输出。这里要分清两个层次：11 月 25 日是厂商发布信息的日期，11 月 30 日是媒体这篇报道的日期。把它们混在一起，就会把一条补充报道误写成「今天刚发布」。</p>
+<p>我更关心的不是某颗 IC 的名字，而是保护边界从机身内部往外挪了一步。传统的温控常围绕内部关键器件或机壳温度做判断；现在厂商明确把连接器温度列为可能触发停机的条件。这个变化不等于整条线都被测温，也不等于任何过热风险从此消失，但它承认了接口接触处也是电源系统的一部分，不应只把责任放在充电头里面。</p>
+<p>新闻里提到的是接头异常温度检测，并没有说它会显示每个接口的实时温度，也没有公布该传感器的位置、触发阈值和故障测试报告。我把这几个未知点单独记下来。产品介绍能告诉消费者设计方向，真正能比较不同产品的，还需要明确的测试条件和检测覆盖范围。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>热不是一团，它沿着电流走</span></h2>
+<p>电源转换时，损耗会变成热；导体和接触点也会因电阻而发热。尤其在电流较大的情况下，连接质量、线材规格、插头与插座的贴合、反复插拔造成的磨损，都可能改变局部温度。这里说的是一般电气原理，不是这台产品发生过故障，更不是说某个具体接头已经有问题。</p>
+<p>我以前看充电器选品表，第一眼常先找功率、口数、协议，再看尺寸和价格。接头过温保护提醒我还要补问一句：异常温度在哪里被检测？如果只测主板上的一个点，线缆端的接触问题由谁发现？如果测到了，设备是降功率、提醒用户，还是立即断开？不同策略都可能有合理设计，但不说明白，消费者只能把「有温控」当成一张模糊的安全标签。</p>
+<p>65W 也不是小到可以不管热。轻薄本可能长时间保持较高负载，手机则会随电量和温度改变充电功率。一颗充电器在空载、给手机短时补电、给电脑连续满载时，是三种不同工况。厂商公布的两小时连续通电条件值得注意，但我仍想知道：测试用的线材是什么规格，接头是否经历插拔老化，异常温度点具体在哪，是否覆盖不同环境温度。这些信息决定「连续输出」的边界，而不是包装上的一个最大瓦数。</p>
+<figure class="story-figure"><img src="/assets-founder/gan-core-connector-heat-scene1.webp" alt="USB-C 接头与后方虚化的黑色充电器" loading="eager"><figcaption><span class="t-en">A USB-C connector with a black charger softly out of focus behind it</span><span class="t-cn">USB-C 接头与后方虚化的黑色充电器</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">03</span><span>小型化之后，热设计不能只看外壳</span></h2>
+<p>GaN 的价值之一，是帮助电源设计在体积、效率和开关频率之间找到新的空间；但器件变小，不会让热凭空消失。电路效率、元件布局、铜箔散热、绝缘距离和外壳结构仍然要一起解决。Elecom 新闻稿称，GaN Core 配合周边电路简化和较低的基板部件密度，实现了更小的尺寸，并以一般 65W 级产品为比较对象，宣称重量约减 40%、尺寸约减 50%。这是品牌发布的比较口径，不能直接推导成所有同功率产品都能有同样差异。</p>
+<p>小型化有个容易被忽略的代价：外壳表面积变小后，热量向外扩散的路径也会变化。设计者必须在效率、元件间距、散热和绝缘要求之间取舍。单纯缩小外壳，并不能保证温度更低；反过来，某个部位摸起来更热，也不自动等于设计不合格。关键是内部元件和接触点是否在各自规定范围内，保护动作是否可靠，持续工作时有没有不该出现的降额或失效。</p>
+<p>Elecom 说这款产品在 65W 稳定输出方面经过测试，并提供四年保修。保修期是厂商对售后责任的承诺，不是寿命保证，更不能替代温升、耐久和异常工况测试。我会把它当成一个值得观察的信号：厂商愿意把质保拉长，说明它想让低发热设计和长期使用成为卖点；但最终还得看上市后的故障处理、退换规则是否清楚，不能光看数字就认定产品一定更耐用。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>保护动作要说清楚，不能只说「智能」</span></h2>
+<p>连接器异常温度检测听起来直接，真正落地还要回答几个工程问题。传感器靠近哪一端？温度达到什么条件时触发？受到短时热冲击会不会误停？拔掉重插后是否自动恢复？用户能不能知道停机原因？厂商公开材料目前说明了检测异常温度并停止输出，但没有披露全部阈值和算法细节。资料没公开的部分，我不替厂商补写。</p>
+<p>这也是我看带屏充电头时学到的教训。屏幕可以把功率、温度或协议显示出来，但显示并不等于保护；保护也不一定要靠屏幕才能实现。一个没有屏的充电头，只要检测和断电链路设计可靠，仍然可以保护设备；一个带屏的产品，如果测量点不覆盖真正的风险位置，读数再好看也不能保证接头安全。</p>
+<p>我倾向判断，未来 60W 到 140W 的便携充电器，大概率会把接口温度、线缆识别或异常停机纳入卖点，而不只比外壳有多小。成立条件是持续高功率使用越来越常见，且品牌愿意公布更细的保护说明。反向信号是接下来一年新品仍只写「多重温控」，既不讲检测位置，也不讲触发后动作；若市场买家完全不为更清晰的保护说明买单，厂商就没有动力把这个细节讲透，我这个判断便站不住。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>四年保修背后，是渠道售后的一道题</span></h2>
+<p>我在柜台听客户挑充电器，常见的问题很生活化：能不能给电脑充？插着一晚上会不会热？出差能不能带？坏了找谁？这些问题背后不是缺一个更大的瓦数，而是担心日常使用时出故障，最后没人认账。</p>
+<p>四年保修如果能在全国渠道一致执行，确实会降低买家对长期使用的顾虑。但渠道要把几件事讲明白：保修从购买还是生产日期起算；线材、接口损坏是否属于保修范围；出现过温停机后如何检测；产品需要寄回时运费由谁承担；海外旅行时能否使用。官方资料标明这款型号面向日本国内使用，插头结构和销售渠道都不该被我扩写成全球通用。对做跨境生意的人，这种地区限制尤其要在商品页前面说清楚，不能等买家收到货才发现不能直接使用。</p>
+<p>我的判断是，四年保修大概率会成为中高价位电源配件的区分项，但不会一夜之间变成全行业标准。成立条件是品牌售后体系能承受更长的责任期，且消费者真的把维修便利看得比最低价格重要。反向信号是品牌只在发布期强调长保修，客服和渠道却说不清跨地区维修、配件损坏和换新流程；如果执行成本让大多数厂商不愿跟进，保修年限就只会留在少数产品的宣传页上。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我押注的是「测到哪里」，不是「温度越低越好」</span></h2>
+<p>我不敢仅凭一篇新品报道判断 GaN Core 会改变整个充电头市场，也不会把厂商宣称的尺寸、重量和稳定输出当作独立实验室结论。但我愿意押一件具体的事：大功率充电器的安全沟通，大概率会从「有温控」走向「监测哪个位置、遇到异常怎么做」。成立条件是媒体拆解、认证测试和用户反馈持续追问连接器与线材端的温升。反向信号是未来新品参数页依旧不公布检测点和保护动作，而且用户只按最大功率与促销价下单；那说明市场还没有为透明的安全信息付费。</p>
+<p>另一条判断是，低发热不会让产品永远保持满功率。环境温度、设备需求、线材能力和充电器自身保护都会影响输出，任何宣传都不能把具体工作条件抹掉。若未来第三方在统一环境与负载下重复测试，发现这类设计能稳定减少温升、同时没有异常降额，那我会更愿意相信它的持续输出优势；若测量结果差异很大，或接头保护在实际插拔磨损后不够稳定，我就会把它当成一个还没证明成熟的功能，而不是安全结论。</p>
+<p>今天这条报道让我把选充电头的次序调了一下：先问它怎样处理异常，再问它能给多少瓦；先问温度在哪儿测，再看屏幕显示多少。GaN、PD、AVS、PPS 都是实现供电的工具，最终要落到一个普通人看得懂的动作上——当插头、接口或内部真的不对劲时，它能不能及时停下来，并把原因说清楚。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
