@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>显卡厂做了一个 100W 充电器——七彩虹悄悄切入快充赛道 — 涵哥（Alan）</title>
+<meta name="description" content="12 月 1 日充电头网报道七彩虹 iGame 灵印 S103：100W 2C1A 氮化镓旅行充电器，PD 3.2 AVS 动态调压，南芯新一代氮化镓合封芯片，PFC 有源功率因数校正，整机一体灌封。涵哥从 PC 硬件厂跨界快充、AVS 自适应电压、UFCS 融合快充行业标准与 100W 三口的真实分工讲起。">
+<link rel="canonical" href="https://www.gulangma.com/notes/charger-1202-color-screen-race/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="显卡厂做了一个 100W 充电器——七彩虹悄悄切入快充赛道 — 涵哥（Alan）">
+<meta property="og:description" content="12 月 1 日充电头网报道七彩虹 iGame 灵印 S103：100W 2C1A 氮化镓旅行充电器，PD 3.2 AVS 动态调压，南芯新一代氮化镓合封芯片，PFC 有源功率因数校正，整机一体灌封。涵哥从 PC 硬件厂跨界快充、AVS 自适应电压、UFCS 融合快充行业标准与 100W 三口的真实分工讲起。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/charger-1202-color-screen-race-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/charger-1202-color-screen-race/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">A GPU Maker Ships a 100W Charger<br>Colorful's Quiet Move Into Fast Charging</span><span class="t-cn">显卡厂做了一个 100W 充电器<br>七彩虹悄悄切入快充赛道</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 1 December, Chongdiantou reported Colorful's iGame Lingyin S103 — a 100W 2C1A GaN travel charger with PD 3.2 AVS. A PC hardware house crossing into chargers is a bigger signal than the wattage.</span><span class="t-cn">12 月 1 日，充电头网报道了七彩虹 iGame 灵印 S103——一台 100W 2C1A 氮化镓旅行充电器，带 PD 3.2 AVS。比瓦数更值得看的，是 PC 硬件厂跨进了充电器。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-02 10:31:17</span><span class="t-cn">发布于 2026-12-02 10:31:17</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/charger-1202-color-screen-race-cover.webp" alt="A compact white GaN charger with a single USB-C port standing on a pale oak table" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A compact white GaN charger with one USB-C port, standing on pale oak</span><span class="t-cn">白色氮化镓充电器，单 USB-C 口，立在浅橡木桌上</span><span class="cover-time">封面 · Cover · 2026-12-02 10:31:17</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">12 月 1 日下午，充电头网把一篇拆解稿推到我微信里：《七彩虹加码 AVS 快充市场，推出 100W 三口氮化镓充电器新品》。我看完先愣了一下——不是为那 100W，是为那个名字。</p>
+<p class="story-lede">七彩虹。显卡。做充电器了。</p>
+<p class="dropcap">我做配件这些年，见过太多「跨界」。手机厂做充电宝，音箱厂做充电头，连做服务器电源的都在往消费级凑。但一家以显卡和主板出名的 PC 硬件厂，突然拿出一台 100W 三口旅行充电器，还是带 PD 3.2 AVS 的——这个动作，比瓦数本身更值得琢磨。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-1202-color-screen-race-scene1.webp" alt="黑色充电器与一根 USB-C 数据线，立在浅色木桌上" loading="eager"><figcaption><span class="t-en">A black charger with a USB-C cable, standing on a pale wooden desk</span><span class="t-cn">黑色充电器与一根 USB-C 数据线，立在浅色木桌上</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">01</span><span>显卡厂为什么要做充电器</span></h2>
+<p>先说这台机器的名字：iGame 灵印 S103。iGame 是七彩虹的高端子品牌，常年出现在高端显卡和主板包装上。现在它出现在充电器上——这就是我想说的第一个信号。</p>
+<p>一台 100W 的充电器，对七彩虹这种规模的厂，不是大生意。它卖不过显卡的一个零头。那为什么要做？我猜是这么回事：显卡、主板、整机这条线上，用户手里同时攥着笔记本、手机、平板，而他们已经在用支持 PD 3.1 的笔电电源了。七彩虹想在自己的生态里，把「充电」这个动作也接进来——不是做最便宜的，是做「我的用户刚好需要的那一台」。</p>
+<p>大概率判断：七彩虹不会止步于这一台。它已经在 140W 氮化镓智显充电器之后又做了 100W 旅行款，产品矩阵在往不同功率档铺。成立条件是：这波 100W/140W 卖得动、渠道不压货；反向信号是：如果半年内七彩虹的快充线没有第三款新品，或者悄悄把 SKU 下架了，就说明这个跨界只是试水，不是战略。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>100W 三口的真实分工</span></h2>
+<p>这台 S103 是 2C1A：两个 USB-C 一个 USB-A。单口最高 100W，但「三口同时」怎么分，才是它真正的门道。</p>
+<p>按充电头网的拆解报道：双 USB-C 同时用，能出 65W+35W、45W+45W、35W+65W 三种组合；C1+A 同时用，65W+33W；三口全插，65W+7.5W+7.5W。你看，它把大头留给一个 C 口，剩下两个小口喂手机手表耳机——这是典型的「一台充全家」逻辑，不是「三台笔记本同时满血」的桌面怪物。</p>
+<p>为什么这样分？因为 100W 是笔电的甜点功率。MacBook Air、轻薄本、多数 14 寸商用本，60-65W 就够跑满。剩下的 35W 给手机，7.5W 给手表耳机，正好。这不是偷工减料，是功率分配表的常识：总功率就 100W，多口同插时谁该多吃，取决于插的是什么设备。</p>
+<p>大概率判断：未来两三年，100W 级三口的「60-65W 主口 + 小口分余量」会成为主流分配范式。成立条件是：笔电的 65W 充电需求不涨，手机私有协议不把功率全抢走；反向信号是：如果出现一款 100W 三口能把两个 C 口同时跑 65W+65W 且温控不崩，说明厂商开始往「双满血」方向卷，这个范式会被打破。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>AVS 为什么比「支持 PD 3.1」更实在</span></h2>
+<p>这台充电器最值钱的一句规格，是「支持 9-20V AVS 自适应电压调节」。</p>
+<p>AVS（Adaptive Voltage Scaling，自适应电压）是 PD 3.2 里引入的动态调压。PD 3.0 时代电压档是固定的：5V、9V、12V、15V、20V，跳档充。AVS 不是，它让充电器和设备之间以 100mV 为步长协商——设备说「我现在要 18.7V」，充电器就给 18.7V，而不是跳到 20V 再靠降流来凑。</p>
+<p>为什么这有用？因为固定档位是「够用就好」，跳档会造成效率损失和发热。AVS 让充电器在 15V-48V 范围（这台是 9-20V）里跟着设备需求走，压得越低，损耗越少，温度越低。这也是为什么苹果 iPhone 18 Pro 系列、华为、小米的新机都在往 AVS 靠——它不改变充电速度的上限，它改变的是「同样速度下发热更少」。</p>
+<p>充电头网还特别测了这台对 iPhone 18 Pro 的适配：最高 54W，约 15 分钟充到 50%。这个数字是厂商口径，我照抄，不做自己的实测——54W 是 iPhone 18 Pro 峰值能吃的功率，15 分钟 50% 是苹果新机快充的典型曲线。</p>
+<p>大概率判断：AVS 会从「旗舰充电器的卖点」变成「中端充电器的标配」。成立条件是：协议芯片成本继续降，设备端（手机、笔电）广泛支持 AVS；反向信号是：如果一年后市面上 100W 以下的充电器还大量只写「支持 PD 3.0 固定档」，说明 AVS 的普及被设备端拖慢了，只停留在高端。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>南芯合封芯片 + PFC，是成本结构在说话</span></h2>
+<p>拆解稿里点了两块硬货：南芯半导体的新一代氮化镓合封芯片，和 PFC 有源功率因数校正。</p>
+<p>合封芯片，是把氮化镓功率管和驱动、控制电路封在一个封装里。好处是寄生参数小、开关损耗低、体积能做小。PFC（功率因数校正）是另一回事：它把输入的电流波形修得更接近正弦，功率因数做到 0.9 以上，减少对电网的谐波污染——这是「充电器是不是真讲究」的分水岭，很多小功率充电器为了省成本不做 PFC。</p>
+<p>为什么这两样一起出现？我猜是成本结构在变。氮化镓器件和合封工艺这两年价格一直在掉，PFC 的电感、控制 IC 也是。当「100W 充电器用合封 GaN + PFC」的成本，压到接近「100W 普通硅基 + 无 PFC」的时候，厂商没有理由不做——做出来还更好卖。</p>
+<p>大概率判断：合封氮化镓 + PFC 会在 100W 以上充电器里快速普及，而且价格不涨。成立条件是：氮化镓晶圆产能和合封封装产能继续释放；反向信号是：如果某个月氮化镓晶圆涨价（比如大厂抢产能），充电器厂商会先砍 PFC 或退回硅基方案保利润，这个判断就会被证伪。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-1202-color-screen-race-scene2.webp" alt="黑色方形的充电设备立在米色织物上，旁边是一根黑线" loading="eager"><figcaption><span class="t-en">A black square charging device on beige fabric, with a black cable beside it</span><span class="t-cn">黑色方形的充电设备立在米色织物上，旁边是一根黑线</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">05</span><span>一体灌封：看不见的成本，看得见的安心</span></h2>
+<p>拆解稿还提到：整机无空腔一体灌封。这是我最想单独说的一点。</p>
+<p>灌封是把电路板整个用导热绝缘胶填死。好处有两个：一是导热，把热量从发热元件均匀传导到外壳；二是抗振和绝缘，摔一下、碰一下，电路板不晃、不短路。代价是灌封胶和工艺成本，以及——坏了几乎没法修，只能整个扔。</p>
+<p>对消费者来说，这意味着这台充电器大概率是「坏了就换新」的逻辑，不是「打开修一修」。这在快充行业已经是主流：100W 以上因为发热大、器件密，不做灌封的反而少。但我要提醒一句：灌封好是好，它挡住的不只是灰尘，还有维修的可能。买之前想清楚，你买的是一次性的安心，不是可维修性。</p>
+<p>大概率判断：100W 以上充电器，一体灌封会变成默认工艺。成立条件是：灌封胶材料成本稳定、良率控制得住；反向信号是：如果出现「可无损拆解维修」的 100W 充电器并热卖，说明一部分用户愿意为可维修性放弃一点散热，灌封就不是唯一解。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>UFCS 融合快充行业标准，是下一张牌</span></h2>
+<p>12 月 2 日的充电头网早报里，还有一条我没法忽略：《融合快充行业标准落地在即，19 家单位参与起草》。</p>
+<p>UFCS（Universal Fast Charging Specification，融合快充）是工信部指导、中国信通院牵头搞的国产快充统一标准。它的野心是把华为、小米、OPPO、vivo 各家私有协议统一到一套框架里——不是消灭私有快充，而是让跨品牌充电时，至少能触发一个「比 5V 2A 强得多的公共快充档」。</p>
+<p>这条标准为什么跟七彩虹这台充电器有关？因为七彩虹这台兼容 PD 3.2、PPS、SCP、FCP、QC——它已经为跨品牌做好了协议覆盖。而 UFCS 一旦成为行业标准，像七彩虹这种「非手机厂」的充电器，就有机会在充电协议上跟手机大厂平起平坐，不用再看着各家私有协议干瞪眼。</p>
+<p>大概率判断：UFCS 行业标准正式实施后，跨品牌充电会迎来一轮「协议兼容性」的军备竞赛——谁兼容得多，谁就好卖。成立条件是：标准落地、头部手机厂在自家新机上默认支持 UFCS 档位；反向信号是：如果标准落地一年后，市面上 UFCS 兼容的充电器数量增长缓慢，说明厂商觉得「反正用户主要用自己的原装头」，没必要为公共档额外付费。</p>
+<h2 class="story-chapter"><span class="story-num"></span><span>说回这台机器</span></h2>
+<p>我最后想说的是：七彩虹做充电器，不是因为它缺一台充电器，是因为它想让「用七彩虹电脑的人，充电这件事也落在七彩虹生态里」。100W 三口、AVS、合封 GaN、PFC、灌封——这套组合放在一年前是旗舰，现在它已经是「一个认真做配件的 PC 厂」的标准答案。</p>
+<p>至于它会不会像手机大厂那样，在充电器上做出爆款？我的判断是：大概率不会做出「现象级」产品，因为快充的胜负手在协议生态，不在硬件堆料。七彩虹没有自己的手机私有协议可以绑定，它只能做「兼容者」。但做一个兼容得很好的 100W 旅行充电器，足够让它的电脑用户少带一个电源砖。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
