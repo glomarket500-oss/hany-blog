@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>&quot;20000mAh 变 72.52Wh：单节可视化、双向百瓦与新国标电芯认证破两百张 · 涵哥（Alan） · 16 岁&quot;</title>
+<meta name="description" content="&quot;华为 20000mAh 100W 充电宝拆解：两颗 ATL C16281B 串联、单颗 36.4Wh 典型、额定 72.52Wh。新国标电芯认证今日破两百张。写给差旅党的容量换算与结构极限实录。&quot;">
+<link rel="canonical" href="https://www.gulangma.com/notes/atlas-cell-visibility-dual-hundred-watt/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="&quot;20000mAh 变 72.52Wh：单节可视化、双向百瓦与新国标电芯认证破两百张 · 涵哥（Alan） · 16 岁&quot;">
+<meta property="og:description" content="&quot;华为 20000mAh 100W 充电宝拆解：两颗 ATL C16281B 串联、单颗 36.4Wh 典型、额定 72.52Wh。新国标电芯认证今日破两百张。写给差旅党的容量换算与结构极限实录。&quot;">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/atlas-cell-visibility-dual-hundred-watt-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/atlas-cell-visibility-dual-hundred-watt/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="wrap article">
+  <p class="meta"><span class="t-en">Notes · 2026 · 12</span><span class="t-cn">笔记 · 2026 · 12</span></p>
+  <p class="story-time"><span class="t-en">Published 2026-12-02 18:15:00</span><span class="t-cn">发布于 2026-12-02 18:15:00</span></p>
+  <h1 class="serif"><span class="t-en">&quot;When 20000mAh Becomes 72.52 Wh: Cell-Level Visibility and the 100 W Push&quot;</span><span class="t-cn">&quot;20000mAh 变 72.52Wh：单节可视化、双向百瓦与新国标电芯认证破两百张&quot;</span></h1>
+  <p class="dek"><span class="t-en">&quot;Huawei's new 100 W power bank uses two ATL C16281B cells in series — 36.4 Wh each typical, 72.52 Wh rated. Today the industry crossed 200 new-standard cell certifications. What the numbers actually mean for travel.&quot;</span><span class="t-cn">&quot;华为新款 100W 充电宝用两颗 ATL C16281B 串联：单颗典型 36.4Wh、额定 72.52Wh。今天新国标电芯认证破两百张。这些数字对差旅到底意味着什么。&quot;</span></p>
+  <div class="body">
+    <p>## 01 今天充电头网早报里的那张拆解图</p>
+    <p>早上八点刷到充电头网的「12月2日充电早报」，第一条拆解就盯住我了：华为型号 P0024、20000mAh、双向 100W 的自带线充电宝，电池组只用了**两颗** ATL 新能源科技 C16281B 软包电芯串联。</p>
+    <p>文里写得很细：单颗标称 3.7V、9840mAh、36.4Wh；两颗串联后，**典型容量 10000mAh、典型能量 74.0Wh、额定能量 72.52Wh**。机身厚 27.43mm，重 358.8g，额定能量 72.52Wh 低于 100Wh，3C 认证过，能上飞机。</p>
+    <p>我对着参数算了一遍：72.52Wh ÷ 3.7V ≈ 19600mAh —— 这才是电芯层面的「真实容量」，比盒子上印的 20000mAh 还要低 400mAh。再看额定容量：官方标称的额定容量通常是 5V/3A 放电出来的安时数，换算成能量大概在 55Wh 左右。也就是说，**盒子上 20000mAh → 电芯典型 74Wh → 额定 72.52Wh → 5V 口实测约 55Wh**，每一层都在缩水，每一层都有它的定义和用途。</p>
+    <p>同一篇早报还顺带抛出一个行业数字：**新国标电芯认证提速，3C 证书突破 200 张**。这意味着从电芯厂到整机厂，全链条都在赶 2027 年 4 月 1 日的强制实施节点。认证数字不是营销口号，是真金白银堆出来的测试报告、是工厂排队等 CNAS 实验室出针刺、挤压、过充、析锂四大项报告的时间成本。</p>
+    <p>## 02 两颗电芯怎么撑起双向 100W</p>
+    <p>手里没实物，但拆解图看得清：两颗软包电芯并排躺在壳体下部，极耳焊到 BMS 保护板，保护板右侧引出 NTC 热敏电阻，主控芯片是华芯智源的锂电管理芯片，带高精度 ADC、硬件级充放电保护、主动均衡、SHA256/ECC 安全加密。</p>
+    <p>**为什么只用两颗？** 因为要在 27.43mm 压进双层 PCBA、石墨散热贴、提手式自带线。三颗串联电压太高，降压效率掉；两颗并联电流太大，镍带、保护板、连接器全要加粗，厚度压不住。两串是 7.4V 标称平台，配双路升降压方案，既能做 5V/9V/12V/15V/20V 多档输出，又能做 100W 双向快充，还是结构最紧凑的解。</p>
+    <p>这让我想起上个月拆过的某 165W 共享充电宝，里面塞了四颗 21700 圆柱电芯，厚度 38mm，重 520g。圆柱壳自带机械强度，但空间利用率只有 70% 左右；软包贴合壳体内壁，利用率能过 90%。**想要百瓦双向还能塞进机票夹层，软包串联是当下唯一的结构解。**</p>
+    <p>但软包有个物理短板：鼓包。新国标里专门加了「300 次循环后析锂检测」，就是盯着软包老化后隔膜被金属锂刺穿这事。ATL 的 C16281B 能拿新国标 3C，说明它在针刺、挤压、过充、高温、循环析锂五项里全过线了。但**电芯过线 ≠ 整机过线** —— 整机还要过跌落、振动、EMC、异常锁死、唯一性编码追溯。华为这款能挂上「新国标充电宝」标签，是电芯厂、BMS 厂、结构厂、整机厂四家联调的结果。</p>
+    <p>## 03 单节可视化：把电芯当「病人」管</p>
+    <p>![竖立的黑色充电宝旁边盘着一根编织线，放在深色桌面上|Compact black power bank standing upright with coiled braided cable on dark table](atlas-cell-visibility-dual-hundred-watt-scene1.webp)</p>
+    <p>拆解报告里最让我多看两眼的是「单节电芯状态可视」。华芯智源那颗芯片把每颗电芯的电压、电流、温度、循环次数、健康度（SOH）、异常充电记录全存在芯片里，通过华为智慧生活 App 就能读出来。</p>
+    <p>这不是花哨功能。去年我见过一个案子：某品牌 20000mAh 充电宝用户反馈「充不满」，售后拆开发现两颗软包里**一颗鼓了、一颗正常**，BMS 只看总电压，判定「满了」就切断充电，健康的那颗根本没充进去。用户拿着「20000mAh」的盒子，实际只用到一半容量。</p>
+    <p>单节可视化就是把这两颗电芯拆开看：App 里能看到 Cell 1 循环 182 次、SOH 91%、内阻 18mΩ；Cell 2 循环 182 次、SOH 87%、内阻 22mΩ。差异一旦超过阈值，App 直接弹「建议更换电池组」。**这是把电芯当病人管，而不是当耗材管。**</p>
+    <p>新国标要求「唯一性编码可追溯」，华为这款在电芯级就落地了：每颗 C16281B 都有激光打码，扫码能查到 ATL 哪批次、哪天产、哪卷隔膜、哪桶电解液。出事了，能倒查到卷膜环节。这才是「可追溯」的真实厚度 —— 不是包装盒上印个二维码扫进官网首页。</p>
+    <p>## 04 认证破两百张：工厂排队的真实画面</p>
+    <p>早报那句「3C 证书突破 200 张」听着轻，其实是几十家电芯厂、BMS 厂、整机厂在认证机构门口排队的真实写照。</p>
+    <p>拿电芯厂说：ATL、亿纬锂能、中创新航、比亚迪、鹏辉、德赛、欣旺达、乐城、华胜天成……每家想拿新国标 3C，得先把电芯送去 CNAS 实验室做**针刺（4mm 贯穿）、挤压（14kN）、过充（1.3 倍充电限制电压）、热箱（135℃）、短路、跌落、300 次循环析锂**七大项。一颗电芯型号跑完全套，快也要 45 天、慢要 60 天，费用 20–30 万。实验室槽位有限，大家都在抢 2027 年 4 月前的窗口。</p>
+    <p>整机厂更惨：电芯证拿到了，还得把整机送去做**跌落、振动、EMC、异常锁死、唯一性编码、标识耐久、说明书合规**等项。华为这款 P0024 能在 12 月 2 日见到拆解报告，说明它至少在 10 月中旬就已经拿到整机 3C 证书了（认证周期通常 4–6 周）。**证书日期是硬时间戳，改不了、造不了假。**</p>
+    <p>认证破两百张，意味着市面上能买到的「真新国标」型号正在从个位数变成两位数。但更多型号还在「按新国标设计」的灰色地带：**电芯过了针刺，但整机没做异常锁死；整机做了锁死，但没唯一性编码；有编码，但没接入 App 可视化。** 买的时候翻铭牌，执行标准栏印着 GB 47372-2026、证书编号能在国证网查到、标注了建议安全使用年限、额定能量、电池生产厂家 —— 这才是「真证」。</p>
+    <p>## 05 差旅里的三个数字：72.52Wh、27.4mm、358.8g</p>
+    <p>![一排竖起来的圆柱形电芯，顶端是银色金属帽与正极|A row of cylindrical battery cells standing upright with silver metal tops and positive terminals](atlas-cell-visibility-dual-hundred-watt-scene2.webp)</p>
+    <p>把这三个数字塞进背包侧袋，才是我关心的。</p>
+    <p>**72.52Wh**：民航《锂电池航空运输规定》明文 —— 额定能量 ≤ 100Wh 免批准随身携带；100–160Wh 需航司批准；&gt;160Wh 禁运。72.52Wh 稳在免批准区间，**不用找柜台签字、不用解释「这是额定不是典型」**。但有些航空安检员只认盒子上的 mAh，见 20000 就卡。我习惯随身带一张 A4 打印的《民航局 2024 年 6 月 28 日令》复印件，标红「额定能量 ≤ 100Wh」，关键时刻甩出来比争辩快。</p>
+    <p>**27.4mm**：我的差旅背包（Peak Design Everyday Sling 6L）侧袋内部净深 28mm。这款刚好卡进去，提手式自带线收进槽里不外露。对比那款 38mm 的 165W 共享充电宝，只能塞主仓，拿取要掏半天。**差旅充电宝的厚度红线，我定在 28mm —— 超过这条线，登机口安检框里就塞不进、座位下口袋也塞不进。**</p>
+    <p>**358.8g**：含自带线、提手、屏幕、双层 PCBA。对比安克 A110W（双自带线、55W、约 380g）、小米 20000 22.5W（单自带线、约 340g），这款在百瓦双向里已经是轻量级。**但别被重量骗了：软包电芯能量密度高、壳薄，一旦跌落变形、内部短路，起火概率比圆柱高。** 新国标里「跌落后不着火不爆炸」是硬指标，华为这款过的是 1 米自由跌落、六面各跌一次。我出差还是习惯用 EVA 半硬壳套住，不是不信标准，是不信行李传送带。</p>
+    <p>## 06 我押的三句判断，反向信号写在前面</p>
+    <p>**判断一：大概率在 2026 年 Q4 前，「单节电芯可视化 + App 追溯」会成为 20000mAh 以上新国标充电宝的标配门槛。**成立条件：头部品牌（华为、小米、安克、绿联、倍思）率先落地 → 供应链 BMS 芯片厂（华芯智源、赛微、矽翔）量产带单节 ADC/均衡/加密的方案 → 成本降到整机 BOM 3% 以内 → 长尾品牌跟进。反向信号：若到 2026 年底，主流新款 20000mAh 新国标充电宝仍无单节可视化、仅靠总电压保护，说明 BMS 成本或专利壁垒卡住了推广，判断失效。</p>
+    <p>**判断二：大概率双向 100W 会把 20000mAh 充电宝的结构极限锁死在「两串软包 + 双路升降压 + 提手式自带线」这一套方案里，厚度很难再低于 26mm。**成立条件：功率密度受限于升降压电感体积、电流密度受限于镍带/保护板/连接器截面、散热受限于石墨贴面积与壳体厚度 → 三个物理瓶颈同时存在，无新材料/新拓扑突破前不可破。反向信号：若出现厚度 ≤ 25mm、双向 100W、20000mAh、通过新国标跌落/针刺的量产机型，说明有新拓扑（如分立式功率器件、液冷、固态电解质）已量产，判断失效。</p>
+    <p>**判断三：大概率新国标电芯 3C 证书数量会在 2027 年 3 月前突破 500 张，但「整机证」与「电芯证」的比值会长期低于 1:3。**成立条件：电芯厂动力强（不拿证卖不出货）、认证周期短（45–60 天）；整机厂动力弱（旧证过渡期到 2027 年 3 月 31 日）、认证周期长（8–12 周）、SKU 多、成本高。反向信号：若到 2027 年 1 月「整机证 / 电芯证」比值升到 1:1.5 以上，说明过渡期压力传导比预期快，或者头部品牌主动提前切换带动供应链，判断失效。</p>
+    <p>文 / 涵哥（Alan）· 16 岁</p>
+  </div>
+  
+</div>
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
