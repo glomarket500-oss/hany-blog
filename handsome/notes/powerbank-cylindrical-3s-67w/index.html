@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三颗电芯串起来，才把 67W 变成能用的数字 — 涵哥（Alan）</title>
+<meta name="description" content="12 月 4 日充电头网早报收录的拆解里，酷态科 CP26 用三颗利维能 26700 磷酸铁锂圆柱电芯串联出 9.6V、48Wh 的电池组。涵哥从这台机器出发算一笔电压与电流的账：同样 67W，单串要扛二十多安，三串只要七安；再对照当天收录的伏达 NU1520 通过 UFCS 1.2 认证、硅动力 65W SiC 方案商业化落地，讲清楚大功率移动电源两头各自在解决什么发热问题。">
+<link rel="canonical" href="https://www.gulangma.com/notes/powerbank-cylindrical-3s-67w/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="三颗电芯串起来，才把 67W 变成能用的数字 — 涵哥（Alan）">
+<meta property="og:description" content="12 月 4 日充电头网早报收录的拆解里，酷态科 CP26 用三颗利维能 26700 磷酸铁锂圆柱电芯串联出 9.6V、48Wh 的电池组。涵哥从这台机器出发算一笔电压与电流的账：同样 67W，单串要扛二十多安，三串只要七安；再对照当天收录的伏达 NU1520 通过 UFCS 1.2 认证、硅动力 65W SiC 方案商业化落地，讲清楚大功率移动电源两头各自在解决什么发热问题。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/powerbank-cylindrical-3s-67w-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/powerbank-cylindrical-3s-67w/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">Three Cells in Series Is What Makes 67W Usable</span><span class="t-cn">三颗电芯串起来，才把 67W 变成能用的数字</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 4 December, charger-focused media picked up a teardown of a new-national-standard power bank built from three cylindrical lithium iron phosphate cells in series. The interesting part is not the 67W on the label, but the voltage the battery pack runs at — and the amperage that quietly disappears from the busbars.</span><span class="t-cn">12 月 4 日，充电头网当日报导收录了一份新国标移动电源拆解：三颗磷酸铁锂圆柱电芯串联。真正值得看的不是标签上那个 67W，而是电池组在什么电压下工作——以及由此从连接片上消失的那十几安电流。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-04 15:25:42</span><span class="t-cn">发布于 2026-12-04 15:25:42</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/powerbank-cylindrical-3s-67w-cover.webp" alt="A matte black rectangular body standing on cream linen fabric, white drapes behind" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A matte black rectangular body on cream linen, white drapes and dried reeds behind</span><span class="t-cn">黑色哑光的长方体机身立在米色织物上，后面是白色布幔和一束干芦苇</span><span class="cover-time">封面 · Cover · 2026-12-04 15:25:42</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><h2 class="story-chapter"><span class="story-num">01</span><span>十二月四日早报里，有一台串起来的机器</span></h2>
+<p class="dropcap">12 月 4 日，我照例翻充电头网当天的充电早报，里面有一条把我留住：《圆柱电芯落地新国标移动电源！》。</p>
+<p>拆开看，被拆的是酷态科 CP26 自带线移动电源，型号 LPB150N。按那篇拆解的描述，它内部用了三颗利维能的 ITR26/70-50E 磷酸铁锂圆柱电芯，26700 规格，单颗标称电压 3.2V、容量 5000mAh、能量 16Wh。三颗串联，电池组标称电压 9.6V，总能量 48Wh。整机最高 67W 输出、45W 输入，V0 级阻燃外壳，兼容小米澎湃秒充、UFCS、PD3.2 AVS 这些协议，已经拿到新国标 3C 认证。</p>
+<p>还有几个细节我喜欢：电芯用塑料支架固定与隔离，连接用超声波焊接，电池组上放了两颗 NTC 热敏电阻。它不是把三块软包叠一起用胶带缠住，而是按一个圆柱电池组该有的做法在做。</p>
+<p>先把时间说清楚，免得读者以为这是今天发布的新品。IT之家 10 月 22 日的稿子写着，CP26 自带线版本是当天首销，15000mAh、67W、磷酸铁锂电芯、新国标 3C 认证，月白和砚黑两个颜色，149 元。今天是 12 月 4 日，媒体发的是拆解与电芯应用报导——机器上市在前，被拆开看在后，中间隔了一个多月。这两个日期我都留着，因为它们各自说明不同的事。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>我关心的不是 67W，是那个 9.6</span></h2>
+<p>做配件这些年，我越来越不在意标签上的瓦数，越来越在意电池组的标称电压。</p>
+<p>原因很简单：输出功率除以电池侧电压，才是电池组真正要扛的电流。我算了一笔，67W 除以 9.6V，约等于 7 安；如果把同样的 67W 交给一节 3.2V 的单串电芯去出，就是接近 21 安。同一个 67W，在电池侧差了三倍。</p>
+<p>这三倍不是纸面上的差别。电流流过电芯极耳、镍片、焊点、连接排，每一处都有内阻，发热是电流的平方乘以电阻。七安的时候，这块板上该多厚的镍带、该用什么样的焊点，都是常规做法；二十一安的时候，你要为每一毫欧较真，连接片要加宽加厚，温升位置要重新找，外壳里那点可怜的空隙立刻不够用了。</p>
+<p>所以串联这件事，本质上是在用电压换电流。把电压抬上去，同样功率下的电流就下来，发热就下来，转换环节的余量就出来。磷酸铁锂的标称电压比三元体系低，单颗只有 3.2V，这反而逼着你必须串起来——单串磷酸铁锂想做大功率，电池侧电流会先把你劝退。</p>
+<p>三颗电芯串成 9.6V，再配双向升降压电路，USB-C 那头要什么电压档位，由电路去变换。这是这台机器真正的骨架。标签上的 67W 只是结果，9.6V 才是原因。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-cylindrical-3s-67w-scene1.webp" alt="一排竖起来的银色圆柱电芯，顶端是深色圆面，放在浅灰反光台面上" loading="eager"><figcaption><span class="t-en">A row of upright silver cylindrical cells with dark top caps on a pale reflective surface</span><span class="t-cn">一排竖起来的银色圆柱电芯，顶端是深色圆面，放在浅灰反光台面上</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">03</span><span>为什么是磷酸铁锂，而不是更轻的那条路</span></h2>
+<p>有人会说：既然要抬电压，为什么不直接用高电压平台、能量密度更高的软包？这个问法没错，但它只算了能量密度一笔账。</p>
+<p>磷酸铁锂换进来的是另外两笔。一是热稳定性——材料体系本身的热失控门槛更高，这一点在拆解文章里也被点出来了，说适合对安全性和长期使用寿命有较高要求的移动电源。二是循环寿命，CP26 上市那篇报导提到的是「汽车同系磷酸铁锂电芯，循环寿命超 2000 次」这个量级。</p>
+<p>代价也摆在明面上：同样 48Wh，磷酸铁锂的体积和重量不会比高能量密度软包更省。你买到的是耐用和稳妥，付出的就是机身厚一点、沉一点。我不认为这是一笔谁都能接受的交换，但它至少是一笔讲得清楚的交换——不像有些产品，把「更安全」印在彩盒上，却不告诉你换了什么材料。</p>
+<p>供应链侧的时间线也值得记一笔。按电芯厂商那一侧的公开信息，利维能这颗 ITR26/70-50E 在 2026 年 2 月通过了移动电源安全技术摸底测试，8 月 10 日取得新国标 3C 认证，并因此成为国内首家取得移动电源新国标 3C 认证的圆柱电池生产企业。2 月摸底、8 月取证、10 月整机上市、12 月被拆解复盘——这条线走完一年，快不快另说，顺序是对的：先有电芯合规，再有整机合规，最后才是媒体验证。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>67W 能给笔记本喂多久，这笔账要算两遍</span></h2>
+<p>「67W 能不能给笔记本供电」，是我被问得最多的问题之一。我的回答一直是：先别问瓦数，先问你那台笔记本在干什么。</p>
+<p>一台轻薄本日常办公，功耗可能在十几到三四十瓦之间浮动；跑编译、渲染、游戏，功耗就上去了。67W 这一档，对轻薄本属于能顶上，对高性能本属于能续命——插着它，电池掉得慢一点，而不是保证不掉。这个差别在使用体验上是天壤之别，但商品页通常不会替你分开写。</p>
+<p>再算能量那一头。48Wh 的电池组，如果真按 67W 持续往外送，48 除以 67，理论值约 43 分钟——还没扣掉升降压损耗、线材损耗和放电末段留的残量。反过来算自充：45W 输入，48 除以 45，理论值约 64 分钟，实际也要更久。</p>
+<p>我不是说这台机器只能用四十多分钟。手机、平板、轻薄本日常补电，很少长时间吃满峰值，实际续航会比这个算术好看得多。我要提醒的是另一件事：峰值功率和可用时长是两条独立的曲线，把 67W 当成「能撑一整天」的理由，是买大功率移动电源最常见的一个误会。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-cylindrical-3s-67w-scene2.webp" alt="黑色哑光机身立在米色布面上，旁边盘着一圈黑色编织线" loading="eager"><figcaption><span class="t-en">A matte black body on beige fabric with a coiled black braided cable</span><span class="t-cn">黑色哑光机身立在米色布面上，旁边盘着一圈黑色编织线</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">05</span><span>同一天的两条消息，一条在电池这头，一条在电源那头</span></h2>
+<p>还是 12 月 4 日那份早报，我把另外两条也放在一起看了。</p>
+<p>一条是伏达半导体 NU1520 通过 UFCS 1.2 融合快充认证。这是协议层的事：充电这件事不只是把电压电流送过去，还要先握手、协商、鉴权。协议认证走到芯片这一层，意味着后面用这颗料的产品，有了把跨品牌快充做进固件里的基础。</p>
+<p>另一条是硅动力 SP9857E 实现 65W SiC 快充商业化落地。这是交流那头的事：65W PD 方案，集成 700V SiC 功率器件，公开的 DEMO 板数据是 90Vac 输入下满载效率约 93%、230Vac 下约 94.5%，待机功耗低于 75mW，PCBA 功率密度 2.5W/cm³。这些数字是方案商自己公布的 DEMO 板条件，不是任何一台零售充电器的实测，我只按这个口径引用。</p>
+<p>把这两条和 CP26 摆在一起，我看到的是同一个动作在两个位置发生：电池这头，用串联抬电压、降电流，把发热从连接片上挪走；电源那头，用 SiC 抬效率、降损耗，把发热从变压器和功率管上挪走。中间夹着的协议层，负责让设备谈妥该送多少。</p>
+<p>大功率这件事，从来不是某一颗芯片或者某一颗电芯的功劳。它是三个位置各自把发热压下去之后，才凑出来的一个数字。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我押的三句，什么算我押错</span></h2>
+<p>第一句：大概率，2027 年之前，「电池组标称电压」会从规格表的角落挪到大功率移动电源的宣传主位。成立条件是越来越多的产品像 CP26 这样，用串联电池组而不是单串大软包去做 60W 以上输出，而媒体拆解持续把这个结构差异讲透。反向信号是新品发布仍然只讲峰值瓦数和容量，电压平台、串数、连接工艺一概不提，而销量并不因此受影响——那说明这笔账暂时还只有我在算。</p>
+<p>第二句：大概率，磷酸铁锂圆柱电芯会在大功率、长寿命取向的移动电源里占到稳定一席，但不会在轻薄取向上取代软包。成立条件是厂商愿意为循环寿命和热稳定性接受体积重量代价，而用户侧确实出现了「用了两年还够用」这类口碑。反向信号是磷酸铁锂机型因为厚重卖不动，品牌在下一轮新品里退回软包，或者只把磷酸铁锂当作合规故事的点缀、不给出真实的循环数据。</p>
+<p>第三句：大概率，协议认证会继续往芯片层走，跨品牌快充的差距会从「有没有」变成「能跑到哪一档」。成立条件是像 NU1520 通过 UFCS 1.2 这类芯片级认证持续增加，终端与配件两侧都按同一套测试方法验收。反向信号是认证发了、产品却各自为政，同一颗认证芯片在不同品牌整机上的表现差异大到用户放弃通用配件，回头继续买原装。</p>
+<p>这三句我都留了退路。因为在这个行业里，把话说满是最容易的事，把条件写清楚才是最难的事。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
