@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>充电器学会了「远程暂停」——屏幕之后，充电头开始连 Wi-Fi — 涵哥（Alan）</title>
+<meta name="description" content="12 月 4 日充电头网报道奥海 AOHI App 更新，支持 Wi-Fi 配对后在手机端查看实时充电电压、远程开始或暂停充电；同日该网还发布硅动力 700V SiC 控制器在 65W 充电器上的商用拆解，方案待机低于 75mW。涵哥从这两条稿讲起：联网的充电器多出哪些账、远程断电到底能不能替代拔插头，以及为什么「能远程」和「能断电」是两件事。">
+<link rel="canonical" href="https://www.gulangma.com/notes/charger-remote-control-app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="充电器学会了「远程暂停」——屏幕之后，充电头开始连 Wi-Fi — 涵哥（Alan）">
+<meta property="og:description" content="12 月 4 日充电头网报道奥海 AOHI App 更新，支持 Wi-Fi 配对后在手机端查看实时充电电压、远程开始或暂停充电；同日该网还发布硅动力 700V SiC 控制器在 65W 充电器上的商用拆解，方案待机低于 75mW。涵哥从这两条稿讲起：联网的充电器多出哪些账、远程断电到底能不能替代拔插头，以及为什么「能远程」和「能断电」是两件事。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/charger-remote-control-app-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/charger-remote-control-app/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">The Charger Learned to Pause<br>After the Screen Comes Wi-Fi</span><span class="t-cn">充电器学会了「远程暂停」<br>屏幕之后，充电头开始连 Wi-Fi</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 4 December Chongdiantou reported an update to AOHI's app that pairs over Wi-Fi with compatible desktop chargers, shows live charging voltage and lets the phone start or pause charging remotely. The same day it published a teardown of a 65W charger built on Silergy's 700V SiC controller with standby under 75mW. One product is learning to stay awake; the other is learning to sleep better.</span><span class="t-cn">12 月 4 日，充电头网报道奥海 AOHI App 更新：通过 Wi-Fi 与兼容的桌面充电设备配对，手机端能看到实时充电电压，也能远程开始或暂停充电。同一天，这家媒体还拆了一台用硅动力 700V SiC 控制器的 65W 充电器，方案待机低于 75mW。一台在学着保持清醒，一台在学着睡得更省。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-05 10:02:11</span><span class="t-cn">发布于 2026-12-05 10:02:11</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/charger-remote-control-app-cover.webp" alt="A small white cube charger with two round pins pointing up, standing on a pale wooden table" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A white cube charger, two round pins facing up, on a pale wooden table</span><span class="t-cn">白色小方块充电器，两根圆脚朝上，立在浅色木桌上</span><span class="cover-time">封面 · Cover · 2026-12-05 10:02:11</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><h2 class="story-chapter"><span class="story-num">01</span><span>十二月四日，充电器多了一个动作</span></h2>
+<p class="dropcap">12 月 4 日，充电头网挂出一条很短的稿：奥海 AOHI App 更新，支持远程控制充电。里面写得不花哨——登录 App，通过 Wi-Fi 把手机和兼容的桌面充电设备配对，配对完成后可以在手机端查看设备状态；给手机充电时能看到实时充电电压；再往后，是不用碰桌面那台机器，直接通过手机远程开始或暂停充电。</p>
+<p>同一天，这家网站还发了两条我一起读的稿。一条是拆解：酷瓦佳那台 PD3.2 65W 满电自动断电充电器，初级用的是硅动力 SP9857E，一颗把 700V 碳化硅功率开关和数模混合控制器封在一起的芯片，次级配 SP6160 做 ZVS 同步整流。另一条是 INKEE 影器 CC700 的开箱，把退役的 CRPS 服务器电源接成一个桌面 USB-C 供电平台，五个口各 140W，整机最高 700W，还支持固件更新。</p>
+<p>三条放在一起看，我脑子里浮出来的不是功率数字，是一个动作：充电这件事，第一次可以「不走过去」就完成。</p>
+<p>以前的充电器只有一个动作——插上，然后等着。后来多了屏，你能看见它在干什么；再后来多了旋钮，你能改它的设置。这次多的是第三个东西：它连上网了，你能在另一个房间里让它停下来。</p>
+<p>我今年十六岁，家里桌面上那台充电站是我自己攒的。我看完这条稿，第一反应不是「酷」，是「那我半夜在卧室，能不能把客厅那台机器的输出掐掉」。这个念头一出来，问题就跟着来了一串。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>一块屏解决「看见」，Wi-Fi 解决「够得着」</span></h2>
+<p>先把两件事分开。屏幕解决的是「看见」：总功率多少、每个口分到多少、机身烫不烫。这件事 11 月底到 12 月初已经被写透了——航嘉高能 G140 那块 2.26 英寸 TFT 彩屏，4 个 AC、4 个 C、2 个 A，C1/C2 单口 140W，屏上能看四路 C 口各自的实时功率，还能用旋钮调亮度、设充电守护时长。</p>
+<p>Wi-Fi 解决的是另一件事：「够得着」。屏幕再大，你也得走到桌前看；App 一旦连上，人在床上、在公司、在另一个城市，都能看到那台机器此刻在给谁供电、电压是多少。</p>
+<p>奥海那套硬件不是临时拼的。充电头网此前那篇奥海 280W 智能桌面充的评测，标题里就写着「PD3.2 加持 单口 240W 满血快充」。一台单口能跑到 240W 的桌面设备，本来就是给笔记本、工作站、多设备桌面准备的。它现在把控制权分了一份到手机上，逻辑是通的：功率越大、接的设备越贵，人越想知道「现在到底在干什么」。</p>
+<p>我大概率会看到这样一个场面：远程启停最先变成「安心功能」，而不是「省电功能」。成立条件是——家里有一台常在桌上的大功率充电站，接的设备里有笔记本或者台式机的外置供电，而且人经常不在那台机器旁边。反向信号也很清楚：如果厂商把远程启停做成需要每次重新配网、或者只能在同一个 Wi-Fi 下用，那这个功能会迅速退化成「开箱试一次就再也没点过」。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>联网的代价，要按年算在墙上</span></h2>
+<figure class="story-figure"><img src="/assets-founder/charger-remote-control-app-scene1.webp" alt="黑色电源适配器立在米色布面上，顶部收着金属插脚" loading="eager"><figcaption><span class="t-en">A black power adapter standing on beige fabric, metal prongs folded at the top</span><span class="t-cn">黑色电源适配器立在米色布面上，顶部收着金属插脚</span></figcaption></figure>
+<p>第二件事是我最在意的：一台一直连着 Wi-Fi 的充电器，待机到底吃多少电。</p>
+<p>这个数不能拍脑袋。12 月 4 日那条硅动力的拆解稿里有一组方案数据可以当尺子：基于 SP9857E 的 65W 碳化硅方案，满载时 90Vac 输入效率约 93%、230Vac 约 94.5%，待机功耗低于 75mW；DEMO 板只有 37.5×28×23.5 毫米，PCBA 功率密度 2.5W/cm³，并且满足 GB 20943-2025 的一级能效要求——那份能效标准 2027 年 2 月 1 日实施。</p>
+<p>75mW 是什么概念？我算了一下：0.075W 乘 8760 小时，一年 0.657 度电。如果一台联网设备待机是 0.5W，一年就是 4.38 度；按 0.6 元一度算，差出来的 3.7 度电大约 2.2 元。单看一台，这点钱不算什么。但它有两个放大器。</p>
+<p>第一个放大器是数量。桌面充电站本来就常插在墙上，一个家庭两三台不奇怪，一台机器上再挂 Wi-Fi 模组、屏幕、指示灯，账就不是一台的账。第二个放大器是标准。GB 20943-2025 把空载和待机功耗框进能效等级，2027 年 2 月 1 日开始实施。一台为了「永远在线」而常年不休眠的充电器，会在这条线上先撞墙。</p>
+<p>所以我押的判断是：**大概率，联网功能会先落在「按需唤醒」而不是「永远在线」上**——App 打开时才连、充电时才上报、其余时间射频休眠。成立条件是厂商愿意把 Wi-Fi 模组做成可被主控彻底断电的独立支路，而不是让它跟主电源绑死。反向信号是：新产品页面开始把「全天在线、随时响应」当卖点写，同时不给待机功耗数字——那说明这笔账被藏起来了。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>「能远程暂停」不等于「能断开电」</span></h2>
+<p>这一点值得单独拎出来说，因为很容易被宣传语糊过去。</p>
+<p>12 月 4 日被拆的那台酷瓦佳 65W，卖点里写的是「满电自动断电」，做法是在机身里加了一套机械物理断电结构：设备充满之后，切断的是市电输入本身。这是硬件动作，不依赖固件心情，也不依赖你家路由器。</p>
+<p>App 里的「远程暂停充电」，大概率是另一回事：它让充电器停止输出，但市电仍然进机身，Wi-Fi 模组仍然醒着，屏仍然亮着。这两件事在安全感上差着一整层——前者是「这条线没电了」，后者是「它答应先不给电」。</p>
+<p>我判断，**大概率厂商会在中高端桌面站上把两者做成两套并列的说法**：远程暂停归 App，物理断电归机身，说明书里分开写。成立条件是这台机器同时面向「人多手杂的客厅」和「一个人的书桌」两种场景。反向信号也直白：如果某台机器只写「支持远程断电」却不提机身开关与继电器位置，那它大概率只是停了 PWM 输出，别把它当拔插头。</p>
+<p>这里还有一条容易被忽略的账：远程控制把「责任」也搬走了。以前充电出事，人在现场；现在你在手机上点了「开始」，人可能在另一个房间睡了。谁来判断这台设备该不该在无人看管时继续大功率输出，这个问题在说明书里通常只有一行免责声明。我会把它当成买之前要翻到的那一页。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>桌面供电正在往两头走</span></h2>
+<figure class="story-figure"><img src="/assets-founder/charger-remote-control-app-scene2.webp" alt="白色方形桌面设备立在浅木桌上，右上角垂着一片绿叶" loading="eager"><figcaption><span class="t-en">A white cube-shaped desktop device on a pale wooden table, a green leaf at top right</span><span class="t-cn">白色方形桌面设备立在浅木桌上，右上角垂着一片绿叶</span></figcaption></figure>
+<p>把 12 月 4 日这四条稿排一排，会看到桌面供电在同一天朝两个方向使劲。</p>
+<p>一头是「集成」：奥海那台 280W 桌面充，单口 240W、PD3.2，屏、旋钮、App 全上，目标是把桌上所有充电器收进一台机器，再把这台机器接进手机。另一头是「拆借」：INKEE 影器 CC700 干脆不自己造电源，把退役的 CRPS 服务器电源接过来，五个口各 140W、整机最高 700W，还留了固件更新这条路。服务器电源本来就是按 7×24 小时高负载设计的，用料和散热不是消费级充电头能比的。</p>
+<p>中间那层，是硅动力这类把 SiC 塞进 65W 的芯片厂。碳化硅从工业电源、新能源车往消费快充里渗，靠的不是「更快」，是同样体积里效率更高、发热更少、待机更低。65W 这个档位是笔记本和手机的交界处，谁在这里把效率与待机做扎实，谁就能接下后面两年换机潮里的基础款。</p>
+<p>我的判断是：**大概率，未来两年桌面供电会分成「智能站」和「电源底座」两类产品，中间那种「只有功率没有交互」的多口充电器会被挤薄**。成立条件是手机厂和笔记本厂继续把充电协议往 PD3.1/3.2 上收，设备端不再需要私有协议去凑满功率。反向信号是：如果小米 120W、华为 SCP 这类私有快充继续在旗舰机上占主角，那「能握手私有协议」仍然是硬通货，纯智能站在国内反而卖不动。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我押的三个判断，和它们的退路</span></h2>
+<p>第一个判断：**远程启停会先在桌面站落地，短期内不会进旅行充电头**。旅行头一共两个口、几十瓦，人就在旁边，多一个 Wi-Fi 模组是纯成本。成立条件是桌面站的单价能撑住模组与认证的加价；反向信号是出现百元级带 App 的单口充电头——那说明模组成本掉得比我想的快。</p>
+<p>第二个判断：**「远程暂停」会被写进说明书的安全章节，而不是只当卖点**。因为一旦用户以为它等于断电，出事时的责任会回到厂商。成立条件是平台方开始要求这类功能标注「非物理断开」；反向信号是电商详情页把它和「充满自动断电」并排放在同一张卖点图里，不做区分。</p>
+<p>第三个判断：**能效标准会把「永远在线」逼成「按需在线」**。GB 20943-2025 在 2027 年 2 月 1 日实施，桌面设备常插墙上，待机功耗躲不过去。成立条件是监管按标称值抽检而不是只看送检样机；反向信号是市面上大批联网充电器仍标着「待机 &lt;0.5W」却给不出测试条件——那说明这条线还没真正咬人。</p>
+<p>我把这三条写在这里，不是为了显得笃定。是因为充电这件事正在从「插头与插座」变成「设备与账号」——一旦连上网，它就要按联网设备的规矩被算账：功耗、固件、责任、以及断网之后还能不能干活。屏幕让我们看见了电流，Wi-Fi 让我们够得着开关，但真正决定这东西能不能长期待在桌上的，还是那笔一年一年算下去的小账。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
