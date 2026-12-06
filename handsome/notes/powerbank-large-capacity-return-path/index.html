@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>那条回头路：两万五千毫安的机器退不回来 — 涵哥（Alan）</title>
+<meta name="description" content="从 12 月 5 日充电头网早报里 BMS 进新国标移动电源这条小消息讲起，讲清一台 20000mAh 以上的机器过了哪几道坎：个人寄不了锂电池、唯一收件通道卡在两万毫安、机场自弃与七天暂存、售后判责要看循环与温度记录，以及 149 到 499 那条价格带里谁在替运费买单。">
+<link rel="canonical" href="https://www.gulangma.com/notes/powerbank-large-capacity-return-path/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="那条回头路：两万五千毫安的机器退不回来 — 涵哥（Alan）">
+<meta property="og:description" content="从 12 月 5 日充电头网早报里 BMS 进新国标移动电源这条小消息讲起，讲清一台 20000mAh 以上的机器过了哪几道坎：个人寄不了锂电池、唯一收件通道卡在两万毫安、机场自弃与七天暂存、售后判责要看循环与温度记录，以及 149 到 499 那条价格带里谁在替运费买单。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/powerbank-large-capacity-return-path-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/powerbank-large-capacity-return-path/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">The Return Path<br>What a 25,000mAh Power Bank Cannot Do</span><span class="t-cn">那条回头路<br>一台两万五千毫安的机器，卖得出去，退不回来</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 5 December, ChargerLAB's daily brief carried two quiet lines: a BMS chip maker shipping into new-standard power banks, and a 10,000mAh unit joining the queue. Neither is a launch. But together they point at something the spec sheet never mentions — that above 20,000mAh, the return path closes.</span><span class="t-cn">十二月五日，充电头网那页早报上躺着两条不起眼的消息：一家 BMS 芯片厂的方案进了多款新国标移动电源，另一台一万毫安的机器亮相。两条都不是发布会。但它们合起来指向规格表从来不写的那件事——过了两万毫安这道坎，回头路就窄了。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-06 18:21:40</span><span class="t-cn">发布于 2026-12-06 18:21:40</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/powerbank-large-capacity-return-path-cover.webp" alt="A black rounded rectangular power bank lying flat on mustard-yellow fabric, a black lanyard coiled in front of it" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A black rounded rectangular power bank lying flat on mustard-yellow fabric, a black lanyard coiled in front of it</span><span class="t-cn">一台黑色圆角长方体充电宝平放在姜黄色布料上，前面盘着一根黑色挂绳</span><span class="cover-time">封面 · Cover · 2026-12-06 18:21:40</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">十二月五日，星期六。我蹲在老陈档口后面的小马扎上刷手机，充电头网那页「12 月 5 日充电早报」翻下来，大部分条目跟我没关系——苹果欧规 40W 充电器评测、航嘉那台屏显充电站过了两组快充测试、谷歌 Pixel 11 的快充规格图。夹在中间有两条很短的：一条是「移动电源新国标实施在即，芯海科技 BMS 获多款产品采用」，另一条是「充客 10000mAh 新国标移动电源亮相，支持 22.5W 快充」。</p>
+<p class="story-lede">两条都不是发布会，也没有价格。按行业新闻的标准，这种消息第二天就沉底了。</p>
+<p class="dropcap">但我盯着「BMS 获多款产品采用」这行字看了很久。因为这一行说的不是一台机器，是一整批机器开始装上会记账的脑子。而记账这件事，恰好是我今年在客户那边被问得最多、又最难答的一段——不是「你这台能不能充三次手机」，是「我这批货要是退回来，走得通吗」。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>一颗会记账的芯片，先把话说清楚</span></h2>
+<p>先把 BMS 这三个字母讲明白，不然后面全是空话。它是电池管理系统，管的是这块电芯组现在多少伏、多少度、这一路电流多大、还能放多少、已经循环了多少次。</p>
+<p>以前的充电宝里也有保护电路，但那是「保险丝型」的：过流了就断、过温了就停，平时不吭声。机器里到底发生过什么，只有它自己知道，用户和售后都看不见。</p>
+<p>新国标把这件事翻过来了。工信部组织制定的《移动电源安全技术规范》，编号 GB 47372—2026，2026 年 3 月 31 日发布、4 月 3 日正式公布，2027 年 4 月 1 日起实施，中间留了 12 个月过渡期。新华网 4 月 4 日那篇稿子写得很清楚：标准要求电池电压、温度这些关键参数实时监测，还要求产品具备异常信息存储与读取功能。充电头网 12 月 5 日这条「芯海科技 BMS 获多款产品采用」，说的就是这类芯片开始批量进整机了。</p>
+<p>我不太关心芯片厂的名字，我关心的是它对售后那一段的影响：从这批机器开始，一台充电宝过热过几次、在哪个温度区间降过功率、循环了多少圈，是有记录可查的。以前客户拿着一台鼓包的机器来找我，双方只能靠猜；以后大概率能调出记录，谁的责任一清二楚。</p>
+<p>这句话对卖货的人是好事，对退货的人是另一回事。因为能记账的机器，也意味着「我不知道」这个借口没了。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>卖出去容易，退回来先卡在快递这一关</span></h2>
+<p>十二月六日，星期天，深圳下了半天小雨。我上午在仓库帮客户点一批 25000mAh 的货，一百二十台，纸箱堆到腰那么高。点完货客户问了一句：这批要是客户不要了，退回来走什么？</p>
+<p>我当场答不上来。不是不知道流程，是知道得太清楚，反而不好开口。</p>
+<p>充电宝里头是锂电池。国家邮政局、公安部、国家安全部联合发布的《禁止寄递物品管理规定》里，锂电池这一类按易燃易爆物品归到禁寄的范围，这一点各家快递执行得比条文还狠。2026 年 3 月 25 日新京报那篇调查写得很直白：顺丰小程序里只要填「充电宝」，立刻跳出「高风险电池类快件，暂不符合收寄标准」，有 3C 认证也不行；圆通、中通、申通、韵达、极兔、菜鸟驿站，个人散单基本一刀切。</p>
+<p>商家能寄，是因为另外一套东西：跟快递公司签安全协议、在邮政管理部门备案、缴保证金、用防火包装、走陆运专线，出了事商家担责。所以同一台机器，从商家发到买家手上是通的，从买家手上退回商家，路就断了。</p>
+<p>断在哪里，还有一个更细的口子。媒体整理过的快递口径里，唯一还对个人开放的那条通道，条件之一是容量不超过 20000mAh——大约 100Wh；而且要求 3C 标识清晰、不在召回批次、外观无鼓包破损，只能走陆运不能走航空。京东快递更窄，只收京东自营商品的退货。</p>
+<p>这意味着什么，我算给客户听：两万毫安这一档，20000×3.7÷1000，是 74 瓦时，卡在门槛里面，理论上还有一条缝。往上走一格，25000mAh 乘 3.7 伏是 92.5 瓦时，数字还在 100Wh 以下，但整机已经不在那条「两万毫安以内」的口径里了。再往上到 30000mAh，111 瓦时，连民航那条免申报线都过不去。</p>
+<p>所以「大容量」这三个字在售后这一端会变成一句反向的话：容量越大，越退不回来。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-large-capacity-return-path-scene1.webp" alt="一台深灰色长方体充电宝竖立在浅灰石面台面上，旁边放着一只插了干花的米黄陶瓶" loading="eager"><figcaption><span class="t-en">A dark grey rectangular power bank standing upright on a pale grey stone surface, a beige vase of dried flowers beside it</span><span class="t-cn">一台深灰色长方体充电宝竖立在浅灰石面台面上，旁边放着一只插了干花的米黄陶瓶</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">03</span><span>机场那道口子：自弃、暂存七天、送行人带回</span></h2>
+<p>差旅场景里，这件事发生得更早——不等退货，在安检口就发生了。</p>
+<p>民航的口径这几年一直是三分档：额定能量 100Wh 及以下随身携带、不用批准；100Wh 到 160Wh 之间要提前找航空公司申请，批准了也只能带两块；超过 160Wh 不许带。所有充电宝一律不许托运，飞行全程也不许拿来给设备供电。2025 年 6 月 26 日民航局那份紧急通知之后，又加了一条：没有 3C 标识、标识不清、属于召回型号或批次的，不许带上境内航班，从 6 月 28 日起执行。</p>
+<p>被拦下来之后有三条路，各地机场给的答案不一样，这些细节我一条条记过：</p>
+<p>北京首都机场对不合规充电宝提供 7 个自然日的免费寄存，北京日报 2026 年 7 月 11 日那篇稿子里写明了；深圳宝安机场的暂存点在航站楼四层值机岛 B 岛岛尾柜台，暂存期 7 天，凭回执单领取，逾期按自弃处理；西安咸阳和郑州新郑走的是行李寄存，一天 10 元；青岛胶东干脆不暂存，只能交给送行人或者现场寄。长沙黄花机场 2025 年 6 月 30 日接受采访时说的数字是，新规适应期日均拦截超过一千个。</p>
+<p>档口里常有人问我「机场不是有快递点吗」。有，但那是另一道门：机场的快递点收不收，还是看那套锂电池口径，不是看你人在机场就放宽。</p>
+<p>我在这一节想说的判断是：大概率，机场拦截之后的处置，会从「旅客自己想办法」慢慢变成「机场统一收、统一销毁」。成立的条件是各地机场把暂存和自弃的流程做成标准动作、并公开处置去向——深圳和首都机场已经在这么做了。反向信号是：如果明年还有机场只给一句「您自己处理」，或者二手平台上继续出现成批标着「机场拦截」的低价货，说明这条链还没闭上。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>三个口一起插，是谁在替你记账</span></h2>
+<p>回到机器本身。大容量这件事，一半是给多设备用的——手机、平板、轻薄本一起出门，谁都不想带三个充电头。</p>
+<p>但「三个口同时插」在机器内部不是三份功率，是一张分配表。总功率有上限，哪个口先插、插的是什么设备、需不需要 PPS 或 UFCS 这些协议握手，都会让这张表重排一次。这一点我在别的稿子里写过，这里不重复。</p>
+<p>我要补的是另一面：这张表也是售后判责的证据。</p>
+<p>举一个真实的场面。上个月有个做企业采购的客户，一次性给销售团队配了几十台大容量机器，两个月后陆陆续续有七八台反馈「充一会儿就停」。客服第一反应是「是不是线的问题」，第二反应是「是不是你插了两个口」。在没有记录的时代，这种对话会无限循环，最后通常是商家认赔换新。</p>
+<p>装了 BMS 之后不一样了：机器自己记着那段时间的温度曲线、每一路的电流、有没有触发过降功率、循环了几次。如果记录显示它长期在四十多度的高温环境里被两口同时抽，那这台机器的工况就不是「正常使用」；如果记录是干净的，而机器确实停充，那就是产品问题，该换就换。</p>
+<p>所以我的判断是：大概率，接下来一年里「售后判责」会从口头争论变成读数据。成立的条件是整机厂愿意把记录开放给渠道和售后，而不是只留在自家 App 里；反向信号是：如果新机的详情页还在强调「智能屏显」，却对「记录能不能导出、售后认不认这份记录」一个字不提，那这套东西就只是给消费者看的装饰。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>一台两万五的机器，售后账算到哪一步</span></h2>
+<p>星期天下午我把那批货的单据摊在桌上，算了一遍退货的真实成本。这一算，比容量本身有意思得多。</p>
+<p>先看价格带。洛图科技线上监测的数字是，2026 年 10 月中国移动电源线上主流市场零售量 299.1 万台，同比下降 33.3%，零售额 4.3 亿元，同比下降 26.3%，当月均价 144.7 元（快科技 11 月 24 日转述）。均价往上走的原因不是需求变旺，是成交结构往两头分：百元以下和 200 元以上同时扩张，中间 100 到 199 元那一段在退。</p>
+<p>两万毫安以上这一档，价格从一百多铺到四五百，差三倍多。差价里有一部分是电芯和结构的真实成本，也有一部分是售后预留——同一台机器卖 149 和卖 499，出事之后的处理方式完全不同：前者通常「直接补发一台」，因为退回的运费加检测费已经超过机器成本；后者才有条件走检测、走维修、走判责。</p>
+<p>算到这里就很清楚了：大容量机器的售后，本质是一道运费题。</p>
+<p>个人寄不了，只能商家下单让快递上门。商家要备防火包装，要走陆运专线，要有人签收后先做外观确认，再判断能不能上测试台。如果机器鼓包了，连上车这一关都过不去，只能按无害化处理——2025 年那轮召回里，安克给用户寄防火袋、安排上门取件，仍有用户反馈快递拒收；罗马仕和安克后来都给了盐水浸泡的办法，泡 24 小时再当有害垃圾投放，拍视频作为退款凭证。</p>
+<p>我不认为这套流程明年会变松。我的判断是：大概率，2027 年 4 月新国标正式实施之后，合规机器更容易寄——因为标识、编码、记录全了，承运方敢收；但不合规的旧机器会更难寄，连机场那道口子都会越收越紧。成立的条件是承运方开始按「有没有唯一性编码、有没有新标准证书」来分层收件；反向信号是：如果一年后快递的政策还是只看「是不是充电宝」四个字，那这套分层就没发生，我这句押早了。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-large-capacity-return-path-scene2.webp" alt="一台浅灰色长方体充电宝竖在白色台面上，右侧摊着一块米白色布料，左下角一段黑线" loading="eager"><figcaption><span class="t-en">A light grey rectangular power bank standing on a white surface, cream fabric at the right, a black cable at the lower left</span><span class="t-cn">一台浅灰色长方体充电宝竖在白色台面上，右侧摊着一块米白色布料，左下角一段黑线</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我押的三句，什么算我押错</span></h2>
+<p>写完这一圈，我把三句话摆在这里，也把退路写清楚。</p>
+<p>第一句：大概率，两万毫安这一档会在明年成为「能卖也能退」的分界线，而 25000mAh 以上的机器会越来越像「一次性生意」——买之前想清楚，买之后别指望退换顺畅。成立的条件是快递对个人寄递的口径继续卡在两万毫安、民航继续按 100Wh 划线。反向信号是：如果哪天有平台推出「大容量电池上门取件」的专门服务，并且写进售后条款，那这条界线就被推平了，我这句就错了。</p>
+<p>第二句：大概率，BMS 记录会成为售后的第一份证据，取代现在「客服听描述」的流程。成立的条件是整机厂把数据接口开放给渠道，并且愿意在判责时认这份记录。反向信号是：新一批机器照样在详情页只写「智能管理」四个字，售后拿不到任何一条温度或循环记录——那就是只有名词，没有账本。</p>
+<p>第三句：大概率，大容量这一档的价格会继续往两头走，中间那一段最难受。成立条件是白牌货盘继续补位、头部把 200 元以上做成形态与协议的主场。反向信号是：明年大促里 25000mAh 的机器重新出现 129、139 这种价，并且销量真的起来了——那说明用户愿意为容量承担重量和售后风险，中段又会被重新填满，我这句就站不住。</p>
+<p>天色暗下来，仓库的铁闸拉了一半。客户把最后一箱货搬上车，回头问我：「那以后客户要退，我就让他别拆包装，对吧？」</p>
+<p>我说对，但也补了一句：拆了也未必退得回，这不是包装的事，是这台机器从出厂那天起，就带着一张别人看不见的运输许可证，能不能回头，得看那张证还在不在。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
