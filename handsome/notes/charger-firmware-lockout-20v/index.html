@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卡在二十伏的那一刻——高端充电头开始出「软件故障」 — 涵哥（Alan）</title>
+<meta name="description" content="12 月 4 日雷科技报道酷态科 10 号 Ultra 充电头固件故障：协议芯片极低概率不响应，输出锁在 20V，可能损坏耳机、鼠标等低压设备；酷态科 11 月 19 日承认、11 月 18 日推 OTA，11 月 27 日补偿方案落地，18 个月内可退换。涵哥从这台 120W 四口充电头讲起：多口多协议把风险搬进固件、充电头为什么要打补丁、售后这本账怎么算，以及押三个判断。">
+<link rel="canonical" href="https://www.gulangma.com/notes/charger-firmware-lockout-20v/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="卡在二十伏的那一刻——高端充电头开始出「软件故障」 — 涵哥（Alan）">
+<meta property="og:description" content="12 月 4 日雷科技报道酷态科 10 号 Ultra 充电头固件故障：协议芯片极低概率不响应，输出锁在 20V，可能损坏耳机、鼠标等低压设备；酷态科 11 月 19 日承认、11 月 18 日推 OTA，11 月 27 日补偿方案落地，18 个月内可退换。涵哥从这台 120W 四口充电头讲起：多口多协议把风险搬进固件、充电头为什么要打补丁、售后这本账怎么算，以及押三个判断。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/charger-firmware-lockout-20v-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/charger-firmware-lockout-20v/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">Stuck at Twenty Volts<br>When a Premium Charger Fails in Firmware</span><span class="t-cn">卡在二十伏的那一刻<br>高端充电头开始出「软件故障」</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 4 December Leitech published a piece about an owner whose 120W four-port charger locked its output at 20V and damaged low-voltage accessories. Cuktech had admitted the fault on 19 November and pushed an OTA update the day before. The risk in premium chargers is moving from hardware into firmware.</span><span class="t-cn">12 月 4 日，雷科技写了一台 120W 四口充电头：协议芯片在极低概率下不响应，输出电压停在 20V，插上耳机、鼠标就可能烧掉。酷态科 11 月 19 日公开承认，前一日已推 OTA。高端充电头的风险，正在从硬件搬进固件。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-06 11:50:00</span><span class="t-cn">发布于 2026-12-06 11:50:00</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/charger-firmware-lockout-20v-cover.webp" alt="A plain white rounded cube charger lying on a pale oak table, a coiled black cable at the lower left" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A plain white rounded cube charger on a pale oak table, a coiled black cable at the lower left</span><span class="t-cn">白色圆角小方块充电器平放在浅木桌上，左下一圈盘好的黑线，背景是窗帘和一枝绿植</span><span class="cover-time">封面 · Cover · 2026-12-06 11:50:00</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><h2 class="story-chapter"><span class="story-num">01</span><span>十二月四日晚上，一台充电头被写成了「翻车」</span></h2>
+<p class="dropcap">那天晚上我在改一个桌面的走线，手机弹出一条推送，标题起得很不客气：200 块！我买了一台「翻车」的充电头，酷态科怎么了？</p>
+<p>我点进去。雷科技 12 月 4 日晚上发的稿子，作者小雷为了出差减负，买了一套酷态科 25 号 SE 充电宝加 10 号 Ultra 充电头的套装，想把旧的、已经坏掉的充电宝替下来。结果套装到手没多久，那台 10 号 Ultra 就出了事。</p>
+<p>我先把这台机器的规格抄在本子上：3C1A 四个口，最高 120W 输出，支持 PD、PPS、UFCS、小米快充、华为 SCP／FCP、QC 这一串协议，正面一块 1.57 英寸的屏，还能绑进米家 App。京东自营首单到手价 189 元，比市面上普通的 120W 氮化镓多口头要贵一截。</p>
+<p>这台机器放在两年前，是我会攒两个月零花钱去买的东西。四口、120W、屏、协议全、能联网。参数表上没有一处短板。</p>
+<p>可它出的问题，恰恰不在参数表上。</p>
+<p>酷态科 11 月 19 日公开承认：这款产品在极低概率下会出现协议芯片不响应的情况，存在损坏部分低压设备的隐患。翻译成我听得懂的话就是——充电头里那颗负责跟设备「对话」的芯片，有时候会卡住不说话，然后输出电压没有按规矩退回去。</p>
+<p>雷科技那篇稿写得更具体：芯片极低概率卡死，导致最高输出电压维持在 20V。你拿它给手机、笔记本充电，20V 是正常的；但你顺手插一副蓝牙耳机、一个无线鼠标的接收器，那些东西只认 5V。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>二十伏，是协议没有退回去</span></h2>
+<p>我自己拆过几个充电头，也看过不少拆解图，所以这一段我想讲慢一点。</p>
+<p>USB PD 这套协议，固定电压档是 5V、9V、12V、15V、20V 这几档。任何一次充电开始，都是先在最安全的 5V 上握手，设备说「我能吃 9V」，充电头才升上去；谈到 20V，是双方都点头之后的事。整个过程像两个人谈价，一步一步加，任何一步对方不回应，就该退回起点。</p>
+<p>「锁在 20V」这句话的重量，就在这里。它不是「充得快了一点」，是这套谈价的流程停在了最后一档，没有回退。</p>
+<p>正常的充电头有两层保险：一层是协议层，谈不拢就退回 5V；一层是硬件保护，过压、过流、过温各自有一条独立的回路，不该依赖软件。这次出问题的是第一层。而第二层为什么没拦住，稿子里没有写，我也不打算替厂商猜——我只能说，这说明「协议层出问题、硬件层兜底」这条链，至少在这一个失效模式下没有接住。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-firmware-lockout-20v-scene1.webp" alt="白色圆角小方块充电头，插脚朝上搁在米白亚麻布上" loading="eager"><figcaption><span class="t-en">A white rounded cube charger with its pins facing up on cream linen</span><span class="t-cn">白色圆角小方块充电头，插脚朝上搁在米白亚麻布上</span></figcaption></figure>
+<p>我把这件事讲给我同桌听。他第一反应是：「那不插耳机不就行了。」</p>
+<p>这句话没错，但它把责任推给了用户。一台卖 189 元、主打「协议全、口多、能联网」的充电头，用户买它就是为了什么都能插。要求用户记住「哪个口能插耳机」，等于承认这台机器的说明书应该写上一行：本产品部分状态下输出电压异常，请自行判断。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>复杂度是风险的另一个名字</span></h2>
+<p>雷科技那篇稿里有一段分析，我认为是全文最值钱的部分，大意是：支持的协议越多、充电口越多，设备复杂度就越高，而复杂度往往是风险的来源。</p>
+<p>这句话我可以从工程角度补完。</p>
+<p>一个三口、四口的充电头，里面不是「一个变压器带几个口」，而是几路独立的 DC-DC 变换器、几套协议状态机、几个热源被压进同一个壳里。每多支持一种协议，就多一组握手分支和状态跳转；每多一个口，就多一条「这个口插了什么、那个口还剩多少功率」的分配逻辑。</p>
+<p>真正难的不是正常路径，是边缘工况：热插拔的一瞬间、线材接触不良导致电压抖一下、设备回了一个不合规的应答、两个口同时从满载掉到空载。这些组合会成倍地长。厂家的实验室能测完常规组合，但测不完所有组合的排列。</p>
+<p>再加上功率密度。120W 塞进一个能放进口袋的壳，单位体积的热流密度很高，设计余量本来就薄。软件要留余量、硬件也要留余量，两头挤在一起，任何一头判断错，就没有第二次机会。</p>
+<p>这就是我这两年在配件行业看到的一个转向：以前充电头出问题，多半是电容鼓了、焊点虚了、线材铜丝不够；现在越来越多是「某个状态下它做了错误的决定」。前者是物料问题，换料、加检验就能压下去；后者是逻辑问题，只有把异常路径一条条走完，才可能发现。</p>
+<p>而异常路径，恰恰是最难测、最不容易在发布会上讲的部分。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>充电头也要打补丁</span></h2>
+<p>11 月 18 日，也就是公开承认问题的前一天，酷态科推送了 OTA 升级。11 月 27 日，快科技报道补偿方案落地：已经可以通过店铺客服申请，三款配件三选一——PD 20W 充电器（型号 HA716C）、6A 挂绳充电线 20 厘米（CTC620S）、6A 编织充电线 15 厘米（CTC615S）。前两样在网上的售价都是 24.9 元。后续固件版本号是 2.1.2_0079。</p>
+<p>我看到「OTA」这两个字的时候，心里是有点发凉的，也有点服气。</p>
+<p>发凉是因为：一台充电头，居然需要像手机一样打补丁。这意味着它出厂那天，软件并没有真正定稿，或者至少没有把所有路径走完。服气是因为：它至少还能打补丁。同样是这个故障，如果发生在一台没有联网能力的老式充电头上，厂商唯一的办法就是召回、换货，或者干脆装死。</p>
+<p>这里有一个我越想越觉得重要的分界线：能 OTA 的产品，和不能 OTA 的产品，风险的性质不一样。</p>
+<p>不能 OTA 的充电头，出厂即定型。它的好处是「所见即所得」，坏处是错了就只能靠硬件兜底，兜不住就是事故。能 OTA 的充电头，理论上可以越用越稳，但它的前提是——厂商愿意持续投入，用户愿意配合升级，而且升级这条路本身不能成为「先上市、后修复」的借口。</p>
+<p>这次事故里，最早被官方确认的受损案例出现在 2026 年 6 月。从 6 月到 11 月推送固件，中间隔了将近半年。雷科技的解释是样本太少、难以复现和定位根因；论坛上还有说法称，今年 1 月就有零星讨论，只是数量不多没被重视。这个时间差，比故障本身更值得记住：低概率的软件故障，最难的不是修，是承认它存在。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-firmware-lockout-20v-scene2.webp" alt="白色圆角小方块充电器搁在深灰台面上，背后浅灰墙面，上方大片留白" loading="eager"><figcaption><span class="t-en">A white rounded cube charger on a dark grey surface with a pale grey wall behind</span><span class="t-cn">白色圆角小方块充电器搁在深灰台面上，背后浅灰墙面，上方大片留白</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">05</span><span>十八个月、三选一，和一笔没人算过的账</span></h2>
+<p>补偿方案出来之后，我在几个群里看到两种反应。</p>
+<p>一种说：还行，18 个月内买过的可以退货退款，或者拿补偿，态度算可以。另一种说：我买的是充电头，不是彩票，凭什么要担心自己抽中那一台。</p>
+<p>两种都对。但我想把这笔账摊开算一次，因为这是渠道和品牌真正会疼的地方。</p>
+<p>第一笔是退货物流和检测。18 个月的窗口意味着，一台 2025 年买的机器，到 2027 年还能退。退货回来不能直接再卖，要检测、要分级、要折价，这部分成本不会写在补偿公告里。</p>
+<p>第二笔是补偿物料的成本。三选一里的 PD 20W 充电器和两根线，网上售价 24.9 元，出厂成本当然低于这个数，但乘以可能申请的台数，再加仓储和快递，是一笔实钱。</p>
+<p>第三笔最隐形：信任折价。雷科技那篇稿里提到，在黑猫投诉平台搜「充电头」，能查到 10162 条结果，其中不乏高端产品。这个数字不代表这一家的问题有多严重，它代表的是整个品类里，用户遇到问题后愿不愿意再买第二台。一个品牌花几年把「高端」两个字立起来，一次固件事故就能把它打回「参数好看」那一栏。</p>
+<p>我也想到另一面：这次事件里，厂商给出的窗口是 18 个月，而不是常见的 7 天、15 天。这个长度在配件行业不算常见。它当然可以被解读为诚意，也可以被解读为「厂商自己知道这批货的问题面有多宽」。我不替它下结论，我只把两个解读都放在这里。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我押的三个判断，和它们的退路</span></h2>
+<p>写到这儿，该说我自己的判断了。按我写东西的规矩，每个判断都要跟一个「什么情况下成立」和一个「什么信号出现就说明我错了」。</p>
+<p>**第一个判断：大概率到 2027 年，中高端多口充电头的产品定义里会多出一条「异常回退」的硬指标——不是写在协议列表里，而是写在说明书和详情页里，比如「任一端口异常时自动回落 5V」「单口故障隔离，不影响其余端口」。**</p>
+<p>成立条件：头部两三家把这次事故当成品类问题，而不是某一家的问题，愿意在宣传口径上主动提「失效模式」。反向信号：半年后新品发布会仍然只讲瓦数、口数、协议数量，谁都不提异常路径——那就说明这次事故只被当成一次公关事件处理掉了。</p>
+<p>**第二个判断：大概率固件版本号和 OTA 记录，会慢慢变成渠道收货和二手交易时的核价项，像今天买二手手机要看系统版本一样。**</p>
+<p>成立条件：再出现一起跨品牌的固件类事故，让「这台机器修过没有」变成一个必须回答的问题。反向信号：一年内用户买充电头仍然只看瓦数和口数，卖家也从不提固件版本——那这条判断就不成立，我会把它划掉。</p>
+<p>**第三个判断：大概率 60W 到 240W 这一段的价格带不会因为这次事故整体下移，反而会更明显地分成两头——一头是「屏 + 多协议 + 联网」继续往上走，一头是「少口、少协议、稳定」重新变成销量主力。**</p>
+<p>成立条件：屏和协议仍然是能讲清楚的差异化，而且有用户愿意为「看得见」付钱。反向信号：渠道端把无屏 65W 单口重新做成爆款，且定价回到百元以内——那说明用户用钱包投票，选了「简单」。</p>
+<p>三个判断里，我自己最有把握的是第一个。因为这次事故真正暴露的不是某一颗芯片，而是一个顺序问题：过去十年，配件行业先解决「能不能充得快」，再解决「能不能同时充」，最后才轮到「出错的时候怎么办」。现在第三件事被推到了台面上。</p>
+<p>我今年十六岁，桌上那台充电站是自己一块一块攒起来的。这次看完那篇稿，我做了一件很小的事：把家里所有只认 5V 的小设备——耳机、鼠标接收器、手环——单独收进一个盒子，充电只用那台老的单口 5V 头。</p>
+<p>不是因为我怕，是因为我突然意识到，那些标着 120W、140W、240W 的数字，讲的都是它状态最好的时候。而一台充电器真正的品质，是它状态最差的那一次，还记不记得退回 5V。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
