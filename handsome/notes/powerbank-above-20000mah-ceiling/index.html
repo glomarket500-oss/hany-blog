@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两万毫安以上，是一段走不上去的坡 — 涵哥（Alan）</title>
+<meta name="description" content="从 12 月 8 日首批八款新国标充电宝额定能量全卡在 74Wh 讲起，说清两万毫安以上这一段为什么走不上去：一百瓦时红线怎么算、容量每涨一格重量和自充时间怎么涨、三个设备一趟差旅电量怎么分、标称两万实际用不到一万三的转换损耗，以及两百到五百这条坡谁在买两万七。">
+<link rel="canonical" href="https://www.gulangma.com/notes/powerbank-above-20000mah-ceiling/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="两万毫安以上，是一段走不上去的坡 — 涵哥（Alan）">
+<meta property="og:description" content="从 12 月 8 日首批八款新国标充电宝额定能量全卡在 74Wh 讲起，说清两万毫安以上这一段为什么走不上去：一百瓦时红线怎么算、容量每涨一格重量和自充时间怎么涨、三个设备一趟差旅电量怎么分、标称两万实际用不到一万三的转换损耗，以及两百到五百这条坡谁在买两万七。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/powerbank-above-20000mah-ceiling-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/powerbank-above-20000mah-ceiling/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">Above 20,000mAh<br>The Slope You Cannot Climb</span><span class="t-cn">两万毫安以上，是一段走不上去的坡</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 8 December I copied the rated energy of the first eight new-standard power banks onto paper. Every 20,000mAh unit landed around 74Wh. Not one cleared the 100Wh line. The shelf prints 20,000, 25,000, 27,000 — but what actually boards the plane sits below the same number.</span><span class="t-cn">十二月八日，我把首批八款新国标充电宝的额定能量抄在纸上。两万毫安那一档，全都落在七十四瓦时附近，一台都没越过一百瓦时那道线。货架上写着两万、两万五、两万七，真正能带上飞机的，卡在同一个数字下面。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-08 18:00:00</span><span class="t-cn">发布于 2026-12-08 18:00:00</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/powerbank-above-20000mah-ceiling-cover.webp" alt="A plain matte black rectangular power bank standing on light grey fabric, a braided USB-C cable coiled beside it" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A matte black rectangular power bank standing on light grey fabric, a braided USB-C cable coiled beside it</span><span class="t-cn">一台黑色长方体充电宝立在浅灰布面上，旁边盘着一根编织数据线</span><span class="cover-time">封面 · Cover · 2026-12-08 18:00:00</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">十二月八日，星期一。我把充电头网那篇《首批新国标充电宝阵容扩至 8 款》翻出来，又看了一遍。八台机器，安克、倍思、华为、美团、图拉斯、传应、绿联、小米，一家一台。我拿笔把它们额定能量一个个抄在纸上：安克 A110W 是 74Wh，小米 PB2021 也是 74Wh，华为 P0023 是 43.66Wh，倍思 E00363 是 37Wh，美团那台共享的 27.75Wh。</p>
+<p class="story-lede">两万毫安那一档，全部落在七十四瓦时附近。一台都没有越过一百瓦时。</p>
+<p class="dropcap">这件事我盯了不是一天了。过去一个月，柜台前、仓库里、客户发来的选品清单上，「两万毫安以上有没有」这句话我听了不下五十遍。每个人都说想要更大的，两千五、两万七、三万。可这八款里，没有一家敢把过了两万毫安的机器做成主推——不是做不出来，是那块坡，走到一半就上不去了。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>货架上那排数字，到两万七就到顶了</span></h2>
+<p>我在京东搜过一遍「两万毫安以上」，把价格打出来，排成一排。最上面是一万毫安的，往下是两万，再往下有一截两万五千、两万七千的，价格从两百多跳到四五百，再往上三万毫安那几台，多半是给户外电源做配套的大块头，手提式的，不叫随身充电宝了。</p>
+<p>真正能揣进包里、带上飞机的那一段，到两万七千毫安就基本到顶。再大，要么过不了安检，要么重得没人愿意背。</p>
+<p>为什么偏偏卡在两万七？不是厂商商量好的，是那道线画的。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>一百瓦时这道线，是用瓦时算的，不是毫安时</span></h2>
+<p>民航那条规定，写的不是毫安时，是瓦时。额定能量不超过一百瓦时，可以随身带；一百到一百六十瓦时，要航司批；超过一百六十瓦时，连托运都不行。</p>
+<p>瓦时怎么换算？电池的毫安时，乘上电芯的标称电压，再除以一千。充电宝的电芯是锂离子，标称电压一般在三点七伏上下。两万毫安时乘三点七伏，除以一千，是七十四瓦时。这就是为什么两万毫安的机器，额定能量清一色写着七十四瓦时左右——它们电芯一样，这个数字是算出来的，不是标出来的。</p>
+<p>那道一百瓦时红线，换算回毫安时，大概在两万七千毫安。再往上，三万毫安时乘三点七伏是一百一十一瓦时，就过了一百那道坎，得走审批，随身带上飞机就麻烦了。</p>
+<p>所以「两万七」不是产品规划的巧合，是一百除以三点七，再乘一千的那道算术。货架上那排数字到两万七就停，停在这里，是因为再往上，飞机就不让带了。买一台三万毫安的大块头，图的是容量，卡的是你根本没法随身把它带上那趟差旅。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-above-20000mah-ceiling-scene1.webp" alt="一台黑色设备平放在浅色布料上，容量往上走，别的地方就要往回扣" loading="eager"><figcaption><span class="t-en">A black device lying flat on pale fabric, the cost of going bigger</span><span class="t-cn">一台黑色设备平放在浅色布料上，容量往上走，别的地方就要往回扣</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">03</span><span>容量往上走一格，重量和自充时间跟着走两格</span></h2>
+<p>我拿过手的三台机器，参数我记着。一台两万毫安，二百五六十克；一台两万五千毫安，快到三百六十克；一台两万七千毫安，四百克出头，比一瓶矿泉水沉。</p>
+<p>上了四百克，它就不只是「包里多一样东西」，而是你背包一侧的肩膀会记得它的分量的那种。你出差三天，背着它从早走到晚，第三天你会开始嫌它。</p>
+<p>比重量更磨人的是自充。两万毫安那台，用四十五瓦的输入，从零到满要接近两个小时；两万七那台，同样四十五瓦输入，两个多小时打底。这里有个很多人没算的账：电池越大，你要喂给它的电越多，而充电宝的输入功率不会因为它变大而跟着变大——大多数还是四十五瓦、六十瓦。容量涨一半，自充时间就涨一半，一晚酒店插着它，第二天早上还没满。</p>
+<p>所以「更大的容量」换来的，不只是更长的续航，还有更沉的包、更慢的自己补满。这就是坡走到一半的感觉：你加的每一格容量，都在别的地方往回扣。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>三个设备一趟差旅，电量是怎么被分掉的</span></h2>
+<p>真正决定两万毫安够不够的，不是它标多少，是这趟差旅你有几个要吃电的东西。</p>
+<p>我算过自己最典型的一趟：手机、轻薄本、无线耳机。手机一天两充，一块四千五百毫安的电池，两充就是九千毫安时上下；轻薄本一块五十多瓦时的电池，想补半格，就是二十五瓦时，折回充电宝这头，还要除以一个转换效率；耳机那块小电池几乎可以忽略，但要占一个口。</p>
+<p>三个设备同时插上去，问题就来了。两万毫安的机器，标称三路输出、总功率几十瓦，但它是把一块电池的能量分给三个口，不是三个口各有一块电池。笔记本那头抽得最狠，一抽,手机那头的功率就被压下来。你看着三个口都在充，实际上笔记本吃饱的时候，手机是在慢慢走。</p>
+<p>一趟差旅下来，两万毫安听着很多，真分给三个设备，往往撑不到第二天傍晚。这也是为什么很多人背了台两万毫安，还是会在机场买共享充电宝——不是容量不够，是它被三个口分薄了。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>标两万，用起来不到一万三：虚标和转换损耗</span></h2>
+<p>盒子上写两万毫安时，不等于你能从它身上取走两万毫安时。这里有两层损耗。</p>
+<p>第一层是电压转换。电芯是三点七伏，手机要五伏、九伏、甚至更高，中间要升压，升压就有损耗。行业里一个常见的换算，是从电芯容量到实际可输出容量，打六五折到七折，好一点的能到七成。两万毫安时，实际能吐出来给设备的，往往是一万三千到一万四千毫安时。你在柜台上看到「额定容量一万两千五」这种小字，就是这层损耗之后的真实数字。</p>
+<p>第二层是虚标。有的杂牌，标两万，电芯实际只有一万五，剩下的靠话术补。新国标这两年把这事管严了——要求机身上必须印额定能量、必须能查电芯信息、必须过针刺挤压这些测试。可市面上一堆「新国标」字样的链接，未必真过了全套。我的笨办法是看机身有没有那行瓦时数字，有没有 CCC 标志，能不能扫出电芯型号。三样缺一样，我就当它标的是两万，用的是多少，心里没底。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-above-20000mah-ceiling-scene2.webp" alt="一台黑色设备立在浅木桌上，背景是一扇格子窗和一束干花" loading="eager"><figcaption><span class="t-en">A black device standing on a light wooden desk by a paned window</span><span class="t-cn">一台黑色设备立在浅木桌上，背景是一扇格子窗和一束干花</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">06</span><span>两百到五百这条坡，谁在买两万七</span></h2>
+<p>价格我盯着看了一阵。两万毫安的机器，一百五到三百；两万五千到两万七，三百到五百。贵的这几百块，买的不是多出来的几千毫安时——多出来的那点电，撑不满半个手机。</p>
+<p>买两万七的人，通常是两类。一类是真的要跑长途，一趟绿皮火车、一次露营、一场两天的展会，中间找不到插座，那多出来的七千毫安时，是实打实的续命。另一类是被「更大就好」说服了，买回去发现背了三天嫌沉，最后塞进抽屉，用的还是那台两万毫安的老机器。</p>
+<p>我押的判断是：随着新国标把电芯成本往上推，两万七这一段大概率会越来越像「小众刚需」，而不是大众标配。成立的条件是——安检那套瓦时核查继续收紧，随身带大容量越来越麻烦；只要是这个方向，厂商就更愿意把资源押在两万毫安加多口分配、加快充上，而不是继续堆容量。反过来，一旦哪家把两万七做到和两万毫安一个重量、一个价，这个判断就得推翻。</p>
+<h2 class="story-chapter"><span class="story-num">07</span><span>我押的三句，什么算我押错</span></h2>
+<p>第一句：两万毫安会长期是随身充电宝的主力档，两万七不会成为新的默认。成立条件是航空那道一百瓦时红线不松动、电芯能量密度短期没有大跳。要是哪天电芯密度翻上去，同样重量能塞进三万毫安还不超一百瓦时，这句我就押错了。</p>
+<p>第二句：多设备差旅的痛点，会从「容量够不够」转向「功率怎么分」。成立条件是手机、笔记本、耳机的快充协议继续分裂，一台机器要同时伺候三种协议。要是哪天一个统一协议把这些都收编了，分配这件事就没那么难，我这句也就站不住。</p>
+<p>第三句：这一段坡不会有厂家靠「堆容量」打赢，只会靠「控重量、控自充、控分配」赢。成立条件是消费者被新国标教育过一轮、开始看机身瓦时那行小字。要是大家还是只看盒子上那个大数字，判断就得改。</p>
+<p>坡走到这里，我大概明白为什么那八款新国标里，没有一家把过了两万毫安的机器做成主推。不是不想做大，是这一段坡，往上是红线，往下是重量，左右是价格。真正能站住的，不是标得最大的那台，是你在第三天差旅的傍晚，还愿意从包里掏出来的那台。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
