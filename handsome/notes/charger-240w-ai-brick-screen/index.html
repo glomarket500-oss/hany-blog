@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>240 瓦满血进了 AI 工作站的盒子里——氮化镓、48V 5A，和 EPR 第一次当默认 — 涵哥（Alan）</title>
+<meta name="description" content="12 月 7 日充电头网拆解雅晶源 240W 氮化镓电源适配器（AI 工作站原装标配），同日发布航嘉高能 G140 桌面充电站深度评测。涵哥从这两个动作讲起，把 48V 5A EPR、桌面固定供电、彩屏交互和&quot;原装标配&quot;这件事分开说清。">
+<link rel="canonical" href="https://www.gulangma.com/notes/charger-240w-ai-brick-screen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="240 瓦满血进了 AI 工作站的盒子里——氮化镓、48V 5A，和 EPR 第一次当默认 — 涵哥（Alan）">
+<meta property="og:description" content="12 月 7 日充电头网拆解雅晶源 240W 氮化镓电源适配器（AI 工作站原装标配），同日发布航嘉高能 G140 桌面充电站深度评测。涵哥从这两个动作讲起，把 48V 5A EPR、桌面固定供电、彩屏交互和&quot;原装标配&quot;这件事分开说清。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/charger-240w-ai-brick-screen-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/charger-240w-ai-brick-screen/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">240W Went Into an AI Workstation Box<br>GaN, 48V 5A, and the First Full EPR Default</span><span class="t-cn">240 瓦满血进了 AI 工作站的盒子里<br>氮化镓、48V 5A，和 EPR 第一次当默认</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 7 December Chongdiantou published a teardown of the Yajingyuan 240W GaN adapter bundled with an AI workstation, plus a deep review of Huntkey's High Energy G140 desk station. One is a single 48V 5A PD 3.1 EPR port shipped as a default. The other is a desk that had to earn its wattage across ten ports.</span><span class="t-cn">12 月 7 日，充电头网放出雅晶源 240W 氮化镓电源适配器的拆解（AI 工作站原装标配），同日还有航嘉高能 G140 桌面充电站的深度评测。一台是单口 48V 5A、PD 3.1 EPR 满血的原装标配；另一台要靠十个口、一张屏，才把 140W 用完。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-08 09:48:26</span><span class="t-cn">发布于 2026-12-08 09:48:26</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/charger-240w-ai-brick-screen-cover.webp" alt="A compact dark grey GaN power adapter lying on pale linen fabric with a USB-C cable leading out of it" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A compact dark grey GaN power adapter lying on pale linen, a USB-C cable leaving from one side</span><span class="t-cn">一只深灰色的氮化镓电源适配器横在米白亚麻布上，侧面引出一根 USB-C 线</span><span class="cover-time">封面 · Cover · 2026-12-08 09:48:26</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><h2 class="story-chapter"><span class="story-num">01</span><span>十二月七日的两条稿，一个盒子、一张桌面</span></h2>
+<p class="dropcap">12 月 7 日，充电头网同一天放了两条稿，我都翻完了。</p>
+<p>第一条是拆解报告，主角是深圳市雅晶源科技的一款 240W 氮化镓电源适配器。它的身份不是&quot;又一款大瓦数充电头&quot;，而是某台 AI 迷你工作站随机附带的原装电源——意思是，整机厂把它算进 BOM、算进盒子里、算进售后里。规格上它走到了 USB PD 3.1 EPR 的顶点：单口输出 240W，握手 48V 5A，协议覆盖 PD 3.1 EPR、PD 3.0、PPS、QC、AFC、FCP、SCP、UFCS，外壳是常见的深色塑壳，机身内塞了主动散热。同一天的第二条是航嘉高能 G140 屏显桌面充电站的深度评测，从 12 月 3 日那次开箱继续往下测：4 个 AC、4 个 USB-C、2 个 USB-A 共 10 个输出口，C1/C2 单口 140W，正面一块 TFT 彩屏，实测双口满载到 128.5W，整机总输出稳在 119W 到 132W 之间。</p>
+<p>我把这两条对着看了一晚上。它们不是两台机器的事，是两条路在同一周里各自往前走了一步：一条把 EPR 满血装进盒子当默认；另一台要把&quot;固定桌面&quot;这件事，靠十个口和一张屏撑住。我把判断都压在概率上，条件写在后面。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>48V 5A 进原装盒，是&quot;EPR 从选项变默认&quot;的第一步</span></h2>
+<p>先讲清楚 240W 是怎么算出来的。USB PD 3.1 在原来 5V、9V、15V、20V 之上新增了 28V、36V、48V 三个固定电压档，每档最高 5A；240W 就是 48V 乘 5A。这三年里 140W 已经从旗舰专属降到中端标配，240W 一直停在&quot;评测室里有、渠道里少&quot;的位置——原因不是功率做不出来，是没有一台整机厂愿意为它承担默认责任。</p>
+<p>12 月 7 日这条拆解让我把判断往前挪了一格：240W EPR 大概率会先在&quot;AI 工作站 / 高性能迷你主机&quot;这类品类里，从可选升级变成原装标配，而不是先在消费级充电头零售货架上铺开。理由有三条，都写在 BOM 里——工作站整机厂对电源的一致性、售后责任和认证成本，比自己单独卖一个高端充电头更愿意承担；AI 迷你主机的功耗区间已经越过 200W，48V 5A 是规范内最省事的解；雅晶源做的是&quot;整机厂的电源供应商&quot;这一角色，走的是 B 端量产，不是零售 SKU。</p>
+<p>成立条件写具体点：一是主流 AI 迷你主机和一体机继续把 USB-C 或可转 48V 的 DC 输入当默认输入口；二是 PD 3.1 EPR 线缆（带 E-Marker，能报 5A/240W）的采购成本继续往下走，让整机厂不会为了省几毛钱退回 100W。</p>
+<p>反向信号也清楚：如果接下来半年里，主流 AI 迷你主机开始普遍只用圆口 DC，并且标称功耗稳定超过 240W，那说明 EPR 在整机侧卡住了——厂商嫌 240W 天花板太低，直接绕开规范走 DC 高压。到那时候，240W EPR 会从&quot;工作站默认&quot;退回到&quot;高端充电头专属&quot;。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-240w-ai-brick-screen-scene1.webp" alt="深灰色电源适配器横在米白亚麻布上，侧面引出 USB-C 线，旁边是一台迷你 AI 工作站主机" loading="eager"><figcaption><span class="t-en">Dark grey power adapter on pale linen with USB-C cable, a compact AI workstation box beside it</span><span class="t-cn">深灰色电源适配器横在米白亚麻布上，侧面引出 USB-C 线，旁边是一台迷你 AI 工作站主机</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">03</span><span>一张 240W 的屏，比一张 140W 的屏，看到的不是同一个东西</span></h2>
+<p>我一开始以为这两条稿的屏是同一回事。读完才发现不是。</p>
+<p>雅晶源那台 240W 电源适配器走的是另一条路线：屏幕基本不参与叙事，它的卖点是功率密度和 EPR 满血。240W 是给&quot;一台机器吃满&quot;准备的——48V 5A 一条口跑完，不需要分配、不需要多口协同，握手一次就到顶。屏幕在这个场景里几乎没用，因为只有一个数字要看，而且那个数字常年是 240。</p>
+<p>G140 那块 2.26 英寸 TFT 彩屏，看的是另一件事。它显示的是总输出功率和每一个 C 口的独立功率——十个口同时插东西的时候，谁在吃、吃多少，一眼看得清。深度评测里 2 口到 6 口逐级加设备，整机总输出从 128.5W 一路落到 119W 再爬回 132W，每一口功率动态变化。这时候一块屏就不是装饰了，是账本：你没有 POWER-Z 那种仪器，但你需要知道&quot;我插了六台设备之后，还有多少余量&quot;。</p>
+<p>我的判断是：240W 以上的充电头，屏大概率会退回去变成&quot;可选&quot;；140W 上下的多口桌面充电站，屏大概率会继续往标配走。成立条件是功率分配复杂度继续往上走（十口、十二口）、而用户对&quot;我插了多少&quot;这件事有真实焦虑；反过来，如果有一天厂商把功率分配做成自动的、并且不再显示单口数据（只显示总瓦数），屏就会从账本退化成时钟，变成可有可无的那一块。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>十个口的账本，是给固定工位算的</span></h2>
+<p>G140 的深度评测最有意思的地方不在 140W，在&quot;119 到 132&quot;这个区间。十口满载，整机总输出并没有冲到 140W，而是在 120W 上下浮动。这说明一件事：桌面供电中心的功率预算，不是单口峰值决定，是多口分摊决定。</p>
+<p>这跟充电头零售的逻辑完全不一样。零售充电头讲&quot;单口最高多少&quot;，因为用户买的是峰值——我插笔记本那一下能拿到多少瓦。桌面充电站讲&quot;整机同时能撑多少&quot;，因为用户买的是&quot;我不用再插排插&quot;——十个口同时亮着的时候，我还能不能安心把第三台设备插上去。G140 的 4 个 AC 位最大输出 2500W，USB 侧整机稳定在 119 到 132W，这个数字是算给固定工位看的，不是算给差旅背包看的。</p>
+<p>我把判断压在这里：140W 桌面充电站大概率会继续把&quot;AC 位 + DC 位&quot;同壳做下去，并且把整机 USB 侧总输出稳在 120W 上下这个甜点区间，而不是追求 200W 的整机总输出。成立条件是桌面场景的主流设备功率分布不变——一台笔记本 60 到 100W、一台手机 20 到 40W、其它小设备加起来不到 30W；反向信号是 AI 迷你主机开始普遍进入桌面充电站的 BOM（不再单独配电源），那整机 USB 侧总输出会被推到 200W 以上，甜点区间就要重画。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-240w-ai-brick-screen-scene2.webp" alt="多口桌面充电站立在浅木桌上，正面有一块小屏显示功率，身后排着 AC 插口与 USB 口" loading="eager"><figcaption><span class="t-en">Multi-port desk charging station on a light wood desk, small screen on the front showing wattage, AC and USB ports behind</span><span class="t-cn">多口桌面充电站立在浅木桌上，正面有一块小屏显示功率，身后排着 AC 插口与 USB 口</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">05</span><span>原装标配这件事，比瓦数本身值钱</span></h2>
+<p>12 月 7 日这两条稿里，让我看得最久的是&quot;原装标配&quot;四个字。</p>
+<p>雅晶源 240W 之所以值得单独写一篇拆解，不是因为它是第一台 240W 氮化镓电源——它不是。是因为它出现在一台 AI 工作站的随机盒子里，跟整机一起出厂、一起走质保、一起出现在售后工单上。这件事对充电头行业意味着：240W EPR 第一次进入了一个&quot;不需要说服用户买单&quot;的销售通道。整机厂替用户做了选择，用户开箱就用，不比较、不挑选、不退货。</p>
+<p>我把判断压在概率上：未来半年到一年，整机厂原装标配的 240W 电源适配器数量，大概率会超过零售货架上独立卖的 240W 充电头。成立条件是 AI 迷你主机、高性能一体机继续放量，并且整机厂愿意为 EPR 电源承担认证和售后责任；反向信号是这批整机厂集体退回 140W 或 200W 的中间档——如果 240W 只在评测室里出现、量产 BOM 里没有，说明整机厂也在观望。</p>
+<p>同一件事在 G140 那边是反向的：它不进任何机器的盒子，它要在零售货架上、靠十个口和一张屏，说服一个固定工位的用户。两条路都在往前走，但它们对&quot;用户愿不愿意为瓦数掏钱&quot;这个问题，给了完全相反的答案。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我押注什么，什么信号说明我押错</span></h2>
+<p>最后把三个判断摆一起，方便以后回来对账。</p>
+<p>第一，240W EPR 会先在整机厂原装标配里铺开，而不是先在零售货架上铺开。成立条件：AI 迷你主机和高性能一体机继续放量、EPR 线缆成本继续下行；反向信号：主流整机厂退回 DC 高压绕开 PD 3.1，或 BOM 里普遍选 200W 中间档。</p>
+<p>第二，240W 以上档位大概率不带屏，140W 上下多口桌面充电站大概率把屏当标配。成立条件：多口功率分配复杂度继续往上走；反向信号：功率分配自动化后，屏退化成时钟。</p>
+<p>第三，桌面充电站的整机 USB 总输出会停在 120W 上下的甜点，而不是冲 200W。成立条件：桌面主流设备功率分布不变；反向信号：AI 迷你主机进桌面充电站 BOM。</p>
+<p>这三条我都不能确定。我能做的是把成立条件和反向信号写清楚，等下个月、下个季度的拆解稿出来，一条一条回来对。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
