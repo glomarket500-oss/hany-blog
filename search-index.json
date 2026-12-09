@@ -1,5 +1,15 @@
 [
  {
+  "t": "《登頂 GitHub 的 REA，我第一次覺得「逆向工程」離普通人這麼近》",
+  "e": "REA Topped GitHub, and Reverse Engineering Suddenly Felt Close",
+  "u": "https://www.glomarket.online/post-2026-12-09-rea-reverse-engineering.html",
+  "f": "post-2026-12-09-rea-reverse-engineering.html",
+  "d": "2026-12-09",
+  "s": "AI科技 · 博客点评",
+  "x": "一個開源專案把 Ghidra、IDA、Hopper 包成 139 個 MCP 工具交給 AI Agent，幾天衝上 GitHub Trending 榜首，也引來「把攻擊門檻降低」的質疑。",
+  "b": "title: 登頂 GitHub 的 REA，讓我第一次覺得「逆向工程」這個詞離普通人這麼近 date: 20261008 source: 今日頭條 type: 文章草稿 tags: [REA, 逆向工程, GitHub, AI Agent, MCP, 開源, 技術工具] 登頂 GitHub 的 REA，讓我第一次覺得「逆向工程」這個詞離普通人這麼近 一個叫 REA 的開源專案悄悄釋出在 GitHub 上。名字很直白，Reverse Engineer Anything，逆向工程一切。 24小時，2956顆星。 第三天，47800顆星，直接登頂 GitHub Trending 第一名。 我第一反應是，逆向工程？這不應該是安全研究員、駭客、那些穿著黑色 hoodie 坐在暗房裡盯著十六進位制的人乾的事嗎？ 但當我真的花了一個下午去了解這個專案之後，我的想法完全變了。 坦率的講，REA 的定位用一句話就能概括，給你的 AI Agent 裝上一雙透視眼，讓它能看穿任何軟體的內部結構。 它是一個 MCP 伺服器加 CLI 工具的組合。你可以透過 npx reaagents setup 一條命令完成安裝，然後它就會自動接入你機器上的 Claude Code、Cursor、Codex、Gemini CLI 等十幾個主流 AI 程式設計助手。 接入之後，你的 Agent 就獲得了一組超能力。 它可以反編譯原生二進位制檔案，解析 JavaScript 和 Electron 應用，拆解 .NET 程式集，分析 Android APK，甚至能觀察網站的執行時行為。 我不是在說它能看個大概，我是說它能把一個軟體從表層行為一路拆到底層彙編指令，然後用你能理解的方式告訴你，這個功能到底是怎麼實現的。 139個 MCP 工具，12個分析大類，94個 CLI 命令，26個分析引擎。 你可能會問，逆向工程工具又不是沒有，Ghidra 是 NSA 開源的，IDA Pro 用了幾十年了，Hopper 也是老牌選手。為什麼偏偏是 REA 火了？ 我覺得答案藏在一個很微妙的變化裡。 以前的逆向工程，門檻不在工具，在工作流。 你得先學會用 Ghidra，搞懂反彙編視窗、虛擬碼檢視、交叉引用這些東西。然後你得自己判斷該看哪個函式，怎麼追蹤呼叫鏈，哪些字串有意義。最後你還得把散落各處的線索拼成一個完整的故事。 這個過程，快則幾小時，慢則幾天幾周。 REA 做的事情，是把這整條鏈路交給了 Agent。 你不需要知道 Ghidra 的快捷鍵是什麼，你甚至不需要開啟 Ghidra 的介面。你只需要用自然語言問一句，「幫我看看這個應用的搜尋功能是怎麼實現的」，然後 Agent 會自己呼叫 REA 的工具去反編譯、追蹤、分析，最後把結論和證據鏈一起交給你。 以前是「工具在等人學會用它」，現在是「Agent 在替你用工具」。 REA 官方放出了幾個 Showcase，我挑三個講講，因為這三個案例恰好覆蓋了三個完全不同的場景。 第一個，DXBall 的聲音定位演算法。 DXBall 是一個90年代的經典打磚塊遊戲。有人想搞清楚它的聲音平移是怎麼算的，就是球打到螢幕左邊的時候左聲道響，打到右邊的時候右聲道響這個效果。 Agent 順著一個聲音呼叫一路追進去，找到了位置到平移值的轉換函式，然後直接看 x86 彙編指令，把不完整的虛擬碼還原成了 C 語言實現。 結果，3205個原始測試用例全部透過，63個編譯位元組完全匹配。 你品品，從一個「我想知道聲音怎麼定位的」問題出發，Agent 自己完成了反編譯、分析、程"
+ },
+ {
   "t": "《深圳盒子賣了350萬美元，環肽公司簽下3.17億元》",
   "e": "A Shenzhen Box Raised US$3.5M; a Peptide Startup Signed a ¥317M Deal",
   "u": "https://www.glomarket.online/post-2026-12-09-dailysmall.html",

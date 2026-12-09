@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+
+<html lang="zh-HK">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  
+
+  <!-- ===== SEO ===== -->
+  <!-- ===== SEO ===== -->
+
+  <title>登頂 GitHub 的 REA，我第一次覺得「逆向工程」離普通人這麼近 | 鄭哥 Hany</title>
+  <meta name="description" content="一個叫 REA 的開源專案，把 Ghidra、IDA 這些反編譯引擎包成 139 個 MCP 工具交给 AI Agent，幾天衝上 GitHub Trending 榜首，也引來一堆質疑。我把它拆開看了一遍，順便說說為什麼「看得懂」比「會不會做」更值錢。">
+  <meta name="keywords" content="REA,Reverse Engineer Anything,MCP,逆向工程,GitHub Trending,AI Agent,Ghidra,IDA,DX-Ball,Electron,開源工具">
+  <meta name="author" content="鄭哥 / Hany">
+  <link rel="canonical" href="https://www.glomarket.online/post-2026-12-09-rea-reverse-engineering.html">
+  <meta property="og:title" content="登頂 GitHub 的 REA，我第一次覺得「逆向工程」離普通人這麼近">
+  <meta property="og:description" content="一個叫 REA 的開源專案，把 Ghidra、IDA 這些反編譯引擎包成 139 個 MCP 工具交给 AI Agent，幾天衝上 GitHub Trending 榜首，也引來一堆質疑。我把它拆開看了一遍，順便說說為什麼「看得懂」比「會不會做」更值錢。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.glomarket.online/post-2026-12-09-rea-reverse-engineering.html">
+  <meta property="og:image" content="https://www.glomarket.online/post-2026-12-09-rea-reverse-engineering-cover.webp">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="576">
+  <meta property="og:locale" content="zh_HK">
+  <meta property="og:site_name" content="鄭哥 Hany">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="登頂 GitHub 的 REA，我第一次覺得「逆向工程」離普通人這麼近">
+  <meta name="twitter:description" content="一個叫 REA 的開源專案，把 Ghidra、IDA 這些反編譯引擎包成 139 個 MCP 工具交给 AI Agent，幾天衝上 GitHub Trending 榜首，也引來一堆質疑。我把它拆開看了一遍，順便說說為什麼「看得懂」比「會不會做」更值錢。">
+  <meta name="twitter:image" content="https://www.glomarket.online/post-2026-12-09-rea-reverse-engineering-cover.webp">
+  <meta property="article:published_time" content="2026-12-09T06:30:19+08:00">
+  <meta property="article:section" content="AI 小生意">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "登頂 GitHub 的 REA，我第一次覺得「逆向工程」離普通人這麼近",
+    "description": "一個叫 REA 的開源專案，把 Ghidra、IDA 這些反編譯引擎包成 139 個 MCP 工具交给 AI Agent，幾天衝上 GitHub Trending 榜首，也引來一堆質疑。我把它拆開看了一遍，順便說說為什麼「看得懂」比「會不會做」更值錢。",
+    "datePublished": "2026-12-09T09:09:06+08:00",
+    "dateModified": "2026-12-09T09:09:06+08:00",
+    "author": {"@type": "Person", "name": "鄭哥 / Hany"},
+    "publisher": {"@type": "Organization", "name": "鄭哥 Hany"},
+    "image": "https://www.glomarket.online/post-2026-12-09-rea-reverse-engineering-cover.webp",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.glomarket.online/post-2026-12-09-rea-reverse-engineering.html"},
+    "inLanguage": "zh-HK",
+    "articleSection": "AI 小生意"
+  }
+  </script>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[
+  {"href_matches":"/*"},
+  {"not":{"href_matches":"/cdn-cgi/*"}},
+  {"not":{"selector_matches":"[target=_blank]"}}
+]},"eagerness":"moderate"}]}
+</script>
+<link rel="alternate" type="application/rss+xml" title="鄭哥 Hany — 生意筆記" href="/rss.xml">
+<link rel="stylesheet" href="/site.css">
+<style>
+:root {
+
+      --bg: #fafafa; --bg-elevated: #ffffff; --text: #1a1a1a; --text-secondary: #555555; --text-muted: #888888;
+
+      --accent: #c41e3a; --accent-light: rgba(196,30,58,0.08); --border: #e8e8e8; --border-light: #f0f0f0;
+
+      --radius: 12px; --radius-sm: 8px; --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02);
+
+      --shadow-hover: 0 4px 16px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.04); --max-width: 720px;
+
+    }
+html { scroll-behavior:smooth; }
+body {
+
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang HK', 'Noto Sans SC', sans-serif;
+
+      background: var(--bg); color: var(--text); line-height: 1.75; font-size: 16px; -webkit-font-smoothing: antialiased;
+
+    }
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+nav { background:#fff; border-bottom:1px solid #e8e8ed; padding:14px 0; position:sticky; top:0; z-index:1000; }
+nav .container { display:flex; justify-content:space-between; align-items:center; position:relative; }
+.logo { font-size:1.05rem; font-weight:700; color:#1a1a2e; }
+.hamburger { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; padding:4px 8px; }
+.nav-wrapper { display:flex; align-items:center; }
+.nav-links { display:flex; align-items:center; gap:20px; }
+nav a { text-decoration:none; color:#444; font-size:0.9rem; transition:color 0.2s; }
+nav a:hover, nav a.active { color:#e94560; }
+
+
+
+
+        
+
+    @media (max-width:768px) {
+
+      .hamburger { display:block; }
+
+      .nav-wrapper { display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border-top:1px solid #e8e8ed; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+
+      .nav-wrapper.open { display:block; }
+
+      .nav-links { flex-direction:column; align-items:stretch; gap:0; padding:8px 0; }
+
+      .nav-links > a, .lang-toggle { padding:12px 24px; border-bottom:1px solid #f0f0f5; width:100%; text-align:left; }
+
+      .nav-links > a:last-of-type { border-bottom:none; }
+
+      .lang-toggle { border-radius:0; }
+
+    }
+header { background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%); color: #fff; padding: 80px 0 60px; text-align:center; position: relative; overflow: hidden; }
+header::before { content:''; position:absolute; top: -30%; right: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(196,30,58,0.15) 0%, transparent 70%); border-radius: 50%; }
+header .container { position:relative; z-index: 1; }
+header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.5px; }
+header h1 .en { font-size: 1.3rem; font-weight: 400; opacity: 0.7; display:block; margin-top: 8px; }
+header p { color: rgba(255,255,255,0.55); max-width: 480px; margin: 0 auto; font-size: 0.95rem; line-height: 1.7; }
+.section { padding: 56px 0; }
+.section-alt { background: var(--bg-elevated); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+.section-header { margin-bottom: 32px; }
+.section-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.3px; }
+.section-sub { color: var(--text-muted); font-size: 0.95rem; }
+.post-list { display: flex; flex-direction: column; gap: 16px; }
+.post-card { background: var(--bg-elevated); border-radius: var(--radius); border: 1px solid var(--border-light); padding: 28px; transition: all 0.3s ease; }
+.post-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: var(--border); }
+.post-card:last-child { margin-bottom: 0; }
+.post-meta-top { display:flex; align-items:center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.post-date { font-size: 0.8rem; color: var(--text-muted); font-family: 'SF Mono', monospace; }
+.post-tag { background: var(--accent-light); color: var(--accent); padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; }
+.post-card h3 { font-size: 1.15rem; margin-bottom: 8px; font-weight: 600; line-height: 1.4; }
+.post-card h3 a { text-decoration:none; color: var(--text); transition: color 0.2s; }
+.post-card h3 a:hover { color: var(--accent); }
+.post-card .en-title { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }
+.post-card .excerpt { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px; }
+.post-card .read-more { font-size: 0.88rem; color: var(--accent); text-decoration:none; font-weight: 500; }
+.post-card .read-more:hover { text-decoration: underline; }
+.note-card {
+
+      background: linear-gradient(135deg, #fff5f5 0%, #fff0f0 100%);
+
+      border: 1px solid #ffe0e0; border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; position: relative;
+
+    }
+.note-card::before { content: ''; position: absolute; top: 0; left: 24px; width: 60px; height: 4px; background: var(--accent); border-radius: 0 0 4px 4px; }
+.note-card h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+.note-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+.category-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.category-tag { background: var(--bg-elevated); border: 1px solid var(--border-light); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; transition: all 0.2s; }
+.category-tag:hover, .category-tag.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cta-section { background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%); color: #fff; padding: 48px 0; text-align:center; position: relative; overflow: hidden; }
+.cta-section::before { content:''; position:absolute; bottom: -50%; left: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(196,30,58,0.12) 0%, transparent 70%); border-radius: 50%; }
+.cta-section .container { position: relative; z-index: 1; }
+.cta-section h2 { font-size: 1.3rem; margin-bottom: 10px; font-weight: 600; }
+.cta-section p { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 20px; }
+.cta-btn { display:inline-flex; align-items:center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 28px; border-radius: var(--radius-sm); text-decoration:none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+.cta-btn:hover { background: #a31830; transform: translateY(-1px); }
+footer { background: var(--bg-elevated); border-top: 1px solid var(--border-light); padding: 32px 0; text-align:center; }
+body.show-en .en-inline { display:inline; }
+body.show-en .cn-inline { display:none; }
+.en-inline, .cn-inline { display:inline; }
+
+
+    
+
+    @media (max-width: 640px) {
+
+      header h1 { font-size: 1.7rem; }
+
+      header h1 .en { font-size: 1.1rem; }
+
+      .post-card { padding: 20px; }
+
+    }
+.comments h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 24px; }
+.social-footer{background:#f0f0f5;padding:40px 0 32px;text-align:center;margin-top:48px;border-top:1px solid var(--border);overflow:hidden}
+
+.social-footer .container{max-width:960px;box-sizing:border-box}
+
+
+
+    @media (max-width:420px){}
+.copyright{font-size:.82rem;color:#999;margin-top:8px;padding:0 24px}
+img { max-width: 100%; height: auto; }
+
+    /* ===== 導航不再被擠壓換行（2026-10-07） ===== */
+    .logo { white-space: nowrap; flex: 0 0 auto; }
+    .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle { white-space: nowrap; }
+    @media (min-width: 769px) {
+      .nav-wrapper { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+      .nav-links { flex-wrap: nowrap; gap: 14px; }
+      .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle {
+        flex: 0 0 auto; font-size: .88rem; padding: 8px 6px; }
+    }
+    @media (min-width: 769px) and (max-width: 1200px) {
+      .nav-links { gap: 7px; }
+      .nav-links > a, .nav-links .nav-parent { font-size: .82rem; padding: 7px 4px; }
+      .nav-links .lang-toggle { padding: 6px 10px; font-size: .78rem; }
+    }
+
+    /* ===== 導航不換行保險（2026-10-07） ===== */
+    @media (min-width: 769px) {
+      .nav-wrapper { overflow-x: auto; scrollbar-width: none; }
+      .nav-wrapper::-webkit-scrollbar { display: none; }
+      .nav-links { flex-wrap: nowrap; }
+      .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle {
+        white-space: nowrap; flex: 0 0 auto; }
+    }
+    /* ===== 社交 footer 排列（2026-10-07 修正：先前漏了 media query 外層） ===== */
+    .social-footer h3 { font-size: .95rem; margin-bottom: 20px; color: #444;
+      font-weight: 600; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+      align-items: stretch; margin: 0 auto 22px; padding: 0 16px; max-width: 780px;
+      box-sizing: border-box; }
+    .social-links a { flex: 0 1 calc(25% - 9px); display: flex; align-items: center;
+      justify-content: center; gap: 7px; color: #444; text-decoration: none;
+      font-size: .85rem; padding: 12px 10px; border: 1px solid #e0e0e0; border-radius: 10px;
+      background: #fff; transition: all .2s; box-sizing: border-box; white-space: nowrap;
+      line-height: 1.3; }
+    .social-links a:hover { color: var(--accent); border-color: var(--accent);
+      transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,.05); }
+    @media (max-width: 700px) {
+      .social-links { max-width: 520px; gap: 10px; }
+      .social-links a { flex: 0 1 calc(50% - 5px); font-size: .8rem; padding: 11px 8px; }
+    }
+    @media (max-width: 420px) {
+      .social-links { max-width: 320px; }
+      .social-links a { flex: 0 1 100%; }
+    }
+
+/* 本篇新增：正文配圖、圖說、資料卡、上／下一篇（site.css 未定義，故寫在頁面 <style> 內） */
+.post-figure{margin:28px auto;max-width:760px;}
+.post-figure img{width:100%;height:auto;border-radius:var(--radius);display:block;box-shadow:var(--shadow);}
+.post-figure figcaption{text-align:center;font-size:.83rem;color:var(--text-muted);margin-top:10px;line-height:1.6;}
+.fact-block{margin:2.2em 0;border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;background:var(--bg-elevated);}
+.fact-block h2{margin:0 0 12px;padding:0;border:none;font-size:1.05rem;}
+.fact-block table{width:100%;border-collapse:collapse;}
+.fact-block th,.fact-block td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border-light);font-size:.92rem;vertical-align:top;}
+.fact-block th{width:32%;color:var(--text-muted);font-weight:600;white-space:nowrap;}
+.fact-block tr:last-child th,.fact-block tr:last-child td{border-bottom:none;}
+.prev-next{display:flex;flex-wrap:wrap;gap:14px;margin:2.6em 0 0;}
+.prev-next a{flex:1 1 240px;display:block;padding:16px 18px;border:1px solid var(--border-light);border-radius:var(--radius);text-decoration:none;background:var(--bg-elevated);}
+.prev-next a:hover{border-color:var(--accent);}
+.prev-next .pn-label{display:block;font-size:.75rem;color:var(--text-muted);margin-bottom:6px;}
+.prev-next .pn-title{display:block;font-size:.95rem;color:var(--text);line-height:1.5;}
+
+/* 本篇新增：來源連結還長，手機上唔好爆出版面 */
+.src{font-size:.85rem;color:var(--text-muted);margin:12px 0 0;}
+.src a{color:var(--accent);word-break:break-all;overflow-wrap:anywhere;}
+</style>
+
+
+  <link rel="stylesheet" href="paper.css">
+</head>
+
+<body>
+
+<nav>
+
+    <div class="container">
+
+      <a href="index.html" class="logo">鄭哥 / Hany</a>
+
+      <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu">☰</button>
+
+      <div class="nav-wrapper" id="navWrapper">
+
+        <div class="nav-links">
+
+          <a href="index.html"><span class="cn">首頁</span><span class="en">Home</span></a>
+
+          <button type="button" class="nav-parent" data-panel="articles" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">文章</span><span class="en">Articles</span> <span class="caret">▼</span></button>
+
+          <button type="button" class="nav-parent" data-panel="reviews" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">點評</span><span class="en">Reviews</span> <span class="caret">▼</span></button>
+
+          <button type="button" class="nav-parent" data-panel="topics" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">專題</span><span class="en">Collections</span> <span class="caret">▼</span></button><button type="button" class="nav-parent" data-panel="search" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">搜尋</span><span class="en">Search</span> <span class="caret">▼</span></button>
+          <button type="button" class="nav-parent" data-panel="about" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">關於</span><span class="en">About</span> <span class="caret">▼</span></button>
+
+          <button type="button" class="nav-parent" data-panel="links" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">連結</span><span class="en">Links</span> <span class="caret">▼</span></button>
+
+          <a href="contact.html"><span class="cn">聯繫</span><span class="en">Contact</span></a>
+
+          <button class="lang-toggle" onclick="toggleLang()" id="langBtn">EN</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  <div class="nav-panels" id="navPanels" data-open="">
+  <div class="nav-panel" data-id="articles" style="display:none">
+    <div class="inner">
+      <div class="panel-title"><span class="cn">文章</span><span class="en">Articles</span></div>
+      <a href="blog.html"><span class="cn">全部文章</span><span class="en">All articles</span></a>
+      <a href="search.html?q=外貿"><span class="cn">外貿故事</span><span class="en">Trade stories</span></a>
+      <a href="search.html?q=AI"><span class="cn">AI 點評</span><span class="en">AI</span></a>
+      <a href="search.html?q=城市"><span class="cn">城市觀察</span><span class="en">City notes</span></a>
+      <a href="search.html?q=文化"><span class="cn">文化</span><span class="en">Culture</span></a>
+      <a href="search.html?q=行業"><span class="cn">行業觀察</span><span class="en">Industry</span></a>
+      <a href="search.html?q=產品"><span class="cn">產品創新</span><span class="en">Products</span></a>
+    </div>
+  </div>
+  <div class="nav-panel" data-id="reviews" style="display:none">
+    <div class="inner">
+      <div class="panel-title"><span class="cn">點評</span><span class="en">Reviews</span></div>
+      <a href="xhs.html"><span class="cn">全部點評</span><span class="en">All reviews</span></a>
+      <a href="search.html?q=AI"><span class="cn">AI 點評</span><span class="en">AI</span></a>
+      <a href="search.html?q=外銷"><span class="cn">外銷點評</span><span class="en">Export</span></a>
+      <a href="search.html?q=茶"><span class="cn">茶葉點評</span><span class="en">Tea</span></a>
+      <a href="search.html?q=文化"><span class="cn">文化點評</span><span class="en">Culture</span></a>
+      <a href="search.html?q=行業"><span class="cn">行業觀察</span><span class="en">Industry</span></a>
+    </div>
+  </div>
+  <div class="nav-panel" data-id="topics" style="display:none"><div class="inner"><div class="panel-title"><span class="cn">專題</span><span class="en">Collections</span></div><a href="topics.html"><span class="cn">全部主題</span><span class="en">All topics</span></a><a href="topics.html#trade"><span class="cn">外貿實戰</span><span class="en">Trade</span></a><a href="topics.html#ai"><span class="cn">AI 與算力</span><span class="en">AI &amp; compute</span></a><a href="topics.html#products"><span class="cn">產品回憶</span><span class="en">Products</span></a><a href="topics.html#people"><span class="cn">人物故事</span><span class="en">People</span></a><a href="topics.html#industry"><span class="cn">行業觀察</span><span class="en">Industry</span></a><a href="topics.html#city"><span class="cn">城市觀察</span><span class="en">City notes</span></a><a href="topics.html#culture"><span class="cn">文化與歷史</span><span class="en">Culture</span></a><a href="topics.html#affairs"><span class="cn">時事點評</span><span class="en">Current affairs</span></a><a href="topics.html#tea"><span class="cn">茶葉點評</span><span class="en">Tea</span></a><a href="topics.html#life"><span class="cn">人生感悟</span><span class="en">Life</span></a><a href="products.html"><span class="cn">產品回憶專題</span><span class="en">Product memories</span></a></div></div><div class="nav-panel" data-id="search" style="display:none"><div class="inner"><div class="panel-title"><span class="cn">搜尋</span><span class="en">Search</span></div><form action="search.html" method="get" style="width:100%;display:flex;gap:8px;margin:4px 0 8px"><input type="search" name="q" placeholder="打關鍵字，例如：土耳其、AI 算力…" style="flex:1;min-width:0;padding:9px 13px;border:1px solid var(--border-light);border-radius:8px;font-size:.88rem;font-family:inherit;outline:none;box-sizing:border-box"><button type="submit" style="padding:9px 18px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit">搜尋</button></form><a href="search.html"><span class="cn">去搜尋頁</span><span class="en">Open search page</span></a><a href="topics.html"><span class="cn">按主題瀏覽</span><span class="en">Browse by topic</span></a></div></div><div class="nav-panel" data-id="about" style="display:none"><div class="inner"><div class="panel-title"><span class="cn">關於</span><span class="en">About</span></div><a href="about.html"><span class="cn">關於鄭哥</span><span class="en">About Hany</span></a><a href="about.html#business"><span class="cn">我做緊乜</span><span class="en">What I do</span></a><a href="about.html#invest"><span class="cn">我投資年輕創業者</span><span class="en">I back young founders</span></a><a href="products.html"><span class="cn">產品回憶</span><span class="en">Product memories</span></a><a href="contact.html"><span class="cn">聯繫鄭哥</span><span class="en">Contact</span></a><a href="/handsome/"><span class="cn">HANDSOME 訂造奢侈品</span><span class="en">HANDSOME (a brand I invested in)</span></a></div></div><div class="nav-panel" data-id="links" style="display:none">
+    <div class="inner">
+      <div class="panel-title"><span class="cn">連結</span><span class="en">Links</span></div>
+      <a href="links.html"><span class="cn">全部連結</span><span class="en">All links</span></a>
+      <a href="xhs.html"><span class="cn">小紅書</span><span class="en">Xiaohongshu</span></a>
+      <a href="youtube.html"><span class="cn">YouTube</span><span class="en">YouTube</span></a>
+      <a href="linkedin.html"><span class="cn">LinkedIn</span><span class="en">LinkedIn</span></a>
+      <a href="facebook.html"><span class="cn">Facebook</span><span class="en">Facebook</span></a>
+      <a href="instagram.html"><span class="cn">Instagram</span><span class="en">Instagram</span></a>
+      <a href="tiktok.html"><span class="cn">TikTok</span><span class="en">TikTok</span></a>
+      <a href="twitter.html"><span class="cn">X / Twitter</span><span class="en">X / Twitter</span></a>
+    </div>
+  </div>
+</div>
+  
+  </nav>
+
+<main class="search-page"><div class="search-inner" style="max-width:820px"><article>
+  <div class="container">
+    <header class="post-header">
+      <h1><span class="cn">登頂 GitHub 的 REA，我第一次覺得「逆向工程」離普通人這麼近</span><span class="en">REA Topped GitHub, and Reverse Engineering Suddenly Felt Close</span></h1>
+      <div class="post-meta">
+        <time datetime="2026-12-09T09:09:06+08:00"><span class="cn">2026年12月9日 09:09:06</span><span class="en">2026-12-09 09:09:06</span></time>
+        <span class="tag"><span class="cn">AI 工具</span><span class="en">AI tools</span></span>
+        <span class="tag"><span class="cn">開源 / 全球</span><span class="en">Open source / Global</span></span>
+      </div>
+    </header>
+
+        <div class="post-content">
+
+      <div class="cn">
+
+      <figure class="post-figure">
+        <img src="post-2026-12-09-rea-reverse-engineering-cover.webp" alt="封面：昏暗工作枱上一台筆記本電腦，屏幕上是發光的程式碼與資料結構，鍵盤上壓着一把放大鏡" loading="lazy" width="1024" height="576">
+        <figcaption>封面：昏暗工作枱上一台筆記本電腦，屏幕上是發光的程式碼與資料結構，鍵盤上壓着一把放大鏡<br><span class="cn">圖片由 AI輔助創作（Z-Image-Turbo）</span><span class="en">Image by AI (Z-Image-Turbo)</span></figcaption>
+      </figure>
+      <blockquote>【鄭哥點評】欄目：鄭哥博客點評｜日期：2026-12-09</blockquote>
+
+      <p>十月初有個開源專案叫 REA，全名 Reverse Engineer Anything，逆向工程一切。名字起得直白，做的事也直白：給你的 AI Agent 裝一雙透視眼，讓它替你看穿一個軟件是怎麼做出來的。幾天之內它衝上 GitHub Trending 榜首。我沒有只看那些吹它的文章，也把質疑它的看完，好的壞的都讀過，才敢寫這一篇。</p>
+
+      <h2>一、它不是一個新工具，是一條「工具總線」</h2>
+
+      <p>REA 的形態是一個 MCP 伺服器加一個 CLI，npm 上的包叫 <code>rea-agents</code>，<code>npx rea-agents setup</code> 一條命令裝完，它會自己去接你機器上已經裝好的 Claude Code、Cursor、Codex、Gemini CLI 這些程式設計助手。接上之後，Agent 就多了一整排手。它可以反編譯原生二進位檔案，解析 JavaScript 與 Electron 應用，拆 .NET 程式集，看 Android APK，也能觀察網站在執行時到底做了什麼。</p>
+
+      <p>官方 README 給的數字是：139 個 MCP 工具，12 個分析大類，94 個 CLI 命令，26 個分析引擎。這些工具背後站着的，是 Ghidra、Hopper、IDA 這些反編譯圈用了十幾二十年的老傢伙。REA 自己不做反編譯，它做的是把這些引擎統一包一層，然後用 Agent 聽得懂的方式擺出來。</p>
+
+      <p>所以它真正解決的問題不是「沒有工具」，是「工具太多、門檻太高、每一步都要人自己接」。以前的逆向工程，難的從來不是按哪個按鈕，是判斷：該看哪個函式，呼叫鏈怎麼追，哪一段字串有意義，散落在十幾個視窗裡的線索怎麼拼成一個能講清楚的故事。這套東西靠經驗餵出來，快則幾小時，慢則幾天幾週。</p>
+
+      <figure class="post-figure">
+        <img src="post-2026-12-09-rea-reverse-engineering-scene1.webp" alt="圖：昏暗房間裡一台老式映像管顯示器，屏幕上是簡單的打磚塊遊戲，桌上散着鍵盤與雜物，暖黃枱燈" loading="lazy" width="1024" height="576">
+        <figcaption>圖：昏暗房間裡一台老式映像管顯示器，屏幕上是簡單的打磚塊遊戲，桌上散着鍵盤與雜物，暖黃枱燈。<br><span class="cn">圖片由 AI輔助創作（Z-Image-Turbo）</span><span class="en">Image by AI (Z-Image-Turbo)</span></figcaption>
+      </figure>
+
+      <h2>二、三個 showcase，把「專業門檻」這堵牆鑿開三個洞</h2>
+
+      <p>第一個是 DX-Ball。這是一九九〇年代的經典打磚塊遊戲，有人想搞清楚它的聲音左右定位是怎麼算的——球打到螢幕左邊，左聲道就響，打到右邊就換右聲道，這個效果是怎樣實現的。Agent 順着一次聲音呼叫一路往裡追，找到位置到平移值的轉換函式，再直接讀 x86 彙編，把不完整的虛擬碼還原成 C 語言實現。最後的結果是三千二百零五個原始測試用例全部通過，六十三個編譯位元組完全匹配。這個結果不是「大概像」，是可以逐位元組對上的。</p>
+
+      <p>第二個是 Notion 的剪貼簿橋接。Notion 是 Electron 應用，富文字複製貼上背後有一套很繞的機制。Agent 從渲染程序的剪貼簿 API 入手，穿過 preload 腳本、走 IPC 通訊、追到主程序，把整套資料格式和傳輸方式扒開。這種活以前要找一個熟 Electron 架構的安全研究員，在幾個視窗之間來回跳好幾個小時。</p>
+
+      <p>第三個是東方永夜抄（TH04），PC-98 平台上的彈幕遊戲。有人想還原它一個彈幕發射角度的演算法，Agent 去讀十六位元指令，把固定角度和瞄準角度的計算邏輯恢復出來，再用 C++ 重建整個演算法，最後拿歷史編譯器的輸出做比對驗證。一個彈幕遊戲的底層演算法，寫在十六位彙編裡，被 Agent 自己讀懂、自己重寫、自己驗證。</p>
+
+      <p>我看到第三個案例的時候停了很久。不是因為它炫，是因為它「完整」——提問、追蹤、還原、驗證，四個環節都是 Agent 自己走的，人只在中間看了一眼結論。</p>
+
+      <h2>三、真正的變化不在工具，在工作流</h2>
+
+      <p>往回倒幾年，逆向工程是高度專業化的領域。從業的人要懂彙編、懂作業系統、懂編譯原理，還要有一批真實戰場上累積的經驗。圈子小，門檻高，工具鏈封閉。</p>
+
+      <p>Agent 最擅長的事，恰好就是操作複雜工具鏈：你給一個明確目標，它自己拆步驟、調工具、看中間結果、發現不對就回頭改。REA 幹的事，是把逆向工程這條工具鏈標準化，再用 MCP 協議把它交到 Agent 手上。以前是「人學工具」，現在是「Agent 替你用工具」。</p>
+
+      <p>我把它放在更大的畫面裡看。過去兩年 AI 破圈的領域——寫程式、畫圖、做影片、搞音樂——本質都是創作型工作，AI 出手是加速和放大。逆向工程不一樣，它是分析型工作，核心能力是理解，不是創造。你得讀懂別人寫的東西，搞清楚別人為什麼這樣設計，才有辦法還原真相。REA 證明的是：Agent 不只能幫你造新東西，也能幫你讀懂已經存在的東西。這個能力邊界一放開，很多事的玩法就變了。</p>
+
+      <p>安全研究員可以用它快速審計軟件；開發者可以用它拆開一個做得好的產品，看人家怎麼解決自己卡了半年的問題；取證分析師可以用它追惡意程式的行為鏈；普通人也可以拿它搞清楚一個 App 在後台到底偷偷做了什麼。</p>
+
+      <h2>四、數字好看，但有兩件事要冷靜</h2>
+
+      <p>第一件是成本。139 個工具的定義會全部塞進 Agent 的上下文，有評測算過，光輸入部分就吃掉十四萬 tokens 左右。這意味着你還沒開始問問題，上下文已經被工具說明佔掉一大塊，後面的分析空間變窄。它的 issue 列表裡也有一堆現實問題：一個幾百位元組的樣本輸出成七百多 KB，一個 28KB 的檔案直接把 MCP 連線弄斷；Ghidra 冷啟動官方給的上限是三百三十秒，而多數 MCP 客戶端六十秒就放棄了。REA 不是魔法，它是一個還在長大的工程品。</p>
+
+      <p>第二件是星數。你會在網上看到各種數字：兩萬多、四萬多、甚至二十七萬。截圖時間不同，數字差很遠，有些標題誇張得離譜。我的看法是星數只能說明「有多少人覺得這件事重要」，不能說明「這個東西現在就能用」。看開源專案，我更看 issue 的內容和發版節奏——REA 三天內連跳三個大版本，六點零版還改了 MCP 路徑必須絕對路徑，這種節奏說明團隊還在踩坑填坑。</p>
+
+      <p>第三件是法律。逆向工程在不同國家、不同場景下的合規邊界都不一樣，加殼、混淆、繞過保護措施這些动作在哪裡都可能踩線。工具越強，用的時候越要心裡有數。這條線不是靠工具畫的，是靠你自己畫的。</p>
+
+      <figure class="post-figure">
+        <img src="post-2026-12-09-rea-reverse-engineering-tail.webp" alt="圖：昏暗走廊盡頭一扇半開的木門，日光從門縫漏到地板上" loading="lazy" width="1024" height="576">
+        <figcaption>圖：昏暗走廊盡頭一扇半開的木門，日光從門縫漏到地板上。<br><span class="cn">圖片由 AI輔助創作（Z-Image-Turbo）</span><span class="en">Image by AI (Z-Image-Turbo)</span></figcaption>
+      </figure>
+
+      <h2>五、我的判斷</h2>
+
+      <p>幾年前我想搞清楚一個 Electron 應用的資料同步機制，用 asar 解包、翻 JavaScript 原始碼、追 IPC 呼叫，整整兩天。中間好幾次想放棄，最後是搞明白了，但那個過程是真的痛苦。如果當時有 REA，我大概只需要問一句話，十分鐘拿到一份帶證據鏈的分析報告。</p>
+
+      <p>這不是誇張。DX-Ball 那個案例，從提問到程式碼還原完成，就是一次對話的時間。</p>
+
+      <p>我做貿易做了二十多年，後來轉做軟件、做 API、做自動化，最深的一個體會是：生意的差距，很多時候不在你會不會做，而在你「看得懂看不懂」。看得懂別人的系統，你就能判斷它值多少錢、能不能替代、哪裡有弱點。REA 這種東西的意義，不是讓人人去當駭客，是讓「看懂」這件事的成本降下來。</p>
+
+      <p><strong>門還是那扇門，但你已經可以自己開了。</strong></p>
+
+      <p>資料來源：REA 開源專案公開資料與技術評測整理。</p>
+
+      </div>
+
+      <div class="en">
+
+      <figure class="post-figure">
+        <img src="post-2026-12-09-rea-reverse-engineering-cover.webp" alt="a laptop on a dim desk with glowing code and data structures on screen, a magnifying glass resting on the keyboard" loading="lazy" width="1024" height="576">
+        <figcaption>a laptop on a dim desk with glowing code and data structures on screen, a magnifying glass resting on the keyboard<br><span class="cn">圖片由 AI輔助創作（Z-Image-Turbo）</span><span class="en">Image by AI (Z-Image-Turbo)</span></figcaption>
+      </figure>
+      <blockquote>\[Zheng Ge's Take\] Column: Zheng Ge's blog commentary | Date: 2026-12-09</blockquote>
+
+      <p>In early October an open-source project called REA showed up: short for Reverse Engineer Anything. The name says what it does. It gives your AI agent a pair of X-ray eyes so it can see how a piece of software was actually built. Within days it climbed to the top of GitHub Trending. I did not only read the posts praising it; I read the ones tearing it apart too. Only after both sides did I feel like writing this.</p>
+
+      <h2>1. It is not a new tool, it is a bus for tools</h2>
+
+      <p>REA ships as an MCP server plus a CLI. The npm package is <code>rea-agents</code>; one command, <code>npx rea-agents setup</code>, wires it into the coding agents already on your machine: Claude Code, Cursor, Codex, Gemini CLI. After that the agent grows an extra set of hands. It can decompile native binaries, parse JavaScript and Electron apps, tear apart .NET assemblies, inspect Android APKs, and watch what a website actually does at runtime.</p>
+
+      <p>The numbers in the README: 139 MCP tools, 12 analysis categories, 94 CLI commands, 26 analysis engines. Behind those tools sit the old workhorses of the reverse-engineering world: Ghidra, Hopper, IDA. REA does not write a new decompiler. It wraps the engines into one interface and presents them in a form an agent can drive.</p>
+
+      <p>So the problem it solves is not "there are no tools". It is "there are too many tools, the bar is too high, and every step needs a human hand". Reverse engineering was never hard because of which button to press. It was hard because of judgement: which function matters, how to follow the call chain, which string is meaningful, how to stitch clues scattered across a dozen windows into a story you can defend. That skill is fed by experience, and it takes hours, days, sometimes weeks.</p>
+
+      <figure class="post-figure">
+        <img src="post-2026-12-09-rea-reverse-engineering-scene1.webp" alt="an old CRT monitor in a dim room showing a simple brick-breaking game, keyboard and clutter on the desk, warm lamp light" loading="lazy" width="1024" height="576">
+        <figcaption>an old CRT monitor in a dim room showing a simple brick-breaking game, keyboard and clutter on the desk, warm lamp light<br><span class="cn">圖片由 AI輔助創作（Z-Image-Turbo）</span><span class="en">Image by AI (Z-Image-Turbo)</span></figcaption>
+      </figure>
+
+      <h2>2. Three showcases, three holes in the wall called "expertise"</h2>
+
+      <p>The first is DX-Ball, the classic brick-breaker from the 1990s. Someone wanted to know how its stereo panning works: hit the left side of the screen sound comes out of the left channel, hit the right side and it moves right. The agent followed one audio call inward, found the function that converts position into a panning value, read the x86 assembly directly, and rebuilt the incomplete pseudocode into working C. The result: all 3,205 original test cases passed and 63 compiled bytes matched exactly. Not "roughly similar" — byte for byte.</p>
+
+      <p>The second is Notion's clipboard bridge. Notion is an Electron app, and rich-text copy-paste sits on a convoluted mechanism. The agent started at the renderer's clipboard API, crossed the preload script, went through IPC, and traced back to the main process, pulling the whole data format and transport apart. That used to take a security researcher who knows Electron architecture several hours of jumping between windows.</p>
+
+      <p>The third is Embodiment of Scarlet Devil (TH04), a bullet-hell game from the PC-98 era. Someone wanted to recover one of its bullet-firing angle algorithms. The agent read the 16-bit instructions, restored the fixed-angle and homing-angle logic, rebuilt the algorithm in C++, and then validated it against output from historical compilers. A 16-bit assembly routine inside an old game, understood, rewritten and verified by an agent.</p>
+
+      <p>I stopped for a while on that third one. Not because it is flashy, but because it is complete: ask, trace, rebuild, verify — four stages walked by the agent, with a human only looking at the conclusion.</p>
+
+      <h2>3. The real change is not the tool, it is the workflow</h2>
+
+      <p>Go back a few years and reverse engineering was a narrow, highly specialised field. Practitioners needed assembly, operating systems, compiler theory, and a pile of real-world scar tissue. Small circle, high wall, closed toolchain.</p>
+
+      <p>What agents are best at happens to be driving complicated toolchains: give one a clear goal and it will break the work into steps, call the tools, read intermediate results, and back up when something looks wrong. REA standardises the reverse-engineering chain and hands it to the agent through MCP. It used to be "a person learns the tool"; now it is "an agent uses the tool for you".</p>
+
+      <p>Put it in a bigger frame. The areas AI broke into over the past two years — code, images, video, music — are all creative work, where AI accelerates and amplifies. Reverse engineering is analytical work. Its core capability is understanding, not creation. You have to read what someone else built, work out why they designed it that way, and only then can you recover the truth. What REA proves is that agents can help you understand what already exists, not just build something new. Once that boundary opens, a lot of games change.</p>
+
+      <p>Security researchers can audit software quickly. Developers can open up a well-made product and see how someone else solved the problem that has blocked them for six months. Forensic analysts can follow a malware behaviour chain. Ordinary users can find out what an app is quietly doing in the background.</p>
+
+      <h2>4. The numbers look great, but two things need a cool head</h2>
+
+      <p>The first is cost. All 139 tool definitions get pushed into the agent's context. Reviewers measured the input section alone at roughly 140,000 tokens. That means before you ask your first question, a large slice of context is already spent on tool descriptions and your room for analysis shrinks. Its issue tracker also carries very real problems: a fixture of a few hundred bytes produced 759 KB of MCP output, a 28 KB file broke the connection outright; Ghidra's cold start has an official ceiling of 330 seconds, while most MCP clients give up at 60. REA is not magic, it is an engineering product still growing up.</p>
+
+      <p>The second is the star count. You will see every number online: twenty-odd thousand, forty-odd thousand, even 270,000. Different screenshots, wildly different figures, and some headlines are pure hype. My reading is that stars only tell you how many people think this matters; they do not tell you the thing works today. When I look at open source I look at the issues and the release cadence — REA shipped three major versions in four days, and 6.0.0 changed MCP path inputs to absolute-only. That rhythm says the team is still filling holes.</p>
+
+      <p>The third is law. Reverse engineering has different compliance lines in different countries and different situations, and unpacking, obfuscation and circumventing protection can cross a line anywhere. The stronger the tool, the more you need to know where you stand. That line is not drawn by the tool. You draw it.</p>
+
+      <figure class="post-figure">
+        <img src="post-2026-12-09-rea-reverse-engineering-tail.webp" alt="a half-open wooden door at the end of a dim corridor with daylight spilling onto the floor" loading="lazy" width="1024" height="576">
+        <figcaption>a half-open wooden door at the end of a dim corridor with daylight spilling onto the floor<br><span class="cn">圖片由 AI輔助創作（Z-Image-Turbo）</span><span class="en">Image by AI (Z-Image-Turbo)</span></figcaption>
+      </figure>
+
+      <h2>5. My call</h2>
+
+      <p>A few years ago I wanted to understand the data-sync mechanism of an Electron app. I unpacked the asar, read the JavaScript, followed the IPC calls — two full days. I nearly gave up several times. I got there in the end, but the process hurt. With REA I would probably have asked one question and had a report with an evidence chain in ten minutes.</p>
+
+      <p>That is not an exaggeration. The DX-Ball case, from question to rebuilt code, is one conversation.</p>
+
+      <p>I spent more than twenty years in trade before moving into software, APIs and automation, and the deepest lesson is this: the gap between businesses is often not whether you can build it, but whether you can read it. If you can read someone else's system, you can judge what it is worth, whether it can be replaced, and where it is weak. The point of something like REA is not to turn everyone into a hacker. It is to push down the cost of understanding.</p>
+
+      <p><strong>The door is the same door. You can just open it yourself now.</strong></p>
+
+      <p>Sources: REA open-source project materials and public technical reviews.</p>
+
+      </div>
+
+    </div>
+
+    <div class="post-footer">
+      <p><span class="cn">發布於 2026年12月9日 09:09:06 | 鄭哥 Hany</span><span class="en">Published 2026-12-09 09:09:06 | Hany</span></p>
+      <div class="tags">
+        <span class="tag"><span class="cn">#REA</span><span class="en">#REA</span></span>
+        <span class="tag"><span class="cn">#逆向工程</span><span class="en">#Reverse engineering</span></span>
+        <span class="tag"><span class="cn">#MCP</span><span class="en">#MCP</span></span>
+        <span class="tag"><span class="cn">#AI Agent</span><span class="en">#AI Agent</span></span>
+      </div>
+    </div>
+
+    <div class="author-card">
+      <img src="hany-portrait.webp" alt="鄭哥 Hany">
+      <div>
+        <h4><span class="cn">關於作者</span><span class="en">About the Author</span></h4>
+        <p><span class="cn">26 年前我站在中學講台上教書，今年我在算力機房和化妝品灌裝線之間跑。<br><br>六個行業換下來，我只信一條：判斷力不是學來的，是換出來的——每換一行，都要重新證明自己一次。<br><br>這個博客是我的判斷簿：AI、行業、投資、社會，寫清楚我點看、為什麼這樣看。口頭禪：「點解唔得？」</span><span class="en">Hany, university grad from the 90s, 26 years across electronics, appliances, fashion, jewelry, education, and AI compute. Former teacher, translator, trader. Now running Qishanmen Tech and Star Compute. Catchphrase: "Why not?"</span></p>
+      </div>
+    </div>
+
+    <div class="next-post">
+      <p><span class="cn">📖 推薦閱讀：</span><span class="en">📖 Read next:</span></p>
+      <p><a href="blog.html"><span class="cn">← 返回文章列表</span><span class="en">← Back to all posts</span></a></p>
+    </div>
+  </div>
+</article></div></main>
+
+<footer class="social-footer">
+
+    <div class="container">
+
+      <h3><span class="cn">鄭哥社群 / Follow on Social</span><span class="en">Follow Hany on Social</span></h3>
+
+      <div class="social-links">
+
+        <a href="xhs.html">📕 小紅書 Xiaohongshu</a>
+
+        <a href="youtube.html">📺 YouTube</a>
+
+        <a href="linkedin.html">💼 LinkedIn</a>
+
+        <a href="facebook.html">📘 Facebook</a>
+
+        <a href="instagram.html">📸 Instagram</a>
+
+        <a href="tiktok.html">🎵 TikTok</a>
+
+        <a href="twitter.html">🐦 Twitter / X</a>
+
+      </div>
+
+      <p class="copyright">© 2026 鄭哥 / Hany · 七善門科技 · 星辰算力 · 香港旺角</p>
+
+    </div>
+
+  </footer>
+
+
+
+
+
+  <script>
+
+    function toggleLang() {
+
+      document.body.classList.toggle('show-en');
+
+      const btn = document.getElementById('langBtn');
+
+      btn.textContent = document.body.classList.contains('show-en') ? '中' : 'EN';
+
+      localStorage.setItem('lang', document.body.classList.contains('show-en') ? 'en' : 'cn');
+
+    }
+
+
+
+    if (localStorage.getItem('lang') === 'en') {
+
+      document.body.classList.add('show-en');
+
+      const langBtn = document.getElementById('langBtn');
+
+      if (langBtn) langBtn.textContent = '中';
+
+    }
+
+  </script>
+
+
+
+<script>
+/* ===== 手機導航內聯手風琴（2026-10-08）=====
+   修復三件事：
+   1) 手機點一級項目（文章／點評／專題／搜尋／關於／連結）時，toggleNavPanel() 會開
+      .nav-panels，而 site.css 的 nav:has(.nav-panels.open) .nav-wrapper.open{display:none}
+      會連整個漢堡選單一齊隱藏 —— 二級連結就變成一個脫離選單、被 flex 壓到只剩
+      58px 闊的長面板（實測 320px／375px）。該規則已移除。
+   2) 16 頁（about / blog / contact / 6 個社交頁 / products / search / topics / xhs）
+      的漢堡按鈕 onclick="toggleMobileMenu()"，但呢個 function 從來冇定義過，
+      點一下直接 ReferenceError，選單完全開唔到。下面的 navInit() 會直接綁定
+      點擊事件（唔再靠 inline onclick），所以全部頁面都由同一段程式控制。
+   3) 鍵盤：Escape 同時收埋選單同手風琴，焦點交返漢堡按鈕。
+
+   注意：呢段註解唔可以出現 HTML 標籤寫法（例如 script 的開標籤），
+   否則 HTML parser 會提早結束呢個 inline script，後面全部程式都唔會執行。
+
+   手機（≤768px）：一級項目在選單內、按鈕正下方展開自己的二級連結，再點收埋。
+   桌面（≥769px）：完全保留原本 .nav-panels 面板機制，一行都唔改。 */
+function navIsMobile(){
+  return window.matchMedia && window.matchMedia('(max-width:768px)').matches;
+}
+function navWrapperEl(){ return document.getElementById('navWrapper'); }
+function navHamburgerEl(){ return document.querySelector('.hamburger'); }
+function navMenuOpen(){
+  var w=navWrapperEl();
+  return !!(w && (' '+w.className+' ').indexOf(' open ')>-1);
+}
+/* 由選單推導漢堡按鈕狀態：即使頁面自己的 inline onclick 中途干預，最後都一致。 */
+function navSyncMenu(){
+  var h=navHamburgerEl();
+  if(h && h.getAttribute('aria-expanded')!==null){
+    h.setAttribute('aria-expanded', navMenuOpen()?'true':'false');
+  }
+}
+/* 取得（首次會建立）某個一級項目對應的內聯手風琴容器。 */
+function navAccordionFor(btn){
+  var panel=btn.parentNode;
+  while(panel && !(panel.className||'').match(/(^|\s)nav-links(\s|$)/)) panel=panel.parentNode;
+  if(!panel) return null;
+  var id=btn.getAttribute('data-panel');
+  var acc=panel.querySelector('.nav-accordion[data-panel="'+id+'"]');
+  if(!acc){
+    var src=document.querySelector('.nav-panel[data-id="'+id+'"]');
+    if(!src) return null;
+    acc=document.createElement('div');
+    acc.className='nav-accordion';
+    acc.setAttribute('data-panel',id);
+    if(btn.nextSibling) panel.insertBefore(acc,btn.nextSibling);
+    else panel.appendChild(acc);
+    /* 面板裡的 .panel-title 會重複一級項目名稱，抽走。 */
+    var tmp=document.createElement('div');
+    tmp.innerHTML=src.innerHTML;
+    var titles=tmp.querySelectorAll('.panel-title');
+    for(var t=0;t<titles.length;t++) titles[t].parentNode.removeChild(titles[t]);
+    while(tmp.firstChild) acc.appendChild(tmp.firstChild);
+  }
+  return acc;
+}
+function navSetExpanded(btn,on){
+  btn.setAttribute('aria-expanded', on?'true':'false');
+  var acc=navAccordionFor(btn);
+  if(acc){ if(on) acc.classList.add('open'); else acc.classList.remove('open'); }
+}
+/* 手機：切換單一項目的內聯展開。 */
+function navToggleAccordion(btn){
+  var acc=navAccordionFor(btn);
+  if(!acc) return;
+  var on=!acc.classList.contains('open');
+  navSetExpanded(btn,on);
+  try{ acc.scrollIntoView({block:'nearest'}); }catch(e){}
+}
+function navCloseAll(){
+  var bs=document.querySelectorAll('.nav-links .nav-parent');
+  for(var i=0;i<bs.length;i++) navSetExpanded(bs[i],false);
+}
+function navCloseMenu(){
+  var w=navWrapperEl(), h=navHamburgerEl();
+  if(w) w.className=(' '+w.className+' ').replace(' open ',' ').replace(/\s+/g,' ').replace(/^ | $/g,'');
+  navSyncMenu();
+  navCloseAll();
+}
+function navOpenMenu(){
+  var w=navWrapperEl();
+  if(w && (' '+w.className+' ').indexOf(' open ')<0) w.className=(w.className+' open').replace(/\s+/g,' ').replace(/^ | $/g,'');
+  navSyncMenu();
+}
+/* 漢堡按鈕：由本程式獨佔。
+   用 capture 階段攔截，順序係 capture -> target，所以頁面自己那個
+   onclick="toggleMobileMenu()"（或者 inline onclick）永遠唔會執行，
+   亦唔會被重複 toggle 兩次。唔需要等 DOMContentLoaded，就算某頁面有語法
+   錯誤令後面整段 script 唔執行，只要呢段跑到就得。
+   （實情：facebook / instagram / linkedin / tiktok / twitter 五頁的主要
+   inline script 有一句 `function copyXhs(this){` 語法錯誤，令成段 script 由頭
+   到尾都唔執行 -> toggleMobileMenu 從未定義 -> 點漢堡按鈕完全冇反應。） */
+function navToggleMenu(){
+  if(navMenuOpen()) navCloseMenu(); else navOpenMenu();
+}
+function navBindMenu(){
+  if(document.__navMenuBound) return;
+  document.__navMenuBound=1;
+  document.addEventListener('click',function(e){
+    var h=e.target && e.target.closest ? e.target.closest('.hamburger') : null;
+    if(!h) return;
+    e.preventDefault();
+    if(e.stopPropagation) e.stopPropagation();
+    navToggleMenu();
+  },true);
+}
+/* 兜底：個別頁面自己仲會叫 toggleMobileMenu()（inline onclick、舊快取），
+   定義一個同名 function，令佢哋指向同一套邏輯而唔係 ReferenceError。 */
+function toggleMobileMenu(){ navToggleMenu(); }
+function navCloseMenuIfOpen(){
+  if(navMenuOpen()) navCloseMenu();
+}
+/* 轉桌面：徹底清理手機狀態。手風琴容器要拆走，唔可以只係靠 CSS 收埋 ——
+   桌面 .nav-links 係 flex row，多一個 100% 闊的 flex item 會撐散整個導航條。 */
+function navDropAccordions(){
+  var accs=document.querySelectorAll('.nav-accordion');
+  for(var i=0;i<accs.length;i++){
+    if(accs[i].parentNode) accs[i].parentNode.removeChild(accs[i]);
+  }
+}
+function navInit(){
+  navBindMenu();                        /* 唔加 media guard：桌面按鈕本身係隱藏 */
+  if(!navIsMobile()){ navDropAccordions(); return; }   /* 桌面：面板機制照舊，唔建手風琴 */
+  var bs=document.querySelectorAll('.nav-links .nav-parent');
+  for(var i=0;i<bs.length;i++) navAccordionFor(bs[i]);
+  /* 點任何真正的連結就跟住收起選單，唔會困住用戶。
+     注意一：手風琴容器裡的二級連結唔會被綁，否則一開手風琴就會連選單一齊消失。
+     注意二：一級項目係 button.nav-parent，佢哋唔可以被綁 ——
+     佢哋係 .nav-links 的直接子項，用 `.nav-links > *` 之類的寫法會連按鈕一齊中，
+     結果點「文章」即刻又被 navCloseMenu() 收埋（實測過，手風琴永遠開唔到）。 */
+  var links=document.querySelectorAll('.nav-links > a, .nav-links .lang-btn, .nav-links .lang-toggle, .nav-panels a');
+  for(var j=0;j<links.length;j++){
+    if(links[j].getAttribute('data-nav-close')) continue;
+    links[j].setAttribute('data-nav-close','1');
+    links[j].addEventListener('click',navCloseMenu);
+  }
+  if(!document.__navKeys){
+    document.__navKeys=1;
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Escape' && e.keyCode!==27) return;
+      if(!navMenuOpen()) return;
+      navCloseMenu();
+      var h=navHamburgerEl();
+      if(h && h.focus) h.focus();       /* 焦點唔會丟失 */
+    });
+  }
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',navInit);
+}else{
+  navInit();
+}
+window.addEventListener('resize',function(){
+  if(navIsMobile()){
+    var bs=document.querySelectorAll('.nav-links .nav-parent');
+    for(var i=0;i<bs.length;i++) navAccordionFor(bs[i]);
+  }else{
+    navCloseAll();
+    navDropAccordions();      /* 轉桌面時徹底清走，唔留低多餘的 flex item */
+    navCloseMenu();
+  }
+});
+
+</script>
+<script>
+function toggleNavPanel(btn){
+  if(navIsMobile()){ navToggleAccordion(btn); return; }
+  var box=document.getElementById('navPanels'); if(!box) return;
+  var id=btn.getAttribute('data-panel');
+  var open=box.getAttribute('data-open');
+  var parents=document.querySelectorAll('.nav-parent');
+  if(open===id){
+    box.classList.remove('open'); box.setAttribute('data-open','');
+    for(var i=0;i<parents.length;i++) parents[i].setAttribute('aria-expanded','false');
+    return;
+  }
+  var panels=box.querySelectorAll('.nav-panel');
+  for(var j=0;j<panels.length;j++){
+    panels[j].style.display=(panels[j].getAttribute('data-id')===id?'block':'none');
+  }
+  box.classList.add('open'); box.setAttribute('data-open',id);
+  for(var k=0;k<parents.length;k++){
+    parents[k].setAttribute('aria-expanded', parents[k]===btn?'true':'false');
+  }
+}
+</script>
+</body>
+
+</html>
