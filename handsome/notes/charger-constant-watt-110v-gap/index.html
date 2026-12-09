@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>恒功率这三个字，在 110 伏的墙上就没了——华为 66W HW-200330CP0 拆解之后 — 涵哥（Alan）</title>
+<meta name="description" content="从 2026 年 12 月 8 日充电头网第 4197 篇拆解（华为 HW-200330CP0 恒功率版）讲起：66W 恒功率靠的是 L 型黄铜散热片、导热胶、NTC 和三块板堆叠；但铭牌上 100-130V 输入时只给 20V2A，同一颗头在 110 伏墙上只剩 40 瓦；PDO 停在 20V3.3A 不进 EPR；129 元买的是不降额承诺、一条合规 6A 线、和 UFCS。">
+<link rel="canonical" href="https://www.gulangma.com/notes/charger-constant-watt-110v-gap/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="恒功率这三个字，在 110 伏的墙上就没了——华为 66W HW-200330CP0 拆解之后 — 涵哥（Alan）">
+<meta property="og:description" content="从 2026 年 12 月 8 日充电头网第 4197 篇拆解（华为 HW-200330CP0 恒功率版）讲起：66W 恒功率靠的是 L 型黄铜散热片、导热胶、NTC 和三块板堆叠；但铭牌上 100-130V 输入时只给 20V2A，同一颗头在 110 伏墙上只剩 40 瓦；PDO 停在 20V3.3A 不进 EPR；129 元买的是不降额承诺、一条合规 6A 线、和 UFCS。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/charger-constant-watt-110v-gap-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/charger-constant-watt-110v-gap/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">Constant Power Disappears Above 110V<br>Huawei's 66W HW-200330CP0, After the Teardown</span><span class="t-cn">恒功率这三个字，在 110 伏的墙上就没了<br>华为 66W HW-200330CP0 拆解之后</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 8 December at 11:10 a.m. Chongdiantou published its 4,197th teardown. The subject was Huawei's 66W adapter, model HW-200330CP0, the one sold as a constant-power version. Its nameplate prints two input ranges — 20V/3.3A at 200-240V, and 20V/2A at 100-130V. The same word holds only 40W on a 110V wall.</span><span class="t-cn">12 月 8 日上午十一点十分，充电头网发出第 4197 篇拆解，主角是华为那颗叫作「恒功率版」的 66W 适配器，型号 HW-200330CP0。铭牌上印着两段输入：200-240V 时 20V/3.3A，100-130V 时 20V/2A。同一个「恒」字，插到 110 伏的墙上，只剩 40 瓦。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-09 09:52:00</span><span class="t-cn">发布于 2026-12-09 09:52:00</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/charger-constant-watt-110v-gap-cover.webp" alt="A small white cube-shaped power adapter sitting on cream satin cloth, two thin white cables curving out from beside it" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A white cube power adapter on cream satin cloth, two thin white cables curving out from beside it</span><span class="t-cn">一只白色小方块适配器落在米白绸缎布面上，两根细白线从它身侧绕出来</span><span class="cover-time">封面 · Cover · 2026-12-09 09:52:00</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><h2 class="story-chapter"><span class="story-num">01</span><span>十二月八日上午十一点十分，一张铭牌特写</span></h2>
+<p class="dropcap">2026 年 12 月 8 日上午十一点十分，充电头网发出第 4197 篇拆解报告，对象是华为的「超级快充多设备电源适配器（66W）恒功率版」，型号 HW-200330CP0。这东西十月二十日就在华为商城上架，129 元，IT之家当天报道过，说它是首批拿到新国标 3C 认证的充电器之一。</p>
+<p>拆解里有几十张图，我盯住的是一张铭牌特写。上面印着两段输入、两段输出：</p>
+<p>输入 200-240V，输出 5V2A、9V3A、10V4A、11V6A Max、12V3A、15V3A、20V3.3A。</p>
+<p>输入 100-130V，输出 5V2A、9V3A、10V4A Max、12V3A、15V2.66A Max、20V2A。</p>
+<p>第二段末尾那个 20V 配 2 安，是 40 瓦。</p>
+<p>一颗被命名为「恒功率」的 66 瓦充电头，插到 110 伏的墙上，最高只能给 40 瓦。这不是我在挑刺，这是华为自己印在壳子底下的字。这一行字，比整篇拆解里任何一颗芯片都更值得拿出来说。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>「恒」这个字，是靠一圈黄铜和一坨胶撑住的</span></h2>
+<p>先把「恒功率」讲清楚，因为这词太容易被读成「永远 66 瓦」。</p>
+<p>华为官网对这个词有一行小字注释：硬件支持持续 66 瓦（20V/3.3A）输出，需搭配同样支持恒功率充电的主机产品使用。换句话说，两头都得配合——充电器硬件扛得住，设备也得会「要」。缺一头，它就是一个普通的 66 瓦 PD 头。</p>
+<p>那硬件是怎么扛住的？拆解给了答案，而且答案一点也不性感：主板、输入 EMI 小板、输出协议小板三块立体堆叠；PCBA 四周一圈大面积的 L 型黄铜散热片；内部大量填充导热胶；主控旁边放一颗 NTC 热敏电阻，实时盯着温升；初级主控丝印 LYW6561，配英诺赛科 INN700DC240C 这颗氮化镓开关管；整流桥和同步整流管都来自平伟；高压电解是艾华 115℃ 规格；初次级之间用亿光 EL1018 光耦加四颗特锐祥贴片 Y 电容隔开。</p>
+<p>我数了一遍，这里没有一颗是「新技术」。氮化镓开关管在 2026 年已经是标配，115℃ 电解电容也不是稀缺件。真正撑住「不降额」的，是那圈黄铜、那坨胶、那颗 NTC，以及三块板叠在一起省出来的那点空间。**换句话说，恒功率不是一个协议特性，是一笔散热预算。**</p>
+<p>这话我要押一下：**未来两年，中高端 60 到 100 瓦的单口充电头，大概率会把「持续功率」写进详情页，而不只是写峰值。** 成立条件很清楚——只要有一家敢把「峰值 65W、持续 45W」这种双数字摆到台面上，并且被渠道和评测反复拿着说事，其他家不跟就会被比下去。反向信号也清楚：如果到 2027 年年中，主流电商详情页上仍然只有孤零零一行「65W Max」，没有一家敢标持续功率，那就说明消费者不吃这个指标，我这判断就错了。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-constant-watt-110v-gap-scene1.webp" alt="一只白色小方块适配器立在浅色布面上，一根黑线从它底部引出、弯向右下" loading="eager"><figcaption><span class="t-en">A small white cube adapter standing on plain fabric, a dark cable running out from its base</span><span class="t-cn">一只白色小方块适配器立在浅色布面上，一根黑线从它底部引出、弯向右下</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">03</span><span>一百一十伏那一行，是这门生意的软肋</span></h2>
+<p>再说回那张铭牌。</p>
+<p>为什么 200-240V 能给 66 瓦，100-130V 只能给 40 瓦？原因不神秘。同样功率下电压减半，输入电流就得翻倍，PFC 电感、输入整流桥、保险丝、共模电感这一串全都要按更大的电流重新选型，体积和成本跟着往上走。厂商最省事的做法，就是在低压段直接把输出上限压下去。这是行业里的常规操作，几乎所有宽压适配器都这么干。</p>
+<p>但「恒功率」这个词撞上这件事，味道就变了。</p>
+<p>恒功率的意思是「高负荷场景下功率不降额」。可它在 110 伏的墙上，从插上去那一刻就已经降了百分之四十。买它的人如果是国内用户，一辈子碰不到这一行；如果是常年飞美国、日本、台湾地区的人，这一行就是日常。**同一颗头，两种命运，差别只在墙上那个插座。**</p>
+<p>我押第二个判断：**「全球宽压加全段满功率」大概率会成为 2027 年百瓦以上充电头的下一个卖点，但 60 到 70 瓦这一档大概率不会跟进。** 成立条件是成本：把低压段的电流路径做足，整流桥、共模电感、保险丝都得加料，而 65 瓦这一档的售价区间本来就在一百元上下，薄得加不起。反向信号是：如果明年出现一款 129 元以内、明确标注「100-240V 全段 65W」的量产货，并且拆解能看到输入侧确实用了更大规格的整流桥和电感，那我这个「不跟进」就算押错了。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>三点三安，是一条很诚实的线</span></h2>
+<p>拆解抄下来的 PDO 报文是这样的：5V3A、9V3A、12V3A、15V3A、20V3.3A，外加 3.40 到 21.00V、3.30A 一组 PPS。</p>
+<p>注意到最后那一档没有：20V 配 3.3 安，不是 5 安。</p>
+<p>这个数字很说明问题。2021 年 USB-IF 发布 PD 3.1，把上限推到 240 瓦，走的是 48V 乘 5A 的路。5 安这个电流档，在 20 伏上是 100 瓦，在 28 伏上是 140 瓦，在 48 伏上就是 240 瓦。华为这颗头停在 3.3 安，等于明确表态：我不进 EPR 那一段，我做的是 SPR 里的 66 瓦。</p>
+<p>这不是技术不行，是产品定位。66 瓦够喂 MateBook 和 MatePad，够给 iPhone 快充——拆解实测 iPhone 18 Pro Max 拿到 44.15 瓦，给 Mate 60 Pro 拿到 58.39 瓦。再往上，就进了游戏本和移动工作站的地盘，那是另一个价位、另一种体积、另一种重量。</p>
+<p>我押第三个判断：**在 2027 年之前，65 到 100 瓦这一段大概率会继续停在 3.3A 到 5A 之间，不会集体跳到 EPR。** 成立条件是终端：只要绝大多数轻薄本的标配电源还是 65 瓦，这一档就没有往上走的动力。反向信号是：如果 2027 年新上市的主流轻薄本里，有超过一半把标配电源换成 100 瓦以上、并且只留一个 USB-C 口，那这段就会被硬顶上去，我这判断就废了。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-constant-watt-110v-gap-scene2.webp" alt="一只白色小方块适配器和一根松散弯着的白线，放在浅色木桌上，俯视" loading="eager"><figcaption><span class="t-en">A white cube adapter and a loosely curved white cable on a light wooden desk, seen from above</span><span class="t-cn">一只白色小方块适配器和一根松散弯着的白线，放在浅色木桌上，俯视</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">05</span><span>一百二十九元，买的是三件事</span></h2>
+<p>129 元这个价，放在 2026 年 12 月的 66 瓦单口市场里不算便宜。市面上 65 瓦三口氮化镓，早就有卖到八十元以下的，配置还更花哨。</p>
+<p>那这 129 元买的是什么？把拆解和官网信息叠在一起看，大概是三件。</p>
+<p>一件是不降额的承诺。散热堆料、NTC 监控、115℃ 电解，这些东西不会出现在详情页第一屏，但它们决定了你在打游戏、跑渲染的时候，那颗头会不会悄悄从 66 瓦掉到 45 瓦。</p>
+<p>一件是那条线。1.8 米，6 安，E-Marker 读出来是 20V/5A、USB 2.0、易冲 CPS8821F 芯片。一条合规的 6 安线单卖也要三四十块，套装里含线，这笔账得这么算。</p>
+<p>还有一件是 UFCS。这颗头的协议清单里有 UFCS 1.0。2026 年 12 月 1 日，移动终端融合快速充电行业标准宣贯会在北京开过，工信部信息通信管理局和中国通信标准化协会都有领导到场；12 月 5 日，广东省终端快充行业协会又宣布，W-UFCS 无线融合快充研讨会定在 12 月 15 日，地点在深圳前海。UFCS 这件事正在从「团标」往「行标」走，带一颗支持 UFCS 的头出门，跨品牌那堵墙至少矮了一截。</p>
+<p>我押第四个判断：**「套装含一条合规 6A 线」这件事，大概率会在 2027 年从加分项变成基础项。** 成立条件是监管与认证：UFCS 1.2 在配件侧已经把线缆认证写进了强制项，高功率场景要过厂家鉴权和线缆认证。反向信号是：如果明年主流品牌反而开始「裸头销售、线材另购」来压标价，那这个趋势就反了。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我押的四件事，和它们的退路</span></h2>
+<p>把上面四条收一收。</p>
+<p>第一，持续功率会进详情页。退路是 2027 年中还没有人标双数字，说明消费者不认这个指标。</p>
+<p>第二，全段宽压只会先在百瓦以上出现，65 瓦这一档不会跟。退路是一百二十九元以内冒出一台全段 65W 的真机，并且拆解对得上。</p>
+<p>第三，65 到 100 瓦这一段继续停在 3.3A 到 5A，不集体跳 EPR。退路是主流轻薄本的标配电源大规模上到 100 瓦以上。</p>
+<p>第四，含线套装从加分项变基础项。退路是主流品牌集体转向裸头低价。</p>
+<p>这四条有一个共同点：它们都不是关于「瓦数能冲到多高」，而是关于「在什么条件下，瓦数能一直保持住」。2026 年这一年的充电头市场，峰值数字其实早就打完了，140 瓦、240 瓦、400 瓦都有人做出来摆上货架。真正还没打完的，是那一行小字——在 110 伏的墙上，在四十分钟的高负载之后，在一条没认证的线插上去的时候，它到底是多少。</p>
+<p>十二月八日那篇拆解里，最不起眼的是那张铭牌特写。我觉得它比任何一颗芯片都更像这个行业当下的样子：能力已经够了，但能力有前提，而前提通常印在最小的那行字上。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
