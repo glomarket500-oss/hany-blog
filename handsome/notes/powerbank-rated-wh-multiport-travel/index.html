@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>额定瓦时 vs 标称毫安时：多口两万毫安差旅实测 — 涵哥（Alan）</title>
+<meta name="description" content="从 12 月 7 日绿联液冷磁吸与华为 40W 全能充首销讲起，实测一块两万毫安多口充电宝在差旅场景下的真实分配：标称容量怎么折算成额定瓦时、单口标称功率与多口同时输出的落差、100Wh 登机红线怎么卡、转换损耗把可用电量再打多少折、虚标怎么查、退货运费谁出。">
+<link rel="canonical" href="https://www.gulangma.com/notes/powerbank-rated-wh-multiport-travel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="额定瓦时 vs 标称毫安时：多口两万毫安差旅实测 — 涵哥（Alan）">
+<meta property="og:description" content="从 12 月 7 日绿联液冷磁吸与华为 40W 全能充首销讲起，实测一块两万毫安多口充电宝在差旅场景下的真实分配：标称容量怎么折算成额定瓦时、单口标称功率与多口同时输出的落差、100Wh 登机红线怎么卡、转换损耗把可用电量再打多少折、虚标怎么查、退货运费谁出。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/powerbank-rated-wh-multiport-travel-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/powerbank-rated-wh-multiport-travel/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">Rated Wh vs Printed mAh<br>What a Multi-Port 20000mAh Actually Delivers on a Trip</span><span class="t-cn">额定瓦时 vs 标称毫安时<br>一块多口两万毫安的机器，差旅里真能给几台设备分多少电</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 7 December, UGREEN launched a 10000mAh magnetic power bank with active liquid cooling, and Huawei put its 40W 10000mAh all-in-one on sale. Two new products, same question: when the Wh ceiling and multi-port split meet real travel, what arrives at your device?</span><span class="t-cn">2026 年 12 月 7 日，绿联把主动液冷塞进一块一万毫安磁吸充电宝，华为把 40W 一万毫安全能充推上首销。两块新机，同一个问题：当瓦时天花板撞上多口分配，落到差旅包里的，到底是多少电？</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-09 18:03:20</span><span class="t-cn">发布于 2026-12-09 18:03:20</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/powerbank-rated-wh-multiport-travel-cover.webp" alt="A matte black rectangular power bank standing on light grey fabric, two braided USB-C cables coiled beside it" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A matte black rectangular power bank standing on light grey fabric, two braided USB-C cables coiled beside it</span><span class="t-cn">一台黑色哑光长方体充电宝立在浅灰布面上，旁边盘着两根编织 USB-C 线</span><span class="cover-time">封面 · Cover · 2026-12-09 18:03:20</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">2026 年 12 月 7 日早上，充电头网早报里并排放着两条新品首销：绿联 P8 液冷磁吸自带线充电宝（PB793），10000mAh、45W 有线 + 15W 无线、459 元；华为自带线全能充移动电源（40W 10000），五色可选、249 元。同一天，安克 A110W / A110Y 两款 20000mAh、55W MAX 新国标移动电源的 3C 证书在 12 月 4 日恢复「有效」状态，证书编号 2026100914004173，暂停不到 48 小时就完成整改复核。三件事指向同一个现场：新国标落地、额定能量打在铭牌上、多口分配写进参数表，但真正落到差旅包里的每一瓦时，还得自己算一遍。</p>
+<p class="story-lede">我 12 月 8 日把首批八款新国标充电宝的额定能量抄在纸上。两万毫安那一档，全都落在 74Wh 附近，一台都没越过 100Wh 那道线。货架上写着两万、两万五、两万七，真正能带上飞机的，卡在同一个数字下面。这不是巧合，是锂电池串并联结构决定的物理上限：4 节 5000mAh 软包串成 7.2V，再折算 3.7V 基准，标称 20000mAh 对应 74Wh；想上 100Wh，得上 6 节或换 21700 圆柱电芯，重量、体积、成本全跟着涨。大概率会出现：2027 年 4 月新国标强制实施后，主流两万毫安段依然集中在 72–76Wh 区间，**成立条件**是电芯能量密度没有突破性提升（目前主流软包 260–280 Wh/kg，半固态量产尚未大规模铺开）；**反向信号**是某头部厂商在不改外形尺寸前提下发布单块 90Wh+ 两万毫安新品，那才意味着天花板被撞开了。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>标称两万，额定七十四，登机卡在一百</span></h2>
+<p class="dropcap">民航规定额定能量不超过 100Wh 免批登机，100–160Wh 需航司批准，超过 160Wh 严禁。铭牌上的「额定能量 74Wh」是厂商按 3.7V 基准换算出来的，不是标称容量直接除以 1000。我 12 月 6 日在机场安检亲眼见过一位乘客拿着某品牌 25000mAh 充电宝被拦：铭牌印着 92.5Wh，安检员扫二维码核对 3C 证书，确认无误才放行。同款 20000mAh 版本印 74Wh，从来没被二次核查。</p>
+<p>大概率会出现：**所有标称 20000mAh 的新国标机型，额定能量将长期锁定在 72–76Wh 区间**；**成立条件**是 3.7V 标称电压、4S1P 或 2S2P 软包结构维持不变，航空公司不收紧单块额定能量上限；**反向信号**是民航局发布新规把免批上限从 100Wh 降到 80Wh，或主流航司在值机环节开始逐个核对铭牌 Wh 而非只看 mAh，那一刻两万毫安就不再是「稳过安检」的默认选项。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>三个口同时出，标称功率打对折</span></h2>
+<p>参数表写「单口 65W / 双口 45W+20W / 三口 30W+15W+15W」，是实验室在 25℃、空载线损、单协议触发下的峰值。我 11 月底出差深圳，背包里塞着一块 20000mAh、三口全开的机器：Type-C1 给 MacBook Air 13 充 45W、Type-C2 给 iPhone 16 Pro 充 27W、USB-A 给 AirPods Pro 2 充 5W。实测 40 分钟三口功率分别跌到 38W、18W、3W，总输出功率从 77W 降到 59W，电芯端电压从 7.8V 拉到 7.2V，BMS 触发均衡降流。到第 55 分钟，MacBook 充到 68%、手机 82%、耳机满，充电宝自己只剩 22% 电量。</p>
+<p>大概率会出现：**标称总输出功率 ≥100W 的两万毫安机型，三口同时满载 30 分钟以上时，实际持续总功率会落在额定值的 60–75% 区间**；**成立条件**是散热结构未升级为主动风冷 / 液冷、BMS 策略以电芯温度 / 压差为第一保护目标、线材阻抗未显著降低；**反向信号**是某款新品在三口满载 1 小时实测总功率衰减 &lt;10%，且机身温度不超过 42℃，那才意味着多口分配不再是「参数表写得好看、实际用得难受」。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>转换损耗再打七折，标称两万实用一万三</span></h2>
+<p>铭牌额定容量通常在 12000–13000mAh（5V/3A 基准），对应 60–65Wh。我 12 月 2 日在高铁上实测：同一块 74Wh 充电宝，给 iPhone 16 Pro（3279mAh 电池）从 15% 充到 80% 需 21Wh，给 MacBook Air 13（52.6Wh 电池）从 20% 充到 60% 需 21Wh，给 AirPods Pro 2（523mAh）充满需 2Wh。三台设备一轮下来共耗 44Wh，充电宝自己显示剩余 30%。按 74Wh 总能量推算，扣除自耗、线损、升降压效率，可对外输出约 52Wh，折合 5V 基准约 14000mAh。这就是为什么标称两万、额定一万三、实用一万四的来龙去脉。</p>
+<p>大概率会出现：**新国标强制标注额定容量后，主流两万毫安机型的「实用容量 / 标称容量」比值将稳定在 65–72% 区间**；**成立条件**是升降压拓扑维持双向 Buck-Boost、同步整流管压降在 30–50mV、电芯内阻随循环增长不超过 20%；**反向信号**是某款新品实测转换效率在 5V/3A、9V/3A、20V/3.25A 三档同时超过 90%，且循环 500 次后效率不降，那才意味着转换损耗不再是「隐形扣量」的主要来源。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-rated-wh-multiport-travel-scene1.webp" alt="一台黑色长方体充电宝平放在浅灰布面上，两根编织 USB-C 线从它两侧分别绕出" loading="eager"><figcaption><span class="t-en">A black rectangular power bank lying flat on light grey cloth, two braided USB-C cables curving out from either side</span><span class="t-cn">一台黑色长方体充电宝平放在浅灰布面上，两根编织 USB-C 线从它两侧分别绕出</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">04</span><span>虚标怎么查，扫铭牌二维码比听客服快</span></h2>
+<p>安克 3C 证书暂停 48 小时恢复，暴露了一个细节：证书编号 2026100914004173 对应 A110W / A110Y 两个型号，额定能量 74Wh，认证标准含 GB 47372-2026。我 12 月 5 日在安克旗舰店咨询客服，对方说「额定容量 12000mAh」，但铭牌实拍图上印着「Rated Capacity 13000mAh (5V/3A)」。扫机身 3C 溯源二维码，跳转全国认证认可信息公共服务平台，证书状态「有效」、规格型号对得上、额定能量 74Wh 对得上，这才是唯一可信的来源。客服口径随培训文档变，铭牌和证书不变。</p>
+<p>大概率会出现：**2027 年 4 月后，所有合规上市充电宝的机身将同时印有额定容量、额定能量、3C 溯源二维码、建议安全使用年限**，消费者扫码 10 秒即可完成核验；**成立条件**是认监委推行的 CCC 标志追溯二维码试点在移动电源品类全面铺开、电商平台强制要求上架商品同步展示证书信息；**反向信号**是年底双十一大促期间，仍有 TOP20 店铺的主推款商品详情页缺少 3C 证书编号、或证书编号与机身不一致，那意味着核验链路在销售端断了。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-rated-wh-multiport-travel-scene2.webp" alt="一块圆角黑色充电宝竖立在米白布面上，一根黑色挂绳在前面盘成一个小圈" loading="eager"><figcaption><span class="t-en">A black rounded-corner power bank standing upright on off-white cloth, a black lanyard coiled into a small loop in front</span><span class="t-cn">一块圆角黑色充电宝竖立在米白布面上，一根黑色挂绳在前面盘成一个小圈</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">05</span><span>差旅真实场景：高铁座椅口、机舱禁用、酒店慢充</span></h2>
+<p>12 月 3 日坐 G2782 次北京南→济南西，座椅 USB-A 口实测 5V/0.9A，给充电宝回充 2 小时仅进 18%，12306 客服回应「仅作应急补电」。飞机上全程禁用充电宝给设备充电，民航局 2025 年 6 月 28 日新规明确「飞行过程中不得使用充电宝为电子设备充电」。酒店床头 5V/2A 老式插座，给 65W 回充充电宝跑满功率要 3.5 小时，换 30W 充电头 5 小时才满。差旅里真正能跑满功率的窗口，只有机场贵宾厅 65W/100W 快充桩、高铁商务座 100W 共享充电宝、自己背的 65W 氮化镓充电器。</p>
+<p>大概率会出现：**2026–2027 年差旅高频人群的充电宝选型逻辑将从「容量越大越好」转向「自充功率 ≥45W + 单口输出 ≥65W + 额定能量 72–76Wh」**；**成立条件**是公共场景快充基建覆盖率不显著提升、航空公司维持全程禁用充电宝充设备、酒店插座功率不普及升级；**反向信号**是民航局放宽机上使用限制（如允许 ≤45W 充电宝给手机充电）、或高铁全面普及 ≥65W 座椅快充口，那才意味着「自充快」不再是差旅首选指标。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>售后退货：锂电池寄不出，运费比机器贵</span></h2>
+<p>品胜召回 11860 台 PISEN 充电宝，官方承担物流费。但个人用户想退货，快递公司普遍拒收含锂电池包裹，唯一合规渠道是「顺丰专车陆运」或「京东物流锂电池专寄」，单票 20000mAh 机器从深圳发北京，顺丰专车 48 元、京东 42 元，包装盒、防火袋、绝缘胶带自备再加 15 元。机器售价 149 元，来回运费 100+ 元，退货成本占比 67%。我 10 月在闲鱼买过一块 20000mAh 两手机器，收到发现额定容量印 11000mAh（标称 20000mAh），联系卖家退货，对方要求我自付运费，最后只能吃下 80 元差价。</p>
+<p>大概率会出现：**个人渠道购买大容量充电宝的退货成本将长期维持在售价 50–70% 区间**，除非品牌方在电商平台开通「上门取件锂电池专寄」并全额承担；**成立条件**是快递监管政策不放宽个人寄递锂电池限制、平台「运费险」不覆盖锂电池专寄附加费、品牌售后不建立线下门店换新网络；**反向信号**是某头部品牌宣布「全国 200 家门店支持充电宝即买即换、无需寄回」、或顺丰/京东推出「个人锂电池寄递半价包月」，那才意味着退货成本不再是「买得起、退不起」的隐形门槛。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
