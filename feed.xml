@@ -5,8 +5,15 @@
   <link>https://www.glomarket.online/</link>
   <description>外貿與科技從業者，記錄真實商業觀察</description>
   <language>zh-HK</language>
-  <lastBuildDate>Wed, 09 Dec 2026 09:56:46 +0800</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 10:02:13 +0800</lastBuildDate>
   <atom:link href="https://www.glomarket.online/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>200 元的舊光模塊改標賣 560：華強北這筆帳怎麼算</title>
+    <link>https://www.glomarket.online/post-2026-12-10-dailysmall.html</link>
+    <guid isPermaLink="true">https://www.glomarket.online/post-2026-12-10-dailysmall.html</guid>
+    <pubDate>Thu, 10 Dec 2026 06:44:52 +0800</pubDate>
+    <description><![CDATA[深圳華強北，二手光模塊回收部門每週收 500 到 600 只，行情好時過千隻。改標灌碼之後，單顆成本約 200 元賣 500 到 600 元；第三方檢測起步上千元，驗真比重新買還貴，貨於是流向小機房、施工隊和集成商。]]></description>
+  </item>
   <item>
     <title>登頂 GitHub 的 REA，我第一次覺得「逆向工程」離普通人這麼近</title>
     <link>https://www.glomarket.online/post-2026-12-09-rea-reverse-engineering.html</link>
@@ -209,13 +216,6 @@
     <guid isPermaLink="true">https://www.glomarket.online/post-2026-11-21-rere-refurbished-supply-chain.html</guid>
     <pubDate>Sat, 21 Nov 2026 11:47:28 +0800</pubDate>
     <description><![CDATA[萬物新生（愛回收，NYSE: RERE）2026 年三季報：單季營收 64.5 億元、同比增 25.3%，非 GAAP 經營利潤 2.1 億元、增 50.7%，海外產品收入增 150%，10 月迪拜辦公室試運營。鄭哥點評：二手生意真正賺錢的不是「收回來」，而是「分級」——把一機一況的非標品，變成一機一單的可定價品。]]></description>
-  </item>
-  <item>
-    <title>8克拾音器零投流賣數千台，留存四成</title>
-    <link>https://www.glomarket.online/post-2026-11-21-dailysmall.html</link>
-    <guid isPermaLink="true">https://www.glomarket.online/post-2026-11-21-dailysmall.html</guid>
-    <pubDate>Sat, 21 Nov 2026 06:25:34 +0800</pubDate>
-    <description><![CDATA[鄒皓從百度離職後創辦Echo，做的是一枚8克重的胸前拾音器，配App自動生成卡片、待辦與第一人稱日記。首批300台十餘天售罄，零投流；累計數千台，第四周留存約四成，八成付費用戶日均佩戴八至九小時。]]></description>
   </item>
 </channel>
 </rss>
