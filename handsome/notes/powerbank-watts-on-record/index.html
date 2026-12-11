@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把瓦数写进证据里 — 涵哥（Alan）</title>
+<meta name="description" content="12 月 11 日充电早报：OPPO 80W 随行充实测，近 120 张新国标充电宝证书深度分析（119 张证书里 100W 以上仅 7 款）。涵哥讲大功率充电宝的账本：额定能量、升降压架构、电芯路线、多口真实分配、电池健康可查，和 B2B 客户真正在意的三件事。">
+<link rel="canonical" href="https://www.gulangma.com/notes/powerbank-watts-on-record/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="把瓦数写进证据里 — 涵哥（Alan）">
+<meta property="og:description" content="12 月 11 日充电早报：OPPO 80W 随行充实测，近 120 张新国标充电宝证书深度分析（119 张证书里 100W 以上仅 7 款）。涵哥讲大功率充电宝的账本：额定能量、升降压架构、电芯路线、多口真实分配、电池健康可查，和 B2B 客户真正在意的三件事。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/powerbank-watts-on-record-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/powerbank-watts-on-record/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">Watts on the Record<br>What 119 Certificates Really Say About 60W+ Power Banks</span><span class="t-cn">把瓦数写进证据里<br>一百一十九张证书背后，60W 以上充电宝的真实账本</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On 11 December the Charging Head daily carried two pieces of evidence: a teardown and review of OPPO's 80W portable charger 15000, and a deep read of 119 new-standard power bank certificates. Seven of them reach 100W or more. This is what the record says.</span><span class="t-cn">12 月 11 日充电头网一天内放出两份证据：OPPO 80W 随行充 15000 的评测与拆解，和对近 120 张新国标充电宝证书的深度分析。一百一十九张证书里，最大输出功率达到或超过 100W 的，只有七款。这是证据说出的话。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-11 15:19:20</span><span class="t-cn">发布于 2026-12-11 15:19:20</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/powerbank-watts-on-record-cover.webp" alt="一台哑光黑的长方体充电宝斜放在米白绸缎布面上，旁边放着一卷黑色编织线" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A matte black power bank on cream silk cloth with a woven USB-C cable beside it</span><span class="t-cn">一台哑光黑扁盒躺在米白绸缎布上，旁边盘着一根黑色编织 USB-C 线</span><span class="cover-time">封面 · Cover · 2026-12-11 15:19:20</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">今天早上，充电头网的《12月11日充电早报》推到我微信里。我端着豆浆翻了两屏，三行标题停住了手指：**《拆解报告：OPPO 80W 随行充新国标超级闪充移动电源 15000》、评测室那篇《手机电脑一站补能，OPPO 80W 随行充 15000 评测》，还有《近120款新国标充电宝深度分析，解读十大产品趋势》**。</p>
+<p class="story-lede">前两篇是一台具体机器的实测，第三篇是一整张行业账本。两边放在同一天，像有人故意摆出来做对照：一边是 80W 的机器在测试仪上一格一格跑出来的数字，一边是 119 张新国标 3C 证书按功率段、按电芯、按接口数数出来的分布。我 16 岁，做手机壳，家里也管过充电宝的货。这份对照让我想清楚了一个变化：**60W 以上大功率充电宝这条线，瓦数正在从「宣传口径」变成「账本口径」——参数表写多少不再是你说了算，证书、额定能量、升降压架构、电芯路线和真实分配，全都能被人一项一项翻出来看。**</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-watts-on-record-scene1.webp" alt="一台哑光黑的充电宝立放在木桌上，左下角躺着一根编织 USB-C 线" loading="eager"><figcaption><span class="t-en">A matte black power bank standing on a wooden table, a braided USB-C cable beside it</span><span class="t-cn">一台哑光黑的充电宝立放在木桌上，左下角躺着一根编织 USB-C 线</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">01</span><span>早上这堆报告讲的是同一件事：瓦数要上账本了</span></h2>
+<p class="dropcap">先说今天这份账本的来历。充电头网把截至 2026 年 12 月初的新国标充电宝 3C 证书拢到一块儿，一共 119 张，然后按品牌、额定能量、电池容量、输出功率、接口组合、电芯类型、有没有屏、电池健康怎么查，一项一项拆开数。新国标指的是 GB 47372-2026《移动电源安全技术规范》，2026 年 3 月 31 日发布，2027 年 4 月 1 日起强制实施。这 119 张，就是「现在能合法卖、且按新国标拿了认证」的那批机器的名单。</p>
+<p>功率分布一摊出来，跟我这几年听来的宣传口径差了十万八千里：最大输出功率 22.5W 的占 29.4%，45W 的占 25.2%，20W 的占 15.1%，三种加起来接近七成。67W 的 7 款，30W 的 6 款，55W 的 4 款。**达到或超过 100W 的，只有 7 款，最高那台标到 250W。**</p>
+<p>也就是说，按新国标拿了认证的充电宝里，「能喂饱笔记本」的 60W 以上机型是绝对少数，7 款。外头广告声量最大的「140W 盲插」「三台设备一起冲」，在这张账本里是零星一小撮。我知道「证书少」不等于「市面没货」——不合规的、旧标准清库存的，照样在卖。但认证从来是官方画的一条准入线：**一条线上合规产品有多稀少，就说明这条线的合规成本有多高。**</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-watts-on-record-scene2.webp" alt="横躺着叠成两排的圆柱电芯，顶端能看到正极帽" loading="eager"><figcaption><span class="t-en">Two stacked rows of cylindrical lithium cells lying flat, positive caps visible</span><span class="t-cn">横躺着叠成两排的圆柱电芯，顶端能看到正极帽</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">02</span><span>一台 80W 的机器，在不同设备上跑出的是四种瓦数</span></h2>
+<p>第二篇证据是 OPPO 80W 随行充 15000（型号 PBSV13）。这篇评测里全是测试仪上的一行行读数，我挑几条给我们自己这条线做教材。</p>
+<p>它自己标的是 80W，口径是 OPPO 系的 SUPERVOOC 私有协议。换设备看实测：给 MacBook Pro 16 充电，19.83V 3.22A，63.82W，走的是 PD 协议。给 iPhone 18 Pro Max，14.84V 2.97A，44.01W。给华为 Mate 60 Pro，11.68W。给小米 15 Pro，是 25.41W 的 PPS。</p>
+<p>最扎眼的是双口同时插：USB-C 9.94W，USB-A 9.78W。80W 的机器，两口同开，每口掉到十瓦上下。再加上一个数：5V/3A 小功率档位输出，转换率 92.64%，额定能量 56.25Wh。</p>
+<p>这几个数字连起来读，会看出一件事：**「80W」从来不是这台机器的属性，而是「这台机器 + 这台设备 + 这个协议 + 这个插几个口」的组合属性。**给自家手机 63.51W、给笔电 63.82W、给外牌手机 11.68W、双口一人一半都到不了十瓦。我们厂里做了三年 ODM，看到有客户拿着别家 140W 的样机问「为什么到我这只跑 45W」，其实就是把机器的属性当成了组合的属性。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>电芯和架构的账，比瓦数更不好看</span></h2>
+<p>第三篇证据顺着电芯数下去。119 款里，软包电芯占 96.6%，115 款；圆柱电芯只有 4 款，3.4%。已经确认用磷酸铁锂的有 4 款，其余基本是三元体系。升降压架构的，62 款，占 52.1%——刚好过半。HPB 那种「把充电器和充电宝做成一体（HPB）」的形态，5 款，4.2%。</p>
+<p>圆柱电芯这条线最近有动静：充电头网电池交易网那边，亿纬锂能的 21700 圆柱电芯通过了新国标 3C 认证，鹏辉能源还推了 6000mAh 全极耳、支持 150A 脉冲放电的型号。圆柱方案在新国标充电宝里的占比，大概率还会慢慢涨，但离软包的 96.6% 还差得远。为什么大功率基本绕不开软包？形状随你捏、空间利用率高、同样体积能塞进的能量多，60W 以上的机器基本是它的天下。</p>
+<p>OPPO 这台 15000 就是典型：3 颗电芯串联，电池型号 616283，额定能量 56.25Wh，每颗电芯都有独立编码。评测里那张系统界面的截图有点意思：连上支持 ColorOS 互联的手机，三颗电芯的电压都是 4.1V，一致性直接摆在屏幕上。</p>
+<p>我最在意的是升降压架构那个 52.1%。**我的判断：到 2027 年，100W 以上的充电宝里升降压架构会接近标配，不是加分项。** 成立条件很简单也很硬：没有升降压，电池电压和输入输出电压就对不上，宽幅电压的笔电根本握不上手，60W 以上等于先天残疾。反向信号也明确：如果 2027 年还有不走升降压的百瓦机上市，价格段多半掉在「能亮屏就行」那一档，那我们给它做配套壳的时候就按低毛利年抛品报预算。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>双口各分十瓦——多口分配的真相不是策略，是天花板</span></h2>
+<p>双口 9.94W 和 9.78W 那组数字，我要替我们自己厂记一下。以前客户来问多口分配，我一般把协议和功率分段讲一遍。今年在高铁上被两个 B2B 采购各灌了一杯咖啡之后，我改说更直白的版本：**多口分配的上限不是策略，是这台机器内部的总账。**一台 300W 总输出的机器，三台笔电同时插，每台能分到多少？不是平均分，也不是你优先级说了算，是按接口、按线材、按实时功率重新谈出来的。谈不下来就降。功率总输出注定少于单口最高值，而且双口同开通常是拦腰一刀。</p>
+<p>今天 OPPO 这台 80W 的双口输出只有十瓦上下，是因为这台机器的定位本来就是单口 80W 打透，双口是应急。你要是拿一台 45W 的机器同时喂一台笔电和两台手机，每台都可能塌到 10W。这台机器系统里显示的「最大剩余容量 100%、循环次数 1」，还揭示了新国标的另一个玩法——BMS 把电芯状态全部数字化，连到手机上就能逐项看：电量、温度、每颗电芯的电压、循环次数、异常记录。新国标本来就把电池安全档案、安全使用年限、唯一性编码写成了强制项。**换句话说，未来买充电宝的谈资，会从「多少瓦」改成「多少瓦 + 谁能证明 + 你能不能查到」。**</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>B2B 客户真正在意什么：从峰值换成三张纸</span></h2>
+<p>同行或客户来问我们的大功率充电宝，我越来越觉得他们的问题其实是三张纸。</p>
+<p>第一张，证书清单。今天 119 张证书数出来，绿联和倍思各 14 款并列头名（11.8%），图拉斯和小米各 11 款，OPPO、传应各 6 款，华为、海陆通、摩米士各 4 款，美团 3 款。客户拿这张单子来问：你有几张？是 7 款 100W 以上的里面的吗？不是，他连比价都懒得开。</p>
+<p>第二张，额定能量和额定容量的换算。OPPO 这台 15000mAh 的机器，额定容量 8800mAh（5V/6A），额定能量 56.25Wh。mAh 乘电压才等于 Wh，电池 3.7V 电压下是 55.5Wh 的口径、56.25Wh 是额定口径。谁再拿「20000mAh」推销一箱子货，采购那边直接按额定能量你折算，一分钟就算明白。</p>
+<p>第三张，电池健康的查询入口。今天 119 款里：只支持 App 查的 24 款，只支持网页的 17 款，只能机身屏幕看的 7 款，还有 80 款的屏幕配置都没对外说明白。**我的判断：到明年新国标强制实施，「查得到电芯健康」会像当年的 CCC 认证一样，从加分项变成上架门槛。** 成立条件是新国标的「电池安全档案 + 唯一性编码」条款随 2027 年 4 月全面执行，平台和商超把能查当准入。反向信号：如果明年还有大量新机依旧查不到、或者查询入口是坏的，说明合规只落在纸面，这条判断就作废。</p>
+<p>这三张纸的共同点是：**都不比峰值，全都可验证。**大功率这条线上的竞争力，已经换地方了。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我自己押的三句，什么算我押错</span></h2>
+<p>概率判断体，最后把话收回来。</p>
+<p>**第一句：到 2027 年上半年，60W 以上充电宝的宣传主战场会从「峰值瓦数」切换到「持续功率 + 热 + 可查」，详情页不放温升曲线和持续输出时长的百瓦机，会越来越难说服懂行的 B2B。** 成立条件：GB 47372-2026 的认证抽查持续加严、大平台把证书状态和额定容量做进搜索与筛选。反向信号：明年新品发布会若还在只秀峰值、详情页依然一个字不提温升，说明这条线还在营销手里攥着，我的话当耳旁风。</p>
+<p>**第二句：≥100W 的产品在新国标机型里的占比，会从今天的 7/119 缓慢往上走，但明年内大概率不会超过 15%。** 成立条件：新国标过渡期结束、大功率机型集中拿证放量。反向信号：如果 2027 年一季度审批目录里 100W 以上的证书张数真的翻倍，说明大功率的合规成本比我们外头看到的低得多，那我这张账本就失真。</p>
+<p>**第三句：圆柱电芯在大功率新国标机型里的占比会从 4/119 抬头，但一年内打不到 10%。** 成立条件：亿纬 21700 这类通过新国标 3C 的圆柱方案在大功率段拿到规模订单。反向信号：如果明年圆柱占比趴着不动，说明软包的形状和空间优势在大功率段依旧无解，这条线我们就继续按软包备料、按叠层工艺排产。</p>
+<p>最后补一句很个人的。今天早上那杯豆浆上头的时候我没啥感觉，晚上把 119 张证书的数字和那台 80W 的实测并排放在桌上，我才咂摸出味儿来。跑供应链的人都喜欢一个很旧的词叫「参数透明」，但透不透明显然的年代大概要过去了，接下来几年，「透明」这层词要写成「查得到、对得上、扫得出」。**瓦数没有消失——它从口号变成了账本，从声量变成了证据。这就是我给大功率充电宝这条线下的小注脚。**</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
