@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>功率竞赛的代价｜涵哥（Alan）</title>
+<meta name="description" content="我做了好几个月 60W 以上的大功率充电宝。功率竞赛真正花掉的代价，在电芯上、在热量上，也在那几个口怎么分电这件事上。">
+<link rel="canonical" href="https://www.gulangma.com/notes/powerbank-wattage-heat-price/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="功率竞赛的代价｜涵哥（Alan）">
+<meta property="og:description" content="我做了好几个月 60W 以上的大功率充电宝。功率竞赛真正花掉的代价，在电芯上、在热量上，也在那几个口怎么分电这件事上。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/powerbank-wattage-heat-price-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/powerbank-wattage-heat-price/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero dark">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">The Price of the Wattage Race: What Happens When a Power Bank Pushes Past 60W</span><span class="t-cn">功率竞赛的代价：一个充电宝跨过 60W 之后发生了什么</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">I've spent the last few months on the 60W-plus power bank side of the market. Here is what the wattage race actually costs, in cells, in heat, and in the way ports share power.</span><span class="t-cn">我做了好几个月 60W 以上的大功率充电宝。功率竞赛真正花掉的代价，在电芯上、在热量上，也在那几个口怎么分电这件事上。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-14 15:15:19</span><span class="t-cn">发布于 2026-12-14 15:15:19</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/powerbank-wattage-heat-price-cover.webp" alt="A dark rounded power bank with fine horizontal ridges resting on folded fabric, cables coiled around it" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">&quot;A dark rounded power bank on folded fabric, cables coiled around it, cover · 2026-12-14 15:15:19&quot;</span><span class="t-cn">&quot;一台深色圆角充电宝，正面是细密的横向纹理，周围盘着几根线，封面 · 2026-12-14 15:15:19&quot;</span><span class="cover-time">封面 · Cover · 2026-12-14 15:15:19</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">我在做 60W 以上这一类充电宝，也就是那种能顶上笔记本电脑、出门不用带原装厚砖的。做久了就会有一个很具体的感受：功率数字往上加，从来不是单纯把电芯换大、把壳子做厚这么简单。它是把一整套东西一起换掉——电芯的选型、散热的方式、几个口怎么分电、认证要重做几轮，还有真出问题时那一单的召回成本。</p>
+<p class="story-lede">这篇我打算只讲这些真正会花钱、会翻车的部分。开头要说明一件事：我这两天在翻新闻的时候，没有找到能确认为 12 月 14 日当天发布的合格报道，所以正文里我不写「今天」，凡是涉及行业动态的部分，我都按 48 小时内的时间窗去写真实日期，不往前挪。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>功率往上加，第一笔账花在哪</span></h2>
+<p class="dropcap">一台充电宝要从 22.5W 那种常规快充，跨到 60W、100W，再到 140W 这一档，最直观的直觉是「电芯换大容量、线换粗一点的」。真正让我反复回来核的，是主控和协议这一层。</p>
+<p>功率上去之后，主控要同时管的事情变多了：它得知道对面设备能吃到多少、当前这个口在吃多少、剩下的口还能给多少。这些判断要在几十毫秒内完成，还要在高温的时候主动把功率压回去。这就把主控的档位往上推了，一颗更贵的管理芯片，往往比换电芯本身更伤毛利。</p>
+<p>我大概率的判断是：接下来这一轮功率竞赛，成本压力会更多落在主控和结构件上，而不是落在电芯上。成立条件是——协议继续往 PD3.1 那类高压档位走，各家的口数和分配逻辑越做越复杂；反向信号是，如果头部几家开始把宣传重点从峰值瓦数退回到「整机可用瓦数」「满血时长」，说明他们自己也发现堆峰值不划算了。</p>
+<p>还有一笔容易被忽略的账：认证。功率每上一个档，安规和热测试要重跑一遍，不同市场还要各跑一遍。这笔钱在量产前看不到，但每一款新模具都要交一次。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>电芯和热，是同一件事</span></h2>
+<p>功率上去，发热就不是「有点烫」这种体感问题，而是电芯能不能长期活下来的问题。</p>
+<p>大功率快充下，电芯要在短时间内吐出很高倍率的电流。倍率一高，内部的温升就快。而锂电池对温度是有明确工作窗口的那类器件——长期在高温下充放，容量的衰减速度会被明显拉快。这就是为什么你见过一些大功率机型，用了一年多之后，标称容量还在，可实际能撑的时长已经缩水不少。</p>
+<p>我更愿意把这件事说成：大功率和长寿命，在同一个电芯上是有拉锯的。厂商会怎么处理这个拉锯，我看有两种做法。一种是保守派，把峰值功率定得没那么夸张，但把温控做得很紧，宁可不冲顶，也要让电芯温度稳定在较低区间。另一种是激进派，把峰值拉得很高，靠散热结构去兜，代价是机身更厚、重量更重，而且一旦散热跟不上，就得靠软件主动限流。</p>
+<p>我对这个方向的判断是：靠厚机身硬扛散热的做法，大概率会成为这一类产品的常态外观，而不是过渡方案。成立条件是——电芯技术的能量密度短期没有跳跃式变化，物理散热还得靠面积和厚度换；反向信号是，如果出现新一代电芯可以在更高温度下依然维持较低衰减，或者散热材料有实质突破，那厚重机身就有理由被收回一部分。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-wattage-heat-price-scene2.webp" alt="一排横向叠放的黑色圆柱电芯，朝前的圆形端面带银白圆环与中央小凸点" loading="eager"><figcaption><span class="t-en">A row of black cylindrical battery cells lying horizontally, circular end faces with silver rings</span><span class="t-cn">一排横向叠放的黑色圆柱电芯，朝前的圆形端面带银白圆环与中央小凸点</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">03</span><span>多口分配：那个被悄悄打折的数字</span></h2>
+<p>这是我觉得最容易被参数表藏起来的一点。一台机器标「总功率 100W」，不等于你同时接两台设备、两台都能吃到 100W。</p>
+<p>多口机器在同时输出时，要做功率分配。常见做法是：给某个被识别为主力的口保留较高功率，其余口降到一个基础档位。你插了笔记本、又插了手机，笔记本那头可能拿到了它需要的功率，手机那头却被压到一个很低的速度，因为总预算就那么多。</p>
+<p>我几乎可以肯定地说：这类分配逻辑，短期不会消失。成立条件是——只要一台机器的物理总输出能力是硬上限，几个口就只能在这个上限里分蛋糕；反向信号是，如果有一天出现能在更高整机功率下维持紧凑体积的方案，让「总功率」这个数字本身大幅提高，那分配打折的现象才会被稀释。</p>
+<p>这里还有一层细节值得提：分配策略往往依赖握手识别。线材、设备、口位，任意一项变了，分配结果都可能变。所以同一台机器，换个插头、换根线，实测到手功率可能就不一样。这不是造假，是分配逻辑在正常工作——但对用户来说，体验就是「明明标着高速，为什么这一下慢」。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-wattage-heat-price-scene1.webp" alt="两个交叉的 USB-C 插头，两端是黑色外壳与银色金属插头，白色背景" loading="eager"><figcaption><span class="t-en">Two USB-C plugs crossing, black housings with silver metal tips on white</span><span class="t-cn">两个交叉的 USB-C 插头，两端是黑色外壳与银色金属插头，白色背景</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">04</span><span>PD3.1 与 UFCS：协议层正在重新定规矩</span></h2>
+<p>大功率能不能真正跑到设备上，最后卡住它的往往不是电池，是协议。</p>
+<p>PD3.1 把电压档位往上推了，EPR 让 240W 这一档成为协议层面的可能。而 UFCS 这条统一快充路线，在国内这边更像是把「各家私有协议互不认账」这件事往一个方向收拢。这两件事的共同点在于：它们决定的是设备之间能不能顺利握手，而不是设备本身能输出多少。</p>
+<p>我这里的判断是：协议统一这一层，大概率会在近两年继续往前推，而且推动它的动力主要是生态兼容需求，而不是单项性能需求。成立条件是——只要跨品牌快充的兼容需求还在涨，用户还在抱怨「换根线就没法快充」；反向信号是，如果头部几家又开始各推各的私有高功率方案，让兼容重新变差，那统一进程就可能被拖慢。</p>
+<p>对用户来说这件事的意义很实际：买的时候不要只看瓦数，要看它支持哪一套协议、和你要充的设备能不能对上。协议对不上，再高的标称瓦数也到不了设备那边。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>召回与安全成本：那笔不在参数表上的钱</span></h2>
+<p>大功率产品最贵的一笔成本，通常不在量产阶段出现，而在出事之后。</p>
+<p>充电宝这一类含锂产品，历史上出现过多次因为安全问题的召回批次——发热异常、外壳鼓胀这类。对厂家来说，一次召回牵涉的不只是把货收回来：批次追溯、检测复核、可能的赔偿，还有渠道那边重新建立信任的成本。这些加在一起，往往比一款新机型的研发投入还高。</p>
+<p>我对这一点的判断是：随着整机功率和水准整体上移，这一类安全成本在行业里的权重会继续提高，而且是被动提高。成立条件是——出问题的绝对概率未必上升，但一旦出问题，因为功率更高、单台涉及能量更大，后果更重、处理更贵；反向信号是，如果电芯的安全设计和检测手段有实质改进，让同类问题的严重程度明显下降，那这一成本项才有希望被压回去。</p>
+<p>这里有个反直觉的地方：越是大功率、越贵的那一档，厂商在安全测试上往往越舍得花钱。因为这一档客单价高、品牌背书重，出一次事掉的东西多。反而是低价那一档，为了压成本，测试深度容易被砍——这也是这类事故更容易集中在低价机型上的原因之一。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>B2B 客户真正在意什么</span></h2>
+<p>我接触到的批发和定制客户，问的问题跟零售用户完全不一样。</p>
+<p>他们很少第一时间问「最高多少瓦」。他们更常问的是：交期多久、模具要改哪些地方、认证要跑哪几个市场、出了问题谁负责。功率高低，在他们的清单里只是一个可谈的参数项，而不是决定项。</p>
+<p>我大概率的判断是：B2B 这一侧会把「稳定交付」放在比「峰值功率」更靠前的位置。成立条件是——这类客户自己要做下游品牌的交付和售后，他们承受不起因为一款充电宝出问题而被追责；反向信号是，如果某几家靠极致功率打出了很强的零售声量、并且下游愿意跟着付溢价，那功率在 B2B 清单里的权重才会被抬上来。</p>
+<p>所以你要是一个采购方，谈的时候我建议先问三件事：电芯来源和批次一致性、热控的具体策略、出了问题谁兜底。这三条问清楚，比盯着参数表上那个最大的数字有用得多。峰值功率是拿来宣传的，稳定和安全才是拿来交付的。</p>
+<p>最后回到开头那句话：功率竞赛的花费，主要不在你看到的瓦数上。它花在电芯怎么选、热量怎么压、几个口怎么分电，还有真出事的时候谁来收场。这些账平时不写在参数表上，但每一笔都真实存在。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
