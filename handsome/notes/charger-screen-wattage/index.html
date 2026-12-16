@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>屏上那个数，不是你插上以后拿到的数｜涵哥（Alan）</title>
+<meta name="description" content="从 12 月 16 日的英集芯 IP2758 双 C 口协议芯片与 12 月 15 日瑞嘉达 45W–140W 氮化镓产品线说起，拆一拆屏显充电头上「标称瓦数」与「实际到手瓦数」之间那几道折扣。">
+<link rel="canonical" href="https://www.gulangma.com/notes/charger-screen-wattage/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="屏上那个数，不是你插上以后拿到的数｜涵哥（Alan）">
+<meta property="og:description" content="从 12 月 16 日的英集芯 IP2758 双 C 口协议芯片与 12 月 15 日瑞嘉达 45W–140W 氮化镓产品线说起，拆一拆屏显充电头上「标称瓦数」与「实际到手瓦数」之间那几道折扣。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/charger-screen-wattage-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/charger-screen-wattage/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero essay-charger">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">The Number on the Screen Is Not the Number in Your Laptop</span><span class="t-cn">屏上那个数，不是你插上以后拿到的数</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">A protocol chip announced on December 16 shows why two identical ports can promise 100W each and still hand your laptop far less.</span><span class="t-cn">12 月 16 日早报里那颗英集芯 IP2758，让我把「屏上标 100W」和「插上真拿到 100W」这两件事彻底分开了。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-16 09:46:12</span><span class="t-cn">发布于 2026-12-16 09:46:12</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/charger-screen-wattage-cover.webp" alt="A compact black wall charger block on pale folded fabric with a coiled cable beside it" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A black charger block resting on pale folded fabric, one cable curving out from behind it</span><span class="t-cn">一只黑色小方块充电器落在米白色褶皱布面上，一根线从它身后绕出来</span><span class="cover-time">封面 · Cover · 2026-12-16 09:46:12</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">12 月 16 日，充电头网那期《12月16日充电早报》里有一条，我看了三遍。英集芯推出了一颗叫 IP2758 的快充协议芯片，双 C 口独立控制，支持 PD 3.2 的 EPR 28V 档，单口最高 100W，封装只有 5×5 毫米的 QFN32。同一条早报里还挂着两条：联想一款 100W 氮化镓充电器拿到了 UL 的性能认证金牌，Google Pixel 11 Pro XL 的实测是二十分钟充进一半。</p>
+<p class="story-lede">再往前一天，12 月 15 日，充电头网写了瑞嘉达的一条产品线：从 45W 做到 140W 四款氮化镓，其中 70W、100W、140W 三款都带显示屏。100W 那款用的是 AHB 架构加 TFT 彩屏，140W 那款接口做到三 C 一 A，输出电压范围扩到 5–28V。</p>
+<p class="dropcap">这几条凑在一起，就是我今天想聊的事。充电头这两年在拼命往屏幕上写数字：多少瓦、多少伏、多少安、多热。可屏幕写给你的那个数，和你插上以后真正拿到手的那个数，中间隔着好几道折扣。我自己拆过几台，也在宿舍里被这件事坑过，所以这次想把它一层一层说清楚。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>屏幕亮起来的那一秒，我以为瓦数到手了</span></h2>
+<p>第一次用带屏的充电头，是在同学那儿。插上他的游戏本，屏幕上一行数字跳出来：100W。他挺得意，说你看，满血。我说你摸摸线，他说线是随便抓的一根。</p>
+<p>那台机器最后充了四十分钟，电量涨得不算快。拔下来我看了眼那根线，线身细，接头塑料感很重，八成不是 5A 的 EPR 线。屏幕没骗人，它确实在输出 100W 的档位；是那根线接不住，充电器探测到线缆不够格，自己退回了标准功率档。</p>
+<p>我后来才想明白屏幕这个东西的性质：它是充电器在说「我准备好了给你多少」，不是设备在说「我收到了多少」。这两句话之间，还站着线材、接口和协议三班岗。</p>
+<p>大概率接下来一年，带屏充电头的宣传页会把「实时显示输出功率」写得更靠前，把「需要搭配认证线缆」写得更靠后。这个判断的成立条件很具体：屏显的采样点如果在充电器的输出端，它读到的永远是充电器自己的决心，跟线那头发生什么没关系。只要厂商不把线缆识别结果显示到屏上，用户就会一直以为屏上的数等于到手的数。</p>
+<p>反向信号也清楚：如果哪天我在一台新机器的屏上看到「线缆不支持 5A，已降档」这种提示，那就说明厂商开始把责任摊开讲了，我这个判断就得改。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>线材是第一道折扣，也是最容易被忽略的那道</span></h2>
+<p>PD 3.1 把 USB-C 的上限从 100W 抬到 240W，走的路子是抬电压不加电流：48V 乘 5A 正好 240W，线里的电流还是 5A，温升不变，功率翻了几倍。代价是线必须换。5A 的 E-Marker 芯片、50V 耐压、240W 标定，这三样缺一样，充电器就不敢往上谈。</p>
+<p>普通的 100W 线物理上扛不住 EPR 的功率，充电器一探测到不是 EPR 线，握手就停回 SPR，最高 100W。这不是 bug，是标准写死的保护。</p>
+<p>所以屏上标 240W 的机器，你手里那根三年前买的线，只能让它跑到 100W。140W 的机器，配一根不是 5A 的线，屏幕上那个 140 可能一次都不会亮。</p>
+<p>这几天瑞嘉达那四款里，140W 那台标的是 5–28V 输出。28V 这个数就是 EPR 28V 档的标志，说明它至少为 140W 留了电压空间。但产品页上写没写「必须配 EPR 线缆」，我没看到。这件事大概率会成为 2027 年百瓦以上屏显充电头的宣传分水岭：写了的，是把话说全；不写的，是赌用户不知道。</p>
+<p>成立的信号是电商详情页开始出现「附赠 5A EPR 线」或者「请搭配 240W 认证线」这类具体提示。反向信号是：新品发布会只讲屏、只讲瓦数，配件页里连一根 EPR 线都不卖，那说明厂商自己也没打算让用户真跑满。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>双 C 口「各自握手」，屏上的总数才是最容易骗人的地方</span></h2>
+<figure class="story-figure"><img src="/assets-founder/charger-screen-wattage-scene1.webp" alt="一块银灰色面板上，几个 USB 开口并排排开" loading="eager"><figcaption><span class="t-en">Several USB ports in a row on a silver panel</span><span class="t-cn">一块银灰色面板上，几个 USB 开口并排排开</span></figcaption></figure>
+<p>IP2758 这颗芯片真正有意思的地方，不是 100W，是「双口独立」。两个 C 口各有各的协议引擎，可以同时对两台设备握手，一路给笔记本谈 20V，一路给手机谈 PPS。这听起来是纯增益，其实把功率分配这件事推到了更细的颗粒度上。</p>
+<p>以前的充电器是「总额定了，谁先来谁先分」。双口独立之后，是「两个口同时在谈，谈完各自拿一份，总额就那么多」。屏幕如果只显示总功率，你看到的是 100W；插上两台设备，两个口加起来也就 100W，甚至因为效率损耗还不到。但用户的心理账户是按「单口 100W」记的，看到两台设备分 100W，第一反应是「怎么变慢了」。</p>
+<p>我判断大概率未来两年，「多口同时输出时总额不叠加」会成为消费者投诉的高发点，因为屏显把这件事第一次摆到了明面上。成立条件是屏上只画一个总功率数字，不画每个口各自的份额；只要界面不给分口明细，误会就会一直存在。</p>
+<p>反向信号是：新品开始把「C1 65W + C2 30W」这种实时分口读数直接铺在屏上。真有厂商这么做，说明它愿意用透明度换信任，那我这条判断就得下调。</p>
+<p>至于「双口独立」会不会变成标配，我的判断是会。因为芯片已经把两颗协议引擎塞进 5×5 毫米，方案成本压得下来，多口充电器不做独立控制反而显得落后。但它带来的好处是「同时快充不互相拖累」，不是「功率变多」。这两件事在宣传上很容易被混成一句，用户得自己分清。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>AVS 让电压能一格一格谈，也把「虚标」藏得更深</span></h2>
+<p>PD 3.1 里还有一层，叫 AVS，可调电压。以前是 5V、9V、15V、20V 几个固定档，设备只能挑最接近的；AVS 允许设备按 100 毫伏的步子跟充电器要电压，从 15V 一路请求到 48V。好处是降压电路损耗小、发热低。</p>
+<p>瑞嘉达那条线的 45W、70W、100W 三款都写了支持 AVS 和 PD 3.2。这说明 AVS 已经不是旗舰专属，正在往中端铺。</p>
+<p>但 AVS 有个副作用：它让「标称功率」和「实际功率」的差距变得更难被普通人察觉。固定档时代，你插上设备，屏幕跳 20V 5A，一眼就知道是 100W；AVS 时代，屏幕跳的是 19.6V、4.8A 这种带小数的数，加起来 94W，差一点点，用户根本不会算。</p>
+<p>大概率 2027 年会出现一批「参数表写 100W、实际常年跑 92–95W」的产品，而且它们不算虚标，因为 AVS 本来就是动态调节，协议允许在这个区间浮动。成立条件是厂商宣传时只引用峰值瓦数、不标注持续输出瓦数。</p>
+<p>反向信号是：如果行业开始像笔记本电源那样，把「峰值」和「持续」两个数分开标，那这条担忧就不成立。我目前只看到少数几家在这么做。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>渠道账：屏显加的不是成本，是责任</span></h2>
+<figure class="story-figure"><img src="/assets-founder/charger-screen-wattage-scene2.webp" alt="几根 USB 线缆的插头端并排立在浅色布面上" loading="eager"><figcaption><span class="t-en">Several USB cable connector ends in a row on pale fabric</span><span class="t-cn">几根 USB 线缆的插头端并排立在浅色布面上</span></figcaption></figure>
+<p>做配件这行，我对「加一块屏」的成本其实没那么在意。屏本身不贵，MCU 和闪存也不贵。贵的是屏把产品从「哑设备」变成了「会说话的东西」，一旦它说话，说错就是责任。</p>
+<p>一台没有屏的充电器，出了问题，用户只能怪设备、怪线、怪插座。一台带屏的充电器，屏上明明写着 100W，结果只充了 60W，用户第一反应是「你这屏在骗我」。哪怕真实原因是线不够格、是设备只要 60W，投诉也会先落到充电器头上。</p>
+<p>所以渠道那边对这类产品的态度，我判断会分两拨。一拨是把它当差异化卖点，主推高价位、配上认证线缆、把话说全；另一拨是拿屏当装饰，参数往高了写，线缆随便配，靠低价走量。</p>
+<p>成立条件是平台对「屏显数据与实测不符」有没有可执行的判罚口径。现在这块基本是空白，屏幕写多少没人核。反向信号是：如果哪天电商平台开始要求屏显类充电器上传第三方实测报告，那第二拨人就会被挤出去。</p>
+<p>至于价格带，我不敢报具体数字，因为这几天看到的都是产品线介绍，没有一条给出零售价。能说的是，屏、MCU、闪存、双口协议芯片这几样叠上去，BOM 成本一定比同功率的哑充电器高，渠道账期又长，所以百瓦以上的屏显款大概率会站在各品牌价格带的上沿，短期内不会便宜。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我自己的买法</span></h2>
+<p>说回我自己。我十六岁，宿舍桌面一台笔记本、一台平板、一部手机，现在用的是一台 100W 的三口充，没屏，插上就亮。它不会告诉我此刻在给谁多少瓦，我也不太需要知道——我知道它够用。</p>
+<p>但如果哪天我要换，我会先看三件事，顺序是这样的：第一，它配的线是不是 5A EPR，能不能撑到它标称的那个功率；第二，双口同时插的时候，屏上给不给分口读数；第三，它的产品页有没有把「峰值」和「持续」分开写。这三条里有一条含糊，我就当它屏上的数字只能信一半。</p>
+<p>屏是好事。它把过去藏在充电器肚子里的功率协商，第一次摆到了用户眼前。但屏幕本身不会让充电变快，它只是让「快不快」这件事变得可见。看得见之后，还得分得清哪些数字是你的，哪些数字只是充电器想给你的。</p>
+<p>12 月 16 日那颗 IP2758、12 月 15 日瑞嘉达那条从 45W 到 140W 的产品线，都在往「更细的可见度」上走。我大概率会继续盯着这条线，因为下一个真正值得买的充电头，很可能就是第一台把「线缆够不够格」也写在屏上的机器。在那之前，我会先把手里的线换成 5A 的——毕竟屏再准，线不够，数字也只是数字。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
