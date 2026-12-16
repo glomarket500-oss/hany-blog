@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大功率充电宝插上笔记本，那一头吃进去多少｜涵哥（Alan）</title>
+<meta name="description" content="壳上标 140W 只是充电宝「能给」的数。笔记本真正吃进去多少，要过线材、协议、多口分配和它自己的充电逻辑这几道闸。我把这条链路拆开算了一遍。">
+<link rel="canonical" href="https://www.gulangma.com/notes/powerbank-laptop-takes-power/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="大功率充电宝插上笔记本，那一头吃进去多少｜涵哥（Alan）">
+<meta property="og:description" content="壳上标 140W 只是充电宝「能给」的数。笔记本真正吃进去多少，要过线材、协议、多口分配和它自己的充电逻辑这几道闸。我把这条链路拆开算了一遍。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/powerbank-laptop-takes-power-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/powerbank-laptop-takes-power/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero dark">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">How Much of a High-Wattage Power Bank Actually Reaches the Laptop</span><span class="t-cn">大功率充电宝插上笔记本，那一头到底吃进去多少</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">A 140W badge on the shell says what the bank can offer. What the laptop actually draws is decided on the other end of the cable, by the port, the protocol, and the laptop's own charging logic.</span><span class="t-cn">壳上印 140W，是充电宝「能给」的数；笔记本真正吃进去多少，是线那一头、口那一头、还有笔记本自己的充电逻辑说了算。我把这条链路上的每一道折扣拆开看了一遍。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-16 15:00:45</span><span class="t-cn">发布于 2026-12-16 15:00:45</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/powerbank-laptop-takes-power-cover.webp" alt="A black rectangular power bank lying flat on pale fabric with a short coiled black cable beside it" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">&quot;A black rectangular power bank lying flat on pale fabric, a short coiled black cable beside it, cover · 2026-12-16 15:00:45&quot;</span><span class="t-cn">&quot;一只黑色长方体充电宝平落在浅色布面上，旁边盘着一根短黑线，封面 · 2026-12-16 15:00:45&quot;</span><span class="cover-time">封面 · Cover · 2026-12-16 15:00:45</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">12 月 11 日，中国民航局在官网发布了《关于旅客携带充电宝乘机的规定（征求意见稿）》，向社会公开征求意见，反馈截止到 12 月 24 日。稿子里最硬的几条：充电宝只能随身携带或放手提行李，严禁托运；额定能量不超过 100Wh 的不用航司批准，100Wh 到 160Wh 之间的要批准，超过 160Wh 的禁止携带；每人最多带两个；还拟明确不得在飞机上使用充电宝。这不是我猜的，是稿子里写着的，东网 12 月 13 日、澳门 IMCA 12 月 14 日都做了转述，稿子原文挂在民航局官网上。</p>
+<p class="story-lede">我之所以盯着这份稿子看，是因为它卡住的那批产品，恰好是我这几个月天天打交道的东西：60W 以上、能给笔记本供电的大功率充电宝。但今天我想写的不是航空规则本身——那几条红线我在上一篇已经写过了。这次我想把镜头掉个头：充电宝这头标 140W，笔记本那一头，到底吃进去多少？</p>
+<p class="dropcap">这个问题的答案让我有点意外。壳上的数字几乎不算数，真正说话的是线、是口、是笔记本自己的脾气。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>壳上的数是「能给」，不是「在给」</span></h2>
+<p>我手上有一台壳上印着大瓦数的充电宝，插上笔记本，笔记本右下角电池图标旁边会显示「已接通电源」。很多人的理解是：接通了，140W 就在往里灌。我自己一开始也是这么理解的，直到有一次我在同学宿舍里拿它充一台游戏本，半个小时电量只挪了一格。</p>
+<p>后来我把这件事拆开看才明白：壳上那个数，是这台充电宝单口最大「能给」多少的声明，相当于饭店墙上写的「本店最多容纳两百人」。你一个人去吃饭，不会因为墙上写着两百人，就给你上两百份菜。笔记本吃多少，是笔记本自己报的，它插上线之后会先跟充电宝谈一次：我支持这几个电压档、我最多收多少电流。谈完之后，两边取交集，按交集供电。笔记本要是只报了 20V 这一档，充电宝就算能压到 28V 也没用，这场对话里 28V 根本没被提出来。</p>
+<p>所以同样一台 140W 的充电宝，插不同笔记本，吃进去的瓦数可以差出很远。差的这部分不在充电宝，在笔记本那张「报名表」上。</p>
+<p>大概率接下来一年，厂商详情页会把「总输出功率」印得越来越大、把「单口持续输出」印得越来越小，因为前者好看，后者不好看。这个判断的成立条件是：普通消费者分不清「总功率」和「单口功率」这两个词，而这个区分在未来一年内不会成为主流选购常识。反向信号也清楚：哪天电商平台的商品详情模板强制要求把「单口最大输出」和「多口同时输出」分成两个必填字段，厂商就藏不住了，我这个判断作废。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>握手不是客气话，是第一道闸</span></h2>
+<p>上面说的那次「谈」，行业里叫协议握手。USB PD 的逻辑是设备先报，电源后答。笔记本插上去的头几秒钟，两边在干的就是这件事：笔记本说「我能收 5V、9V、15V、20V」，充电宝说「我能给 5V、9V、12V、15V、20V、28V」。交集里挑一个，供电开始。</p>
+<p>这里有个容易被忽略的细节：握手的结果是「档位」，不是「功率」。20V 3A 这个档位谈下来，上限是 60W，但笔记本实际只抽 2A 的话，就是 40W 在流。笔记本的充电管理芯片会根据自己电池的状态——温度、电量、健康度——实时决定抽多少。电池快满了，抽得就少；电池太热，抽得就少；电池老化内阻高了，还是抽得少。</p>
+<p>我拆过几台旧笔记本，也查过它们的充电行为，一个很稳定的规律是：电量在 20% 到 80% 这一段，笔记本吃得最凶；过了 80%，很多机器会主动把功率压下来，最后那 20% 用涓流慢慢补。这意味着如果你拿着大功率充电宝是「从 80% 救到 100%」的用法，大概率你买的那 140W 全程没派上用场——它确实「能给」140W，但笔记本只要了 30W。</p>
+<p>这个认知差值，就是我认为这个行业接下来一年最值得赌的一个方向：大概率会有厂商开始在充电宝的屏上显示「当前实际输出」而不只是「档位上限」，因为用户迟早会发现这两个数不一样，谁先把这件事说清楚，谁先拿到信任。成立条件是屏显成本继续下降、且厂商愿意把不利的真话写上去。反向信号：如果屏上永远只显示 100W 140W 这种大数字、从不显示实时功率，说明厂商算过账，宁可让用户误会也不澄清，那这个方向就是死路。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>线是第二道闸，而且它不开口</span></h2>
+<figure class="story-figure"><img src="/assets-founder/powerbank-laptop-takes-power-scene1.webp" alt="一根黑色线和两根白色线交错放在素色布面上，两根白色线的末端露出 USB-A 公接头" loading="eager"><figcaption><span class="t-en">One black cable and two white cables crossed on plain fabric, USB-A plugs visible</span><span class="t-cn">一根黑色线和两根白色线交错放在素色布面上，两根白色线的末端露出 USB-A 公接头</span></figcaption></figure>
+<p>谈完协议，还轮不到供电开始，中间还站着一根线。PD 3.1 把功率上限从 100W 抬到 240W，走的是抬电压的路子：28V、36V、48V 配 5A 电流。电压一抬，线就不是原来的线了。能扛 EPR 高压档的线，里面要有 E-Marker 芯片，要在 5A 电流下长期工作不发热超标，这两样缺一样，握手就会退回标准档。</p>
+<p>关键在于：线缆退档这件事，笔记本屏幕上不会有任何提示。我实测过的场景是，充电宝和笔记本都支持高功率，中间插了一根普通线，最后两边在 20V 3A 上握手——60W。没人告诉你为什么不是 140W，你只会觉得「这充电宝不行」。充电宝不冤，笔记本不冤，冤的是那根线，而它连个屏幕都没有，不会替自己辩解。</p>
+<p>所以大概率，2027 年新国标全面实施之后，大功率充电宝的退货理由里，「充电慢」会继续排第一，而其中相当一部分的真凶是线不是机器——厂商心里清楚，但不会主动说，因为把责任推给「用户自己换线」在客服成本上是最低的。这个判断的成立条件是：厂商继续沿用「附赠一根不标参数的短线」的成本策略。反向信号：哪天主流厂商开始随机附赠标着「5A EPR」的线、或者在线上明显位置印功率等级，说明他们把「充电慢」这个退货成本算到了线材头上，愿意用一块钱的成本换回三块钱的退货，那这条判断就到头了。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>多口分配：那个被悄悄打折的数字</span></h2>
+<figure class="story-figure"><img src="/assets-founder/powerbank-laptop-takes-power-scene2.webp" alt="一只黑色长方体设备竖立在浅色木桌上，正面有圆形按键和一列指示灯，顶部露出一个接口，旁边盘着一根黑色编织线缆" loading="eager"><figcaption><span class="t-en">A black rectangular power bank standing on a light wooden table, a round button and indicator lights on the front, one port visible on top</span><span class="t-cn">一只黑色长方体设备竖立在浅色木桌上，正面有圆形按键和一列指示灯，顶部露出一个接口，旁边盘着一根黑色编织线缆</span></figcaption></figure>
+<p>第三道闸是充电宝自己的固件。三个口同时插上设备，总功率不是三个口各自标称值的加法，而是固件里写死的一套分配规则。常见的写法是：单口独占时给满，双口插上之后主口砍到一半、副口给小功率，三口全插时各家再分。</p>
+<p>这套规则平时没人看得见，看得见的时候都是在出事：笔记本插着在充，旁边同学顺手把手机插上了，笔记本那边功率掉下来，电量不涨了——不是坏了，是分配规则在起作用。而这套规则怎么写，是厂商的产品哲学：有的优先保 C1 主口，怎么插都不降；有的平均主义，人人有份谁也别想快。这部分的坑我在上一篇写过多口分配，这里只补一句我新的体会：分配规则没有对错，只有跟你的使用习惯合不合。单设备的人选「主口优先」，全家桶的人选「平均分配」，买错了产品，每天都要跟它打架。</p>
+<p>大概率接下来一年，「插哪个口」会成为大功率充电宝用户之间口口相传的冷知识——同一台机器，插 C1 和插 C2，吃进去的瓦数可以差一倍，这个信息差会长期存在，因为说明书上那行小字没人看。成立条件是接口标注继续用 C1、C2 这种工程师语言而不是「笔记本口」「手机口」这种人话。反向信号：哪天有厂商直接把接口旁边印上「LAPTOP」和「PHONE」，信息差就被产品自己抹平了，这个冷知识就不再值钱。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>笔记本那一头，自己也在管账</span></h2>
+<p>最后一道闸不在充电宝身上，在笔记本身上。现在的笔记本都有充电管理，它会根据电池温度、电量、使用状态决定收多少电。边用边充的时候更复杂：CPU 和电池同时要电，电源那点功率要先保机器运转，剩下的才进电池。如果你的笔记本满载跑一个渲染，充电宝给的那 100W 可能刚好被机器本身吃光，电池一分钱都分不到，电量原地不动。</p>
+<p>我见过最有说服力的例子是反向的：有厂商给笔记本做了「旁路供电」的功能，外接电源直接供主板、绕过电池，电池既不充也不放。这个功能被很多用户当成充电功能来夸，但它真正解决的其实是「边充边用」时电池反复充放的老化问题。这说明厂商自己也清楚：大功率外供电时代，电池管理的重心从「充多快」移到了「怎么少折腾电池」。</p>
+<p>12 月 11 日那份征求意见稿里有一条「不得在机上使用充电宝」，以前我觉得这条只是安全条款，现在我觉得它还顺便承认了一件事：监管层不认为「插着充电宝用设备」是一个可以被放心托付的状态。这个判断的成立条件是：机上使用确实存在热失控场景下的连带风险，而不是单纯的管理便利。反向信号：如果未来几年航空事故调查里始终没有出现过「使用中的充电宝」作为起火因素，这条规定大概率会在后续修订中放松，回到只管「能不能带」不管「用不用」。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我押的几句，什么算我押错</span></h2>
+<p>第一条：大概率 2027 年 4 月新国标强制实施之后，100Wh 以内的机身铭牌会统一印上「额定能量」，今天那些只印毫安时的详情页会消失。成立条件是认证抽查真的执行，而不是发了标准没人查。反向信号：如果实施半年后电商详情页还在只写「20000 毫安」而不写 Wh，说明执行落空，我押错。</p>
+<p>第二条：大概率一年之内，笔记本充电宝这个品类会向 65W 到 100W 收敛，140W 以上会从「旗舰标配」退到「特殊需求」。成立条件是：用户发现 65W 已经够轻薄本边充边用，而 140W 款多出来的重量和价格换不来感知差异。反向信号：如果 16 寸性能本的 USB-C 供电成为绝对主流、原装砖头适配器开始退出随机附赠清单，140W 以上就是真需求，不是数字游戏，这条判断作废。</p>
+<p>第三条：也是我最想押的一句——大概率，「充电慢」的锅会越来越多地砸到充电宝头上，而真凶是那根不会说话的线。成立条件是厂商继续送不标参数的短线。反向信号：线材上开始印功率等级、包装上开始写「支持 140W 需搭配 5A EPR 线」，锅开始回到它该在的地方，我这条就算押到了头。</p>
+<p>写完这篇我最大的感受是，大功率充电宝这个行业，壳上那个数字只是故事的封面。真正的故事在线里、在口上、在固件的排序表里、在笔记本那块充电管理芯片的脾气里。封面越好看，里面没写的那几页就越值得翻。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
