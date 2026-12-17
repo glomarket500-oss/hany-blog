@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>240W 屏显充电头，先别急着当笔记本原装电源｜涵哥（Alan）</title>
+<meta name="description" content="从 12 月 15 日充电实验室拆解 AMC PD3.2 240W 氮化镓充电器说起，讲清 EPR 线缆、48V 接口和机器侧协议这三道闸，判断 240W 彩屏充电头短期内能不能替代笔记本原装电源。">
+<link rel="canonical" href="https://www.gulangma.com/notes/charger-240w-real-buyer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="240W 屏显充电头，先别急着当笔记本原装电源｜涵哥（Alan）">
+<meta property="og:description" content="从 12 月 15 日充电实验室拆解 AMC PD3.2 240W 氮化镓充电器说起，讲清 EPR 线缆、48V 接口和机器侧协议这三道闸，判断 240W 彩屏充电头短期内能不能替代笔记本原装电源。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/charger-240w-real-buyer-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/charger-240w-real-buyer/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero essay-charger">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">A 240W Screen Charger Is Not Your Laptop's New Power Brick</span><span class="t-cn">240W 屏显充电头，先别急着当笔记本原装电源</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">ChargerLAB tore down an AMC PD3.2 240W GaN charger on December 15. That does not mean your notebook will actually draw 240W from it.</span><span class="t-cn">12 月 15 日，充电实验室拆解了一台标 240W 的 PD3.2 氮化镓充电器。我想说的正好相反：拆得越细，越能看清它现在不是给笔记本准备的。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-17 09:48:00</span><span class="t-cn">发布于 2026-12-17 09:48:00</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/charger-240w-real-buyer-cover.webp" alt="A compact black wall charger block on pale woven fabric with one black cable extending from its side" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A matte black charger block on pale woven fabric with one black cable extending from its side</span><span class="t-cn">一只黑色小方块充电器落在米白色编织布面上，右侧引出一根黑色电线</span><span class="cover-time">封面 · Cover · 2026-12-17 09:48:00</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">12 月 15 日，充电头网那期《12月15日充电早报》里有一条，我盯着看了很久。充电实验室（ChargerLAB）拆解了一台 AMC Technology 的 240W 氮化镓充电器，型号 PD-GA2402CN-0：USB-C 输出覆盖 5V 到 48V 的电压档，AVS 可调电压从 15V 一路铺到 48V，电流 5A，最大功率 240W。拆开看，PFC 加 HFB 架构，主控是英飞凌一颗定制芯片，灌胶、散热片、立式整流桥小板，全是为长时间满功率跑准备的。最有意思的一条信息是：这台充电器不是消费品货架上的东西，它是 H3C 一台 AI 工作站的原配电源。</p>
+<p class="story-lede">再往前一天，12 月 16 日的早报里，英集芯那颗 IP2758 双 C 口独立协议芯片刚被写进新闻。两件事拼在一起，我发现一个被聊反了的问题：大家都在问「240W 的彩屏充电头什么时候普及」，但真正该问的是「谁真的会从它手里拿到 240W」。我自己的答案是：未来一年，大概率不是你的笔记本。今天就想把这句话拆开讲。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>拆解报告里藏着答案：它是 AI 工作站的电源，不是数码配件</span></h2>
+<p class="dropcap">先把 12 月 15 日这台机器看清楚。240W 不是营销数字，它是 PD3.2 EPR 的 48V 乘 5A，协议层面真实存在的档位。AVS 段写到 15–48V 5A，说明这台充电器可以在整个高压区间里一格一格地给设备调电压，而不是只有几个固定档。拆解里那些 oversized 的用料——大散热片、立式整流桥、完整灌胶——指向同一个结论：它的设计工况是「长时间贴着满功率跑」。</p>
+<p>什么样的设备需要长时间贴着 240W 跑？手机不需要，平板不需要，绝大多数笔记本也轮不到。需要的是 AI 算力盒子、高性能工作站这类「插电就当台式机用」的东西。所以它出厂时跟着 H3C 的工作站走，而不是挂在电商页面上等人下单。这个出身决定了它今天的位置：240W 墙插的第一批客户是设备厂商，不是散客。</p>
+<p>我判断大概率接下来一年，240W 档的墙插都会走这条路——先被 AI 工作站、算力盒子这类新物种整机采购，走 B2B，走原配，而不是先冲进消费级货架跟 140W 卷价格。这个判断的成立条件是：48V EPR 输入目前只在少数高性能设备上出现，整机厂愿意为「一个 USB-C 口解决供电」付溢价；只要这个供给格局不变，240W 墙插就没有理由降到大众价位。反向信号也很明确：如果 2027 年上半年我看到主流游戏本开始把电源口改成 USB-C 48V EPR 输入，并且随机附赠 EPR 线，那说明格局提前变了，我这条判断就得改。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>三道闸，卡在 240W 和你的笔记本之间</span></h2>
+<figure class="story-figure"><img src="/assets-founder/charger-240w-real-buyer-scene1.webp" alt="两根数据线，一黑一白，分绕在素色布面上" loading="eager"><figcaption><span class="t-en">Two cables, one black and one white, coiled on pale fabric</span><span class="t-cn">两根数据线，一黑一白，分绕在素色布面上</span></figcaption></figure>
+<p>就算你买到了这台 240W 充电器，把它插到笔记本上，中间还排着三道闸。</p>
+<p>第一道闸是线。PD 协议把 240W 抬上去，靠的是抬电压不抬电流：48V 乘 5A。这意味着线缆必须按 5A、50V 这一级别去设计和标定，端子里要有 E-Marker 芯片向充电器报身份。一根普通的老线插上去，充电器握手时读到「我不是 EPR 线」，功率就停在上限一百瓦附近。你手里那根三年前买的线，大概率过不了这道闸。</p>
+<p>第二道闸是机器的口。240W 要进笔记本，得是 USB-C 口、得支持 EPR 高压输入、还得机器自己的充电电路认 48V。今天市面上大量笔记本的供电口仍然是那个圆形 DC 口，或者 USB-C 只做到 100W 档。口不一样，握不上手，再大的瓦数也只是充电器单方面的意愿。</p>
+<p>第三道闸是机器的电池和电源管理。12 月 16 日早报里那条 Google Pixel 11 Pro XL 的充电评测说得很直白：二十分钟充进一半。这个速度是手机自己决定的，不是充电头给的——手机内部的充电管理芯片规定了它接受多大的功率、走哪条曲线。笔记本同理，游戏本插着 240W 的头，机器也可能按自己的策略只取它设计好的那份。</p>
+<p>三道闸里，充电器只能控制第一道的一半（它认不认线），后两道都不归它管。所以「屏上显示 240W」和「笔记本吃到 240W」是两件事，中间隔着线、口和协议三次确认。彩屏能显示的，只是充电器这一侧的准备状态。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>原装电源的真正对手，现在还是原装电源</span></h2>
+<p>12 月 16 日早报还有一条不起眼的：联想一款 100W 充电器拿到了 UL 的性能认证金牌。我为什么在意这条？因为它标记了另一个方向的竞争——笔记本厂商在给自己的原装电源堆认证、堆可靠性背书，而不是急着把电源口让给第三方大功率头。</p>
+<p>原装电源有一个第三方充电头很难复制的属性：它和机器是一对一设计的。电压曲线、功率策略、温度保护，机器厂商自己写的协议自己最清楚，出问题的责任链条也最短。这就是为什么高功率笔记本市场里，原装那个「板砖」被骂了十几年重，却始终没被通用充电头真正替代掉。USB-C 阵营喊了很多年「一个头走天下」，到 240W 这一档，事实是走天下的头出现了，天下还没准备好接。</p>
+<p>我判断大概率未来两年，240W 级屏显墙插替代不了高功率笔记本的原装电源，被替代的反而会是桌面插线板上的多个小头。成立条件是：笔记本厂商继续走圆口或私有协议、EPR 输入机型停留在少数高性能定位；同时多口桌面充电站把 100W 到 140W 单口做成标配，家庭桌面「一坨头换一个站」的体验差拉满。反向信号是：如果哪年主流 16 寸性能本开始全线支持 PD3.2 48V 输入且随机送线，原装电源的护城河会在一两代产品里被冲开，我这条判断直接作废。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>彩屏在这场竞争里的位置：先当仪表，后当卖点</span></h2>
+<figure class="story-figure"><img src="/assets-founder/charger-240w-real-buyer-scene2.webp" alt="一根黑色编织数据线在素色布面上盘绕，一端白色 USB-A 公头" loading="eager"><figcaption><span class="t-en">A black braided cable coiled on pale fabric with a white USB-A plug at one end</span><span class="t-cn">一根黑色编织数据线在素色布面上盘绕，一端白色 USB-A 公头</span></figcaption></figure>
+<p>回到「彩屏」这个词。240W 这个档位现在配屏，逻辑其实跟 60W 配屏不一样。60W 的屏是给桌面用户看的：几个设备同时在充，谁拿多少瓦，屏上扫一眼。240W 的屏更像一块仪表盘：设备是工作站级别的东西，长时间满功率跑，温度、电压、实际输出，这些数字对运维和对「敢不敢一直插着」的心理感受，都有实际意义。</p>
+<p>12 月 12 日早报里奥海那台 170W 智显屏 AI 氮化镓充电器被拆解，走的也是「AI 设备配套电源」的路子。两台机器放一起看，方向已经清楚了：屏显正在和大功率绑定，先进入 B 端配套场景，在「设备长时间吃电」的地方先证明自己的价值，而不是先在消费级货架上跟无屏款拼十几块钱的差价。</p>
+<p>我判断大概率到 2027 年，彩屏会成为 200W 以上档位的默认配置，而 65W 以下的大众款会长期保持无屏。成立条件是：屏和 MCU 的成本对 200W 以上整机 BOM 来说占比很小，厂商愿意为「可见的可靠性」加这点钱；而低瓦数档位价格战激烈，加屏等于自杀。反向信号：如果无屏 240W 桌面站开始大规模出现在消费级促销里，说明这个档位已经提前进入价格战，屏的溢价逻辑提前失效。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>我的渠道观：别把它塞进差旅袋</span></h2>
+<p>做配件生意这段时间，我一直用「这个产品住在哪个场景」来判断品类。240W 屏显墙插的场景非常明确：它是桌面设备，不是旅行配件。线要按 5A 标定，注定粗过普通线；本体要压住长时间满功率的温升，注定有分量；屏在包里被压着也毫无意义。把它塞进差旅袋，等于带了一块砖去干 65W 头的活。</p>
+<p>渠道上我大概率会这么押：零售端主推的仍然是 65W 到 140W 这一段，带屏做差异化；240W 档先不碰零售，盯整机配套和桌面站两个出口。成立条件是消费者购买充电头的核心动机仍然是「补一个、换一个、旅行带一个」，这三个动机没有一个指向 240W。反向信号是：如果市场上出现大量 48V EPR 输入的消费级设备（比如户外电源、高性能掌机、迷你主机全面铺开），240W 零售的需求会突然变得真实，到时候押注方向就要调转。</p>
+<p>这个判断我留了一个观察窗口。安克的中国首店按 12 月 16 日早报的消息会在 12 月 18 日开业，线下店的陈列是检验「渠道到底把 240W 摆在哪个货位」的最好样本。如果它出现在「桌面站/高性能」陈列区而不是「旅行快充」区，我的判断就多一块实证；反过来，就值得我再想想。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我自己的账：不买，但盯三件事</span></h2>
+<p>说回我自己。我十六岁，宿舍桌面一台笔记本、一台平板、一部手机，现在用的是一台 100W 的三口充。240W 对我的桌面意味着什么？意味着总功率上限翻了一倍多，但我的三台设备加起来的实际需求根本够不到。屏上显示「当前总输出 58W」大概是更接近现实的画面。</p>
+<p>所以我的账是这么算的：240W 屏显墙插今天不是给我这个桌面准备的，它是给「下一代的桌面」准备的——那是一个 AI 算力盒子插在桌上、所有设备从一个口吃电的桌面。在那个桌面到来之前，我会盯着三件事：第一，主流笔记本什么时候把 48V EPR 输入做成常规配置；第二，EPR 线什么时候开始随机附赠而不是单独卖；第三，屏上什么时候开始显示「设备实际到手功率」而不只是「充电器输出功率」。这三件事里任何一件落地，这个品类才算真的打开了。</p>
+<p>在那之前，如果哪天真要换充电头，我的顺序还是老三条：先看线是不是 5A 标定，再看多口输出时屏给不给分口读数，最后看产品页有没有把峰值和持续分开写。240W 这个数字很好看，但我买的是电，不是数字。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
