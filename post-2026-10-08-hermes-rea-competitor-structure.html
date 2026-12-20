@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+
+<html lang="zh-HK">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  
+
+  <!-- ===== SEO ===== -->
+  <!-- ===== SEO ===== -->
+
+  <title>《別再手動分析代碼了！給 Hermes 裝上 REA，競品結構自動拆解》 | 鄭哥 Hany</title>
+  <meta name="description" content="做競品分析的時候，你有沒有遇到這種情況——看到一個軟件功能做得不錯，想知道它是怎麼實現的，但代碼量太大，根本無從下手？一個一個文件翻、一個一個函數讀，光是搞清楚模塊之間的調用關係，就要花掉大半天。">
+  <meta name="keywords" content="鄭哥Hany, Hermes, REA, 競品分析, 逆向工程, MCP, AI工具, 技術教程">
+  <meta name="author" content="鄭哥 / Hany">
+  <link rel="canonical" href="https://www.glomarket.online/post-2026-10-08-hermes-rea-competitor-structure.html">
+  <meta property="og:title" content="《別再手動分析代碼了！給 Hermes 裝上 REA，競品結構自動拆解》">
+  <meta property="og:description" content="做競品分析的時候，你有沒有遇到這種情況——看到一個軟件功能做得不錯，想知道它是怎麼實現的，但代碼量太大，根本無從下手？一個一個文件翻、一個一個函數讀，光是搞清楚模塊之間的調用關係，就要花掉大半天。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.glomarket.online/post-2026-10-08-hermes-rea-competitor-structure.html">
+  <meta property="og:image" content="https://www.glomarket.online/hany-hermes-rea-structure-analysis-cover.webp">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="576">
+  <meta property="og:locale" content="zh_HK">
+  <meta property="og:site_name" content="鄭哥 Hany">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="《別再手動分析代碼了！給 Hermes 裝上 REA，競品結構自動拆解》">
+  <meta name="twitter:description" content="做競品分析的時候，你有沒有遇到這種情況——看到一個軟件功能做得不錯，想知道它是怎麼實現的，但代碼量太大，根本無從下手？一個一個文件翻、一個一個函數讀，光是搞清楚模塊之間的調用關係，就要花掉大半天。">
+  <meta name="twitter:image" content="https://www.glomarket.online/hany-hermes-rea-structure-analysis-cover.webp">
+  <meta property="article:published_time" content="2026-10-08T09:00:00+08:00">
+  <meta property="article:section" content="AI工具">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "《別再手動分析代碼了！給 Hermes 裝上 REA，競品結構自動拆解》",
+    "description": "做競品分析的時候，你有沒有遇到這種情況——看到一個軟件功能做得不錯，想知道它是怎麼實現的，但代碼量太大，根本無從下手？一個一個文件翻、一個一個函數讀，光是搞清楚模塊之間的調用關係，就要花掉大半天。",
+    "datePublished": "2026-10-08T09:00:00+08:00",
+    "dateModified": "2026-10-08T09:00:00+08:00",
+    "author": {"@type": "Person", "name": "鄭哥 / Hany"},
+    "publisher": {"@type": "Organization", "name": "鄭哥 Hany"},
+    "image": "https://www.glomarket.online/hany-hermes-rea-structure-analysis-cover.webp",
+    "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.glomarket.online/post-2026-10-08-hermes-rea-competitor-structure.html"},
+    "inLanguage": "zh-HK",
+    "articleSection": "AI工具"
+  }
+  </script>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[
+  {"href_matches":"/*"},
+  {"not":{"href_matches":"/cdn-cgi/*"}},
+  {"not":{"selector_matches":"[target=_blank]"}}
+]},"eagerness":"moderate"}]}
+</script>
+<link rel="alternate" type="application/rss+xml" title="鄭哥 Hany — 生意筆記" href="/rss.xml">
+<link rel="stylesheet" href="/site.css">
+<style>
+:root {
+
+      --bg: #fafafa; --bg-elevated: #ffffff; --text: #1a1a1a; --text-secondary: #555555; --text-muted: #888888;
+
+      --accent: #c41e3a; --accent-light: rgba(196,30,58,0.08); --border: #e8e8e8; --border-light: #f0f0f0;
+
+      --radius: 12px; --radius-sm: 8px; --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02);
+
+      --shadow-hover: 0 4px 16px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.04); --max-width: 720px;
+
+    }
+html { scroll-behavior:smooth; }
+body {
+
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang HK', 'Noto Sans SC', sans-serif;
+
+      background: var(--bg); color: var(--text); line-height: 1.75; font-size: 16px; -webkit-font-smoothing: antialiased;
+
+    }
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+nav { background:#fff; border-bottom:1px solid #e8e8ed; padding:14px 0; position:sticky; top:0; z-index:1000; }
+nav .container { display:flex; justify-content:space-between; align-items:center; position:relative; }
+.logo { font-size:1.05rem; font-weight:700; color:#1a1a2e; }
+.hamburger { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; padding:4px 8px; }
+.nav-wrapper { display:flex; align-items:center; }
+.nav-links { display:flex; align-items:center; gap:20px; }
+nav a { text-decoration:none; color:#444; font-size:0.9rem; transition:color 0.2s; }
+nav a:hover, nav a.active { color:#e94560; }
+
+
+
+
+        
+
+    @media (max-width:768px) {
+
+      .hamburger { display:block; }
+
+      .nav-wrapper { display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border-top:1px solid #e8e8ed; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+
+      .nav-wrapper.open { display:block; }
+
+      .nav-links { flex-direction:column; align-items:stretch; gap:0; padding:8px 0; }
+
+      .nav-links > a, .lang-toggle { padding:12px 24px; border-bottom:1px solid #f0f0f5; width:100%; text-align:left; }
+
+      .nav-links > a:last-of-type { border-bottom:none; }
+
+      .lang-toggle { border-radius:0; }
+
+    }
+header { background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%); color: #fff; padding: 80px 0 60px; text-align:center; position: relative; overflow: hidden; }
+header::before { content:''; position:absolute; top: -30%; right: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(196,30,58,0.15) 0%, transparent 70%); border-radius: 50%; }
+header .container { position:relative; z-index: 1; }
+header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.5px; }
+header h1 .en { font-size: 1.3rem; font-weight: 400; opacity: 0.7; display:block; margin-top: 8px; }
+header p { color: rgba(255,255,255,0.55); max-width: 480px; margin: 0 auto; font-size: 0.95rem; line-height: 1.7; }
+.section { padding: 56px 0; }
+.section-alt { background: var(--bg-elevated); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+.section-header { margin-bottom: 32px; }
+.section-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.3px; }
+.section-sub { color: var(--text-muted); font-size: 0.95rem; }
+.post-list { display: flex; flex-direction: column; gap: 16px; }
+.post-card { background: var(--bg-elevated); border-radius: var(--radius); border: 1px solid var(--border-light); padding: 28px; transition: all 0.3s ease; }
+.post-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: var(--border); }
+.post-card:last-child { margin-bottom: 0; }
+.post-meta-top { display:flex; align-items:center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.post-date { font-size: 0.8rem; color: var(--text-muted); font-family: 'SF Mono', monospace; }
+.post-tag { background: var(--accent-light); color: var(--accent); padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; }
+.post-card h3 { font-size: 1.15rem; margin-bottom: 8px; font-weight: 600; line-height: 1.4; }
+.post-card h3 a { text-decoration:none; color: var(--text); transition: color 0.2s; }
+.post-card h3 a:hover { color: var(--accent); }
+.post-card .en-title { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }
+.post-card .excerpt { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px; }
+.post-card .read-more { font-size: 0.88rem; color: var(--accent); text-decoration:none; font-weight: 500; }
+.post-card .read-more:hover { text-decoration: underline; }
+.note-card {
+
+      background: linear-gradient(135deg, #fff5f5 0%, #fff0f0 100%);
+
+      border: 1px solid #ffe0e0; border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; position: relative;
+
+    }
+.note-card::before { content: ''; position: absolute; top: 0; left: 24px; width: 60px; height: 4px; background: var(--accent); border-radius: 0 0 4px 4px; }
+.note-card h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+.note-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+.category-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.category-tag { background: var(--bg-elevated); border: 1px solid var(--border-light); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; transition: all 0.2s; }
+.category-tag:hover, .category-tag.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cta-section { background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%); color: #fff; padding: 48px 0; text-align:center; position: relative; overflow: hidden; }
+.cta-section::before { content:''; position:absolute; bottom: -50%; left: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(196,30,58,0.12) 0%, transparent 70%); border-radius: 50%; }
+.cta-section .container { position: relative; z-index: 1; }
+.cta-section h2 { font-size: 1.3rem; margin-bottom: 10px; font-weight: 600; }
+.cta-section p { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 20px; }
+.cta-btn { display:inline-flex; align-items:center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 28px; border-radius: var(--radius-sm); text-decoration:none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+.cta-btn:hover { background: #a31830; transform: translateY(-1px); }
+footer { background: var(--bg-elevated); border-top: 1px solid var(--border-light); padding: 32px 0; text-align:center; }
+body.show-en .en-inline { display:inline; }
+body.show-en .cn-inline { display:none; }
+.en-inline, .cn-inline { display:inline; }
+
+
+    
+
+    @media (max-width: 640px) {
+
+      header h1 { font-size: 1.7rem; }
+
+      header h1 .en { font-size: 1.1rem; }
+
+      .post-card { padding: 20px; }
+
+    }
+.comments h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 24px; }
+.social-footer{background:#f0f0f5;padding:40px 0 32px;text-align:center;margin-top:48px;border-top:1px solid var(--border);overflow:hidden}
+
+.social-footer .container{max-width:960px;box-sizing:border-box}
+
+
+
+    @media (max-width:420px){}
+.copyright{font-size:.82rem;color:#999;margin-top:8px;padding:0 24px}
+img { max-width: 100%; height: auto; }
+
+    /* ===== 導航不再被擠壓換行（2026-10-07） ===== */
+    .logo { white-space: nowrap; flex: 0 0 auto; }
+    .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle { white-space: nowrap; }
+    @media (min-width: 769px) {
+      .nav-wrapper { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+      .nav-links { flex-wrap: nowrap; gap: 14px; }
+      .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle {
+        flex: 0 0 auto; font-size: .88rem; padding: 8px 6px; }
+    }
+    @media (min-width: 769px) and (max-width: 1200px) {
+      .nav-links { gap: 7px; }
+      .nav-links > a, .nav-links .nav-parent { font-size: .82rem; padding: 7px 4px; }
+      .nav-links .lang-toggle { padding: 6px 10px; font-size: .78rem; }
+    }
+
+    /* ===== 導航不換行保險（2026-10-07） ===== */
+    @media (min-width: 769px) {
+      .nav-wrapper { overflow-x: auto; scrollbar-width: none; }
+      .nav-wrapper::-webkit-scrollbar { display: none; }
+      .nav-links { flex-wrap: nowrap; }
+      .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle {
+        white-space: nowrap; flex: 0 0 auto; }
+    }
+    /* ===== 社交 footer 排列（2026-10-07 修正：先前漏了 media query 外層） ===== */
+    .social-footer h3 { font-size: .95rem; margin-bottom: 20px; color: #444;
+      font-weight: 600; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+      align-items: stretch; margin: 0 auto 22px; padding: 0 16px; max-width: 780px;
+      box-sizing: border-box; }
+    .social-links a { flex: 0 1 calc(25% - 9px); display: flex; align-items: center;
+      justify-content: center; gap: 7px; color: #444; text-decoration: none;
+      font-size: .85rem; padding: 12px 10px; border: 1px solid #e0e0e0; border-radius: 10px;
+      background: #fff; transition: all .2s; box-sizing: border-box; white-space: nowrap;
+      line-height: 1.3; }
+    .social-links a:hover { color: var(--accent); border-color: var(--accent);
+      transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,.05); }
+    @media (max-width: 700px) {
+      .social-links { max-width: 520px; gap: 10px; }
+      .social-links a { flex: 0 1 calc(50% - 5px); font-size: .8rem; padding: 11px 8px; }
+    }
+    @media (max-width: 420px) {
+      .social-links { max-width: 320px; }
+      .social-links a { flex: 0 1 100%; }
+    }
+
+/* 本篇新增：正文配圖、圖說、資料卡、上／下一篇（site.css 未定義，故寫在頁面 <style> 內） */
+.post-figure{margin:28px auto;max-width:760px;}
+.post-figure img{width:100%;height:auto;border-radius:var(--radius);display:block;box-shadow:var(--shadow);}
+.post-figure figcaption{text-align:center;font-size:.83rem;color:var(--text-muted);margin-top:10px;line-height:1.6;}
+.fact-block{margin:2.2em 0;border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;background:var(--bg-elevated);}
+.fact-block h2{margin:0 0 12px;padding:0;border:none;font-size:1.05rem;}
+.fact-block table{width:100%;border-collapse:collapse;}
+.fact-block th,.fact-block td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border-light);font-size:.92rem;vertical-align:top;}
+.fact-block th{width:32%;color:var(--text-muted);font-weight:600;white-space:nowrap;}
+.fact-block tr:last-child th,.fact-block tr:last-child td{border-bottom:none;}
+.prev-next{display:flex;flex-wrap:wrap;gap:14px;margin:2.6em 0 0;}
+.prev-next a{flex:1 1 240px;display:block;padding:16px 18px;border:1px solid var(--border-light);border-radius:var(--radius);text-decoration:none;background:var(--bg-elevated);}
+.prev-next a:hover{border-color:var(--accent);}
+.prev-next .pn-label{display:block;font-size:.75rem;color:var(--text-muted);margin-bottom:6px;}
+.prev-next .pn-title{display:block;font-size:.95rem;color:var(--text);line-height:1.5;}
+</style>
+
+  <link rel="stylesheet" href="paper.css">
+</head>
+
+<body>
+
+<nav>
+
+    <div class="container">
+
+      <a href="index.html" class="logo">鄭哥 / Hany</a>
+
+      <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu">☰</button>
+
+      <div class="nav-wrapper" id="navWrapper">
+
+        <div class="nav-links">
+
+          <a href="index.html"><span class="cn">首頁</span><span class="en">Home</span></a>
+
+          <button type="button" class="nav-parent" data-panel="articles" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">文章</span><span class="en">Articles</span> <span class="caret">▼</span></button>
+
+          <button type="button" class="nav-parent" data-panel="reviews" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">點評</span><span class="en">Reviews</span> <span class="caret">▼</span></button>
+
+          <button type="button" class="nav-parent" data-panel="topics" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">專題</span><span class="en">Collections</span> <span class="caret">▼</span></button><button type="button" class="nav-parent" data-panel="search" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">搜尋</span><span class="en">Search</span> <span class="caret">▼</span></button>
+          <button type="button" class="nav-parent" data-panel="about" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">關於</span><span class="en">About</span> <span class="caret">▼</span></button>
+
+          <button type="button" class="nav-parent" data-panel="links" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">連結</span><span class="en">Links</span> <span class="caret">▼</span></button>
+
+          <a href="contact.html"><span class="cn">聯繫</span><span class="en">Contact</span></a>
+
+          <button class="lang-toggle" onclick="toggleLang()" id="langBtn">EN</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  <div class="nav-panels" id="navPanels" data-open="">
+  <div class="nav-panel" data-id="articles" style="display:none">
+    <div class="inner">
+      <div class="panel-title"><span class="cn">文章</span><span class="en">Articles</span></div>
+      <a href="blog.html"><span class="cn">全部文章</span><span class="en">All articles</span></a>
+      <a href="search.html?q=外貿"><span class="cn">外貿故事</span><span class="en">Trade stories</span></a>
+      <a href="search.html?q=AI"><span class="cn">AI 點評</span><span class="en">AI</span></a>
+      <a href="search.html?q=城市"><span class="cn">城市觀察</span><span class="en">City notes</span></a>
+      <a href="search.html?q=文化"><span class="cn">文化</span><span class="en">Culture</span></a>
+      <a href="search.html?q=行業"><span class="cn">行業觀察</span><span class="en">Industry</span></a>
+      <a href="search.html?q=產品"><span class="cn">產品創新</span><span class="en">Products</span></a>
+    </div>
+  </div>
+  <div class="nav-panel" data-id="reviews" style="display:none">
+    <div class="inner">
+      <div class="panel-title"><span class="cn">點評</span><span class="en">Reviews</span></div>
+      <a href="xhs.html"><span class="cn">全部點評</span><span class="en">All reviews</span></a>
+      <a href="search.html?q=AI"><span class="cn">AI 點評</span><span class="en">AI</span></a>
+      <a href="search.html?q=外銷"><span class="cn">外銷點評</span><span class="en">Export</span></a>
+      <a href="search.html?q=茶"><span class="cn">茶葉點評</span><span class="en">Tea</span></a>
+      <a href="search.html?q=文化"><span class="cn">文化點評</span><span class="en">Culture</span></a>
+      <a href="search.html?q=行業"><span class="cn">行業觀察</span><span class="en">Industry</span></a>
+    </div>
+  </div>
+  <div class="nav-panel" data-id="topics" style="display:none"><div class="inner"><div class="panel-title"><span class="cn">專題</span><span class="en">Collections</span></div><a href="topics.html"><span class="cn">全部主題</span><span class="en">All topics</span></a><a href="topics.html#trade"><span class="cn">外貿實戰</span><span class="en">Trade</span></a><a href="topics.html#ai"><span class="cn">AI 與算力</span><span class="en">AI &amp; compute</span></a><a href="topics.html#products"><span class="cn">產品回憶</span><span class="en">Products</span></a><a href="topics.html#people"><span class="cn">人物故事</span><span class="en">People</span></a><a href="topics.html#industry"><span class="cn">行業觀察</span><span class="en">Industry</span></a><a href="topics.html#city"><span class="cn">城市觀察</span><span class="en">City notes</span></a><a href="topics.html#culture"><span class="cn">文化與歷史</span><span class="en">Culture</span></a><a href="topics.html#affairs"><span class="cn">時事點評</span><span class="en">Current affairs</span></a><a href="topics.html#tea"><span class="cn">茶葉點評</span><span class="en">Tea</span></a><a href="topics.html#life"><span class="cn">人生感悟</span><span class="en">Life</span></a><a href="products.html"><span class="cn">產品回憶專題</span><span class="en">Product memories</span></a></div></div><div class="nav-panel" data-id="search" style="display:none"><div class="inner"><div class="panel-title"><span class="cn">搜尋</span><span class="en">Search</span></div><form action="search.html" method="get" style="width:100%;display:flex;gap:8px;margin:4px 0 8px"><input type="search" name="q" placeholder="打關鍵字，例如：土耳其、AI 算力…" style="flex:1;min-width:0;padding:9px 13px;border:1px solid var(--border-light);border-radius:8px;font-size:.88rem;font-family:inherit;outline:none;box-sizing:border-box"><button type="submit" style="padding:9px 18px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit">搜尋</button></form><a href="search.html"><span class="cn">去搜尋頁</span><span class="en">Open search page</span></a><a href="topics.html"><span class="cn">按主題瀏覽</span><span class="en">Browse by topic</span></a></div></div><div class="nav-panel" data-id="about" style="display:none"><div class="inner"><div class="panel-title"><span class="cn">關於</span><span class="en">About</span></div><a href="about.html"><span class="cn">關於鄭哥</span><span class="en">About Hany</span></a><a href="about.html#business"><span class="cn">我做緊乜</span><span class="en">What I do</span></a><a href="about.html#invest"><span class="cn">我投資年輕創業者</span><span class="en">I back young founders</span></a><a href="products.html"><span class="cn">產品回憶</span><span class="en">Product memories</span></a><a href="contact.html"><span class="cn">聯繫鄭哥</span><span class="en">Contact</span></a><a href="/handsome/"><span class="cn">HANDSOME 訂造奢侈品</span><span class="en">HANDSOME (a brand I invested in)</span></a></div></div><div class="nav-panel" data-id="links" style="display:none">
+    <div class="inner">
+      <div class="panel-title"><span class="cn">連結</span><span class="en">Links</span></div>
+      <a href="links.html"><span class="cn">全部連結</span><span class="en">All links</span></a>
+      <a href="xhs.html"><span class="cn">小紅書</span><span class="en">Xiaohongshu</span></a>
+      <a href="youtube.html"><span class="cn">YouTube</span><span class="en">YouTube</span></a>
+      <a href="linkedin.html"><span class="cn">LinkedIn</span><span class="en">LinkedIn</span></a>
+      <a href="facebook.html"><span class="cn">Facebook</span><span class="en">Facebook</span></a>
+      <a href="instagram.html"><span class="cn">Instagram</span><span class="en">Instagram</span></a>
+      <a href="tiktok.html"><span class="cn">TikTok</span><span class="en">TikTok</span></a>
+      <a href="twitter.html"><span class="cn">X / Twitter</span><span class="en">X / Twitter</span></a>
+    </div>
+  </div>
+</div>
+  
+  </nav>
+
+<main class="search-page"><div class="search-inner" style="max-width:820px"><article>
+  <div class="container">
+    <header class="post-header">
+      <h1><span class="cn">《別再手動分析代碼了！給 Hermes 裝上 REA，競品結構自動拆解》</span><span class="en">Stop Reading Code by Hand — Install REA on Hermes, Auto-Dissect Competitor Structure</span></h1>
+      <div class="post-meta">
+        <time datetime="2026-10-08T09:00:00+08:00"><span class="cn">2026年10月8日</span><span class="en">Oct 8, 2026</span></time>
+        <span class="tag"><span class="cn">AI工具</span><span class="en">AI Tools</span></span>
+      </div>
+    </header>
+
+    <div class="post-content">
+
+      <div class="cn">
+
+      <figure class="post-figure">
+        <img src="hany-hermes-rea-structure-analysis-cover.webp" alt="封面：深夜開發桌面，兩台筆記本屏幕顯示代碼結構圖與軟件架構節點" loading="lazy" width="1024" height="576">
+        <figcaption>封面：深夜開發桌面，兩台筆記本屏幕顯示代碼結構圖與軟件架構節點<br><span class="cn">圖片由 AI輔助創作（Z-Image-Turbo）</span><span class="en">Image by AI (Z-Image-Turbo)</span></figcaption>
+      </figure>
+
+      <blockquote>【鄭哥點評】</blockquote>
+
+      <p>做競品分析的時候，你有沒有遇到這種情況——看到一個軟件功能做得不錯，想知道它是怎麼實現的，但代碼量太大，根本無從下手？</p>
+
+      <p>一個一個文件翻、一個一個函數讀，光是搞清楚模塊之間的調用關係，就要花掉大半天。</p>
+
+      <p>手動拆解效率太低，而且很容易漏掉關鍵邏輯。</p>
+
+      <p>今天分享一個我在 ARM64 Debian 12 Hermes 盒子上跑通的方案：給 Hermes 裝上 REA（Reverse Engineering Assistant），讓 AI 來幫你分析競品代碼結構。</p>
+
+      <h2>第一步：檢查環境</h2>
+
+      <p>SSH 登錄你的 Hermes 盒子，先跑這幾個檢查命令：</p>
+
+      <pre><code class="lang-bash">uname -m
+node -v
+npm -v
+hermes --version</code></pre>
+
+      <p><code>uname -m</code> 返回 <code>aarch64</code>（ARM64 架構）</p>
+
+      <p>Node.js 版本滿足 REA 要求</p>
+
+      <p>Hermes Agent 已經正常運行</p>
+
+      <p><strong>這步不能省。</strong> 如果環境不對，後面裝好了也跑不起來。</p>
+
+      <h2>第二步：驗證 REA 可用</h2>
+
+      <pre><code class="lang-bash">npx -y rea-agents@latest --help</code></pre>
+
+      <p>如果能看到幫助信息，說明安裝路徑沒問題。</p>
+
+      <pre><code class="lang-bash">npx -y rea-agents@latest doctor --json</code></pre>
+
+      <p>這個命令會檢查 REA 的依賴和功能是否完整可用。如果提示系統或架構不兼容，先停在這裏，去查一下當前版本對 Debian 12 和 ARM64 的支持情況。</p>
+
+      <h2>第三步：備份並修改配置</h2>
+
+      <pre><code class="lang-bash">cp ~/.hermes/config.yaml ~/.hermes/config.yaml.bak
+nano ~/.hermes/config.yaml</code></pre>
+
+      <p>在文件中加入 REA 服務配置：</p>
+
+      <pre><code class="lang-yaml">mcp_servers:
+  rea:
+    command: "npx"
+    args:
+      - "-y"
+      - "rea-agents@latest"
+      - "mcp"
+    enabled: true
+    timeout: 120
+    connect_timeout: 60</code></pre>
+
+      <p>⚠️ <strong>注意：</strong>如果你的配置文件裏已經有 <code>mcp_servers</code> 節點，只需要在裏面添加 <code>rea</code> 節點就行，不要重複創建整個 <code>mcp_servers</code>。</p>
+
+      <h2>第四步：驗證配置</h2>
+
+      <p>請列出你當前可用的 MCP 工具。</p>
+
+      <p>如果 REA 工具出現了（比如包含 <code>rea_</code> 開頭的工具），說明配置成功。</p>
+
+      <p><strong>排查順序：</strong></p>
+
+      <ol>
+        <li>MCP 啟動日誌有沒有報錯</li>
+        <li><code>npx</code> 的絕對路徑是否正確</li>
+        <li>再跑一次 <code>npx -y rea-agents@latest doctor --json</code> 看診斷結果</li>
+      </ol>
+
+      <h2>第五步：準備分析目錄</h2>
+
+      <p>配置好之後，準備一個你想分析的目錄，比如：</p>
+
+      <pre><code class="lang-text">/root/rea-lab/my-app/
+├── package.json
+├── main.js
+├── preload.js
+└── renderer/</code></pre>
+
+      <h2>第六步：常用 Prompt 模板</h2>
+
+      <p>下面三個 Prompt 是我平時最常用的，可以直接複製使用：</p>
+
+      <p><strong>Prompt 1 — 代碼結構總覽：</strong></p>
+
+      <blockquote>請使用 REA 工具分析 /root/rea-lab/my-app/ 目錄下的代碼結構，列出所有主要模塊以及模塊之間的調用關係。</blockquote>
+
+      <p><strong>Prompt 2 — 登入模塊深度分析：</strong></p>
+
+      <blockquote>請使用 REA 工具深入分析 /root/rea-lab/my-app/ 中登入模塊的實現邏輯，重點關注它如何處理用戶憑證和會話管理。</blockquote>
+
+      <p><strong>Prompt 3 — IPC 通訊模式分析：</strong></p>
+
+      <blockquote>請使用 REA 工具分析 /root/rea-lab/my-app/ 的 IPC 通訊模式，然後生成一份可以參考的技術文檔，包括關鍵代碼片段和實現思路。</blockquote>
+
+      <h2>常見問題</h2>
+
+      <p><strong>Q：npx 不在 PATH 裡？</strong></p>
+
+      <p>有些系統上 <code>npx</code> 不在預設 PATH 裡。解決方法：</p>
+
+      <pre><code class="lang-bash">which npx</code></pre>
+
+      <p>拿到完整路徑後，替換配置裏的 <code>command: "npx"</code> 為 <code>command: "/usr/bin/npx"</code>（路徑根據實際結果來）。</p>
+
+      <p><strong>Q：ARM64 架構報錯？</strong></p>
+
+      <p>REA 某些版本對 ARM64 支持不完整。如果 <code>doctor --json</code> 報架構相關錯誤，先去 REA 的 GitHub Issues 查一下有沒有人遇到同樣的問題。</p>
+
+      <p><strong>Q：分析大型項目超時？</strong></p>
+
+      <p>分析大型項目時默認 120 秒可能不夠。適當把 <code>timeout</code> 調大，比如 300。</p>
+
+      <h2>快速命令匯總</h2>
+
+      <pre><code class="lang-bash">npx -y rea-agents@latest --help
+npx -y rea-agents@latest doctor --json
+cp ~/.hermes/config.yaml ~/.hermes/config.yaml.bak</code></pre>
+
+      <h2>建議</h2>
+
+      <p>配置不算複雜，但能省去大量手動閱讀代碼的時間。</p>
+
+      <p><strong>建議第一個練習：</strong>找一個簡單的開源 Electron 項目，先讓 REA 分析主進程、渲染進程和 IPC 調用關係。這條鏈路跑通了，再去研究更複雜的商業軟件。</p>
+
+      <p>你做競品分析時，遇到的最大困擾是什麼？是代碼量太大，還是不知道從哪個模塊開始？評論區說說，我來幫你看看有沒有更好的拆解思路。</p>
+      </div>
+
+      <div class="en">
+
+      <figure class="post-figure">
+        <img src="hany-hermes-rea-structure-analysis-cover.webp" alt="Cover: a late-night developer desk, two laptop screens showing code structure diagrams and software architecture nodes" loading="lazy" width="1024" height="576">
+        <figcaption>Cover: a late-night developer desk, two laptop screens showing code structure diagrams and software architecture nodes<br><span class="cn">圖片由 AI輔助創作（Z-Image-Turbo）</span><span class="en">Image by AI (Z-Image-Turbo)</span></figcaption>
+      </figure>
+
+      <blockquote>[Zheng Ge's Take]</blockquote>
+
+      <p>When doing competitor analysis, have you ever run into this kind of situation — you see a software feature that looks good and want to know how it is implemented, but the codebase is too big to even start?</p>
+
+      <p>Flipping through files one by one, reading functions one by one — just sorting out the call relationships between modules can take half a day.</p>
+
+      <p>Manual dissecting is inefficient, and you are likely to miss key logic.</p>
+
+      <p>Today I am sharing a setup I got running on an ARM64 Debian 12 Hermes box: install REA (Reverse Engineering Assistant) on Hermes, and let AI analyze competitor code structure for you.</p>
+
+      <h2>Step 1: Check the Environment</h2>
+
+      <p>SSH into your Hermes box and run these checks first:</p>
+
+      <pre><code class="lang-bash">uname -m
+node -v
+npm -v
+hermes --version</code></pre>
+
+      <p><code>uname -m</code> returns <code>aarch64</code> (ARM64 architecture)</p>
+
+      <p>The Node.js version meets REA's requirements</p>
+
+      <p>Hermes Agent is running normally</p>
+
+      <p><strong>Do not skip this step.</strong> If the environment is wrong, nothing will run even after installation.</p>
+
+      <h2>Step 2: Verify REA Works</h2>
+
+      <pre><code class="lang-bash">npx -y rea-agents@latest --help</code></pre>
+
+      <p>If you see the help output, the install path is fine.</p>
+
+      <pre><code class="lang-bash">npx -y rea-agents@latest doctor --json</code></pre>
+
+      <p>This command checks whether REA's dependencies and features are complete and usable. If it flags system or architecture incompatibility, stop here and check whether the current version supports Debian 12 and ARM64.</p>
+
+      <h2>Step 3: Back Up and Edit the Config</h2>
+
+      <pre><code class="lang-bash">cp ~/.hermes/config.yaml ~/.hermes/config.yaml.bak
+nano ~/.hermes/config.yaml</code></pre>
+
+      <p>Add the REA service config to the file:</p>
+
+      <pre><code class="lang-yaml">mcp_servers:
+  rea:
+    command: "npx"
+    args:
+      - "-y"
+      - "rea-agents@latest"
+      - "mcp"
+    enabled: true
+    timeout: 120
+    connect_timeout: 60</code></pre>
+
+      <p>⚠️ <strong>Note:</strong> if your config file already has an <code>mcp_servers</code> section, just add the <code>rea</code> node inside it — do not recreate the whole <code>mcp_servers</code> block.</p>
+
+      <h2>Step 4: Verify the Config</h2>
+
+      <p>List the MCP tools you currently have available.</p>
+
+      <p>If REA tools appear (for example tools starting with <code>rea_</code>), the configuration succeeded.</p>
+
+      <p><strong>Troubleshooting order:</strong></p>
+
+      <ol>
+        <li>Are there errors in the MCP startup logs</li>
+        <li>Is the absolute path of <code>npx</code> correct</li>
+        <li>Run <code>npx -y rea-agents@latest doctor --json</code> again and check the diagnosis</li>
+      </ol>
+
+      <h2>Step 5: Prepare the Analysis Directory</h2>
+
+      <p>Once configured, prepare a directory you want to analyze, for example:</p>
+
+      <pre><code class="lang-text">/root/rea-lab/my-app/
+├── package.json
+├── main.js
+├── preload.js
+└── renderer/</code></pre>
+
+      <h2>Step 6: Common Prompt Templates</h2>
+
+      <p>Here are three prompts I use most often — copy and use them directly:</p>
+
+      <p><strong>Prompt 1 — Code structure overview:</strong></p>
+
+      <blockquote>Please use the REA tools to analyze the code structure under /root/rea-lab/my-app/, listing all major modules and the call relationships between them.</blockquote>
+
+      <p><strong>Prompt 2 — Login module deep dive:</strong></p>
+
+      <blockquote>Please use the REA tools to deeply analyze the login module implementation in /root/rea-lab/my-app/, focusing on how it handles user credentials and session management.</blockquote>
+
+      <p><strong>Prompt 3 — IPC communication pattern analysis:</strong></p>
+
+      <blockquote>Please use the REA tools to analyze the IPC communication pattern of /root/rea-lab/my-app/, then generate a referenceable technical document including key code snippets and implementation ideas.</blockquote>
+
+      <h2>FAQ</h2>
+
+      <p><strong>Q: npx not in PATH?</strong></p>
+
+      <p>On some systems <code>npx</code> is not in the default PATH. The fix:</p>
+
+      <pre><code class="lang-bash">which npx</code></pre>
+
+      <p>Take the full path and replace <code>command: "npx"</code> in the config with <code>command: "/usr/bin/npx"</code> (use the actual result).</p>
+
+      <p><strong>Q: ARM64 architecture errors?</strong></p>
+
+      <p>Some REA versions have incomplete ARM64 support. If <code>doctor --json</code> reports architecture-related errors, check REA's GitHub Issues first to see whether anyone has hit the same problem.</p>
+
+      <p><strong>Q: Analysis of large projects times out?</strong></p>
+
+      <p>For large projects the default 120 seconds may not be enough. Bump <code>timeout</code> up, for example to 300.</p>
+
+      <h2>Quick Command Summary</h2>
+
+      <pre><code class="lang-bash">npx -y rea-agents@latest --help
+npx -y rea-agents@latest doctor --json
+cp ~/.hermes/config.yaml ~/.hermes/config.yaml.bak</code></pre>
+
+      <h2>Suggestions</h2>
+
+      <p>The configuration is not complicated, but it saves a lot of time otherwise spent reading code by hand.</p>
+
+      <p><strong>Suggested first exercise:</strong> find a simple open-source Electron project, and let REA analyze the main process, the renderer process and the IPC call relationships first. Once that path works, move on to more complex commercial software.</p>
+
+      <p>What is your biggest headache when doing competitor analysis? Is the codebase too big, or do you not know which module to start with? Leave a comment and I will help you find a better way to break it down.</p>
+      </div>
+
+    </div>
+
+    <nav class="prev-next">
+      <a href="blog.html" class="pn-card pn-prev">
+        <span class="pn-label"><span class="cn">← 最新文章列表</span><span class="en">← All posts</span></span>
+        <span class="pn-title"><span class="cn">返回文章列表</span><span class="en">Back to all posts</span></span>
+      </a>
+      <a href="search.html?q=AI" class="pn-card pn-next">
+        <span class="pn-label"><span class="cn">相關閱讀</span><span class="en">Related</span></span>
+        <span class="pn-title"><span class="cn">《AI 點評：更多同類文章》</span><span class="en">AI reviews: more like this</span></span>
+      </a>
+    </nav>
+
+    <div class="post-footer">
+      <p><span class="cn">發布於 2026年10月8日 09:00:00 | 鄭哥 Hany</span><span class="en">Published 2026-10-08 09:00:00 | Hany</span></p>
+      <div class="tags">
+        <span class="tag"><span class="cn">#Hermes</span><span class="en">#Hermes</span></span>
+        <span class="tag"><span class="cn">#REA</span><span class="en">#REA</span></span>
+        <span class="tag"><span class="cn">#MCP</span><span class="en">#MCP</span></span>
+        <span class="tag"><span class="cn">#競品分析</span><span class="en">#CompetitorAnalysis</span></span>
+        <span class="tag"><span class="cn">#AI工具</span><span class="en">#AITools</span></span>
+      </div>
+    </div>
+
+    <div class="author-card">
+      <img src="hany-portrait.webp" alt="鄭哥 Hany">
+      <div>
+        <h4><span class="cn">關於作者</span><span class="en">About the Author</span></h4>
+        <p><span class="cn">26 年前我站在中學講台上教書，今年我在算力機房和化妝品灌裝線之間跑。<br><br>六個行業換下來，我只信一條：判斷力不是學來的，是換出來的——每換一行，都要重新證明自己一次。<br><br>這個博客是我的判斷簿：AI、行業、投資、社會，寫清楚我點看、為什麼這樣看。口頭禪：「點解唔得？」</span><span class="en">Twenty-six years ago I was teaching in a secondary-school classroom; this year I move between a compute facility and a cosmetics filling line.<br><br>Six industries later I trust one thing: judgement is not taught, it is earned by changing lines &mdash; every switch forces you to prove yourself again.<br><br>This blog is my ledger of judgement: AI, industry, investment, society &mdash; what I see and why. Catchphrase: &ldquo;Why not?&rdquo;</span></p>
+      </div>
+    </div>
+
+    <div class="next-post">
+      <p><span class="cn">📖 推薦閱讀：</span><span class="en">📖 Read next:</span></p>
+      <p><a href="blog.html"><span class="cn">← 返回文章列表</span><span class="en">← Back to all posts</span></a></p>
+    </div>
+  </div>
+</article></div></main>
+
+<footer class="social-footer">
+
+    <div class="container">
+
+      <h3><span class="cn">鄭哥社群 / Follow on Social</span><span class="en">Follow Hany on Social</span></h3>
+
+      <div class="social-links">
+
+        <a href="xhs.html">📕 小紅書 Xiaohongshu</a>
+
+        <a href="youtube.html">📺 YouTube</a>
+
+        <a href="linkedin.html">💼 LinkedIn</a>
+
+        <a href="facebook.html">📘 Facebook</a>
+
+        <a href="instagram.html">📸 Instagram</a>
+
+        <a href="tiktok.html">🎵 TikTok</a>
+
+        <a href="twitter.html">🐦 Twitter / X</a>
+
+      </div>
+
+      <p class="copyright">© 2026 鄭哥 / Hany · 七善門科技 · 星辰算力 · 香港旺角</p>
+
+    </div>
+
+  </footer>
+
+
+
+
+
+  <script>
+
+    function toggleLang() {
+
+      document.body.classList.toggle('show-en');
+
+      const btn = document.getElementById('langBtn');
+
+      btn.textContent = document.body.classList.contains('show-en') ? '中' : 'EN';
+
+      localStorage.setItem('lang', document.body.classList.contains('show-en') ? 'en' : 'cn');
+
+    }
+
+
+
+    if (localStorage.getItem('lang') === 'en') {
+
+      document.body.classList.add('show-en');
+
+      const langBtn = document.getElementById('langBtn');
+
+      if (langBtn) langBtn.textContent = '中';
+
+    }
+
+  </script>
+
+
+
+<script>
+/* ===== 手機導航內聯手風琴（2026-10-08）=====
+   修復三件事：
+   1) 手機點一級項目（文章／點評／專題／搜尋／關於／連結）時，toggleNavPanel() 會開
+      .nav-panels，而 site.css 的 nav:has(.nav-panels.open) .nav-wrapper.open{display:none}
+      會連整個漢堡選單一齊隱藏 —— 二級連結就變成一個脫離選單、被 flex 壓到只剩
+      58px 闊的長面板（實測 320px／375px）。該規則已移除。
+   2) 16 頁（about / blog / contact / 6 個社交頁 / products / search / topics / xhs）
+      的漢堡按鈕 onclick="toggleMobileMenu()"，但呢個 function 從來冇定義過，
+      點一下直接 ReferenceError，選單完全開唔到。下面的 navInit() 會直接綁定
+      點擊事件（唔再靠 inline onclick），所以全部頁面都由同一段程式控制。
+   3) 鍵盤：Escape 同時收埋選單同手風琴，焦點交返漢堡按鈕。
+
+   注意：呢段註解唔可以出現 HTML 標籤寫法（例如 script 的開標籤），
+   否則 HTML parser 會提早結束呢個 inline script，後面全部程式都唔會執行。
+
+   手機（≤768px）：一級項目在選單內、按鈕正下方展開自己的二級連結，再點收埋。
+   桌面（≥769px）：完全保留原本 .nav-panels 面板機制，一行都唔改。 */
+function navIsMobile(){
+  return window.matchMedia && window.matchMedia('(max-width:768px)').matches;
+}
+function navWrapperEl(){ return document.getElementById('navWrapper'); }
+function navHamburgerEl(){ return document.querySelector('.hamburger'); }
+function navMenuOpen(){
+  var w=navWrapperEl();
+  return !!(w && (' '+w.className+' ').indexOf(' open ')>-1);
+}
+/* 由選單推導漢堡按鈕狀態：即使頁面自己的 inline onclick 中途干預，最後都一致。 */
+function navSyncMenu(){
+  var h=navHamburgerEl();
+  if(h && h.getAttribute('aria-expanded')!==null){
+    h.setAttribute('aria-expanded', navMenuOpen()?'true':'false');
+  }
+}
+/* 取得（首次會建立）某個一級項目對應的內聯手風琴容器。 */
+function navAccordionFor(btn){
+  var panel=btn.parentNode;
+  while(panel && !(panel.className||'').match(/(^|\s)nav-links(\s|$)/)) panel=panel.parentNode;
+  if(!panel) return null;
+  var id=btn.getAttribute('data-panel');
+  var acc=panel.querySelector('.nav-accordion[data-panel="'+id+'"]');
+  if(!acc){
+    var src=document.querySelector('.nav-panel[data-id="'+id+'"]');
+    if(!src) return null;
+    acc=document.createElement('div');
+    acc.className='nav-accordion';
+    acc.setAttribute('data-panel',id);
+    if(btn.nextSibling) panel.insertBefore(acc,btn.nextSibling);
+    else panel.appendChild(acc);
+    /* 面板裡的 .panel-title 會重複一級項目名稱，抽走。 */
+    var tmp=document.createElement('div');
+    tmp.innerHTML=src.innerHTML;
+    var titles=tmp.querySelectorAll('.panel-title');
+    for(var t=0;t<titles.length;t++) titles[t].parentNode.removeChild(titles[t]);
+    while(tmp.firstChild) acc.appendChild(tmp.firstChild);
+  }
+  return acc;
+}
+function navSetExpanded(btn,on){
+  btn.setAttribute('aria-expanded', on?'true':'false');
+  var acc=navAccordionFor(btn);
+  if(acc){ if(on) acc.classList.add('open'); else acc.classList.remove('open'); }
+}
+/* 手機：切換單一項目的內聯展開。 */
+function navToggleAccordion(btn){
+  var acc=navAccordionFor(btn);
+  if(!acc) return;
+  var on=!acc.classList.contains('open');
+  navSetExpanded(btn,on);
+  try{ acc.scrollIntoView({block:'nearest'}); }catch(e){}
+}
+function navCloseAll(){
+  var bs=document.querySelectorAll('.nav-links .nav-parent');
+  for(var i=0;i<bs.length;i++) navSetExpanded(bs[i],false);
+}
+function navCloseMenu(){
+  var w=navWrapperEl(), h=navHamburgerEl();
+  if(w) w.className=(' '+w.className+' ').replace(' open ',' ').replace(/\s+/g,' ').replace(/^ | $/g,'');
+  navSyncMenu();
+  navCloseAll();
+}
+function navOpenMenu(){
+  var w=navWrapperEl();
+  if(w && (' '+w.className+' ').indexOf(' open ')<0) w.className=(w.className+' open').replace(/\s+/g,' ').replace(/^ | $/g,'');
+  navSyncMenu();
+}
+/* 漢堡按鈕：由本程式獨佔。
+   用 capture 階段攔截，順序係 capture -> target，所以頁面自己那個
+   onclick="toggleMobileMenu()"（或者 inline onclick）永遠唔會執行，
+   亦唔會被重複 toggle 兩次。唔需要等 DOMContentLoaded，就算某頁面有語法
+   錯誤令後面整段 script 唔執行，只要呢段跑到就得。
+   （實情：facebook / instagram / linkedin / tiktok / twitter 五頁的主要
+   inline script 有一句 `function copyXhs(this){` 語法錯誤，令成段 script 由頭
+   到尾都唔執行 -> toggleMobileMenu 從未定義 -> 點漢堡按鈕完全冇反應。） */
+function navToggleMenu(){
+  if(navMenuOpen()) navCloseMenu(); else navOpenMenu();
+}
+function navBindMenu(){
+  if(document.__navMenuBound) return;
+  document.__navMenuBound=1;
+  document.addEventListener('click',function(e){
+    var h=e.target && e.target.closest ? e.target.closest('.hamburger') : null;
+    if(!h) return;
+    e.preventDefault();
+    if(e.stopPropagation) e.stopPropagation();
+    navToggleMenu();
+  },true);
+}
+/* 兜底：個別頁面自己仲會叫 toggleMobileMenu()（inline onclick、舊快取），
+   定義一個同名 function，令佢哋指向同一套邏輯而唔係 ReferenceError。 */
+function toggleMobileMenu(){ navToggleMenu(); }
+function navCloseMenuIfOpen(){
+  if(navMenuOpen()) navCloseMenu();
+}
+/* 轉桌面：徹底清理手機狀態。手風琴容器要拆走，唔可以只係靠 CSS 收埋 ——
+   桌面 .nav-links 係 flex row，多一個 100% 闊的 flex item 會撐散整個導航條。 */
+function navDropAccordions(){
+  var accs=document.querySelectorAll('.nav-accordion');
+  for(var i=0;i<accs.length;i++){
+    if(accs[i].parentNode) accs[i].parentNode.removeChild(accs[i]);
+  }
+}
+function navInit(){
+  navBindMenu();                        /* 唔加 media guard：桌面按鈕本身係隱藏 */
+  if(!navIsMobile()){ navDropAccordions(); return; }   /* 桌面：面板機制照舊，唔建手風琴 */
+  var bs=document.querySelectorAll('.nav-links .nav-parent');
+  for(var i=0;i<bs.length;i++) navAccordionFor(bs[i]);
+  /* 點任何真正的連結就跟住收起選單，唔會困住用戶。
+     注意一：手風琴容器裡的二級連結唔會被綁，否則一開手風琴就會連選單一齊消失。
+     注意二：一級項目係 button.nav-parent，佢哋唔可以被綁 ——
+     佢哋係 .nav-links 的直接子項，用 `.nav-links > *` 之類的寫法會連按鈕一齊中，
+     結果點「文章」即刻又被 navCloseMenu() 收埋（實測過，手風琴永遠開唔到）。 */
+  var links=document.querySelectorAll('.nav-links > a, .nav-links .lang-btn, .nav-links .lang-toggle, .nav-panels a');
+  for(var j=0;j<links.length;j++){
+    if(links[j].getAttribute('data-nav-close')) continue;
+    links[j].setAttribute('data-nav-close','1');
+    links[j].addEventListener('click',navCloseMenu);
+  }
+  if(!document.__navKeys){
+    document.__navKeys=1;
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Escape' && e.keyCode!==27) return;
+      if(!navMenuOpen()) return;
+      navCloseMenu();
+      var h=navHamburgerEl();
+      if(h && h.focus) h.focus();       /* 焦點唔會丟失 */
+    });
+  }
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',navInit);
+}else{
+  navInit();
+}
+window.addEventListener('resize',function(){
+  if(navIsMobile()){
+    var bs=document.querySelectorAll('.nav-links .nav-parent');
+    for(var i=0;i<bs.length;i++) navAccordionFor(bs[i]);
+  }else{
+    navCloseAll();
+    navDropAccordions();      /* 轉桌面時徹底清走，唔留低多餘的 flex item */
+    navCloseMenu();
+  }
+});
+
+</script>
+<script>
+function toggleNavPanel(btn){
+  if(navIsMobile()){ navToggleAccordion(btn); return; }
+  var box=document.getElementById('navPanels'); if(!box) return;
+  var id=btn.getAttribute('data-panel');
+  var open=box.getAttribute('data-open');
+  var parents=document.querySelectorAll('.nav-parent');
+  if(open===id){
+    box.classList.remove('open'); box.setAttribute('data-open','');
+    for(var i=0;i<parents.length;i++) parents[i].setAttribute('aria-expanded','false');
+    return;
+  }
+  var panels=box.querySelectorAll('.nav-panel');
+  for(var j=0;j<panels.length;j++){
+    panels[j].style.display=(panels[j].getAttribute('data-id')===id?'block':'none');
+  }
+  box.classList.add('open'); box.setAttribute('data-open',id);
+  for(var k=0;k<parents.length;k++){
+    parents[k].setAttribute('aria-expanded', parents[k]===btn?'true':'false');
+  }
+}
+</script>
+</body>
+
+</html>

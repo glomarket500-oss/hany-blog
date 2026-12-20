@@ -1,5 +1,15 @@
 [
  {
+  "t": "《別再手動分析代碼了！給 Hermes 裝上 REA，競品結構自動拆解》",
+  "e": "Stop Reading Code by Hand — Install REA on Hermes, Auto-Dissect Competitor Structure",
+  "u": "https://www.glomarket.online/post-2026-10-08-hermes-rea-competitor-structure.html",
+  "f": "post-2026-10-08-hermes-rea-competitor-structure.html",
+  "d": "2026-10-08",
+  "s": "AI工具",
+  "x": "做競品分析的時候，你有沒有遇到這種情況——看到一個軟件功能做得不錯，想知道它是怎麼實現的，但代碼量太大，根本無從下手？一個一個文件翻、一個一個函數讀，光是搞清楚模塊之間的調用關係，就要花掉大半天。",
+  "b": "【鄭哥點評】 做競品分析的時候，你有沒有遇到這種情況——看到一個軟件功能做得不錯，想知道它是怎麼實現的，但代碼量太大，根本無從下手？ 一個一個文件翻、一個一個函數讀，光是搞清楚模塊之間的調用關係，就要花掉大半天。 手動拆解效率太低，而且很容易漏掉關鍵邏輯。 今天分享一個我在 ARM64 Debian 12 Hermes 盒子上跑通的方案：給 Hermes 裝上 REA（Reverse Engineering Assistant），讓 AI 來幫你分析競品代碼結構。 第一步：檢查環境 SSH 登錄你的 Hermes 盒子，先跑這幾個檢查命令： uname -m node -v npm -v hermes --version uname -m 返回 aarch64 （ARM64 架構） Node.js 版本滿足 REA 要求 Hermes Agent 已經正常運行 這步不能省。 如果環境不對，後面裝好了也跑不起來。 第二步：驗證 REA 可用 npx -y rea-agents@latest --help 如果能看到幫助信息，說明安裝路徑沒問題。 npx -y rea-agents@latest doctor --json 這個命令會檢查 REA 的依賴和功能是否完整可用。如果提示系統或架構不兼容，先停在這裏，去查一下當前版本對 Debian 12 和 ARM64 的支持情況。 第三步：備份並修改配置 cp ~/.hermes/config.yaml ~/.hermes/config.yaml.bak nano ~/.hermes/config.yaml 在文件中加入 REA 服務配置： mcp_servers: rea: command: \"npx\" args: - \"-y\" - \"rea-agents@latest\" - \"mcp\" enabled: true timeout: 120 connect_timeout: 60 ⚠️ 注意： 如果你的配置文件裏已經有 mcp_servers 節點，只需要在裏面添加 rea 節點就行，不要重複創建整個 mcp_servers 。 第四步：驗證配置 請列出你當前可用的 MCP 工具。 如果 REA 工具出現了（比如包含 rea_ 開頭的工具），說明配置成功。 排查順序： MCP 啟動日誌有沒有報錯 npx 的絕對路徑是否正確 再跑一次 npx -y rea-agents@latest doctor --json 看診斷結果 第五步：準備分析目錄 配置好之後，準備一個你想分析的目錄，比如： /root/rea-lab/my-app/ ├── package.json ├── main.js ├── preload.js └── renderer/ 第六步：常用 Prompt 模板 下面三個 Prompt 是我平時最常用的，可以直接複製使用： Prompt 1 — 代碼結構總覽： 請使用 REA 工具分析 /root/rea-lab/my-app/ 目錄下的代碼結構，列出所有主要模塊以及模塊之間的調用關係。 Prompt 2 — 登入模塊深度分析： 請使用 REA 工具深入分析 /root/rea-lab/my-app/ 中登入模塊的實現邏輯，重點關注它如何處理用戶憑證和會話管理。 Prompt 3 — IPC 通訊模式分析： 請使用 REA 工具分析 /root/rea-lab/my-app/ 的 IPC 通訊模式，然後生成一份可以參考的技術文檔，包括關鍵代碼片段和實現思路。 常見問題 Q：npx 不在 "
+},
+ {
   "t": "《500萬戒指，2300萬減重藥：兩門生意的錢》",
   "e": "A 500K Smart-Ring Crowdfund and a $23M Weight-Loss Drug in Phase III: Where the Money Goes",
   "u": "https://www.glomarket.online/post-2026-12-20-dailysmall.html",
