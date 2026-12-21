@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+
+<html lang="zh-HK">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  
+
+  <!-- ===== SEO ===== -->
+  <title>《3000W 的晶片，散熱比算力更難：從海光「深算四號」到 AI 寫晶片內核》 | 鄭哥 Hany</title>
+  <meta name="description" content="海光「深算四號」DCU-4G 單晶片功耗 3000W，首發金剛石均熱層；OpenAI 只用 28 小時為 Etched 寫出 Kimi-K3 推理內核。鄭哥從 26 年外貿經驗講：算力下一關不是晶片，是散熱、供電與應用落地。">
+  <meta name="keywords" content="鄭哥Hany,AI算力,晶片散熱,海光,深算四號,國產算力,AI晶片,Etched,Kimi-K3,金剛石均熱層,3000W,鄭哥點評">
+  <meta name="author" content="鄭哥博客點評">
+  <link rel="canonical" href="https://www.glomarket.online/post-2026-12-21-chip-3000w.html">
+
+  <!-- ===== Open Graph ===== -->
+  <meta property="og:title" content="《3000W 的晶片，散熱比算力更難：從海光「深算四號」到 AI 寫晶片內核》">
+  <meta property="og:description" content="海光「深算四號」DCU-4G 單晶片功耗 3000W，首發金剛石均熱層；OpenAI 只用 28 小時為 Etched 寫出 Kimi-K3 推理內核。鄭哥從 26 年外貿經驗講：算力下一關不是晶片，是散熱、供電與應用落地。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.glomarket.online/post-2026-12-21-chip-3000w.html">
+  <meta property="og:image" content="https://www.glomarket.online/hany-chip-3000w-cover.webp">
+  <meta property="og:site_name" content="鄭哥 Hany">
+  <meta property="og:locale" content="zh_HK">
+  <meta property="article:published_time" content="2026-12-21T14:31:38+08:00">
+  <meta property="article:section" content="AI 觀察">
+  <meta property="article:tag" content="AI算力,晶片散熱,國產算力,AI晶片,鄭哥點評">
+
+  <!-- ===== Twitter Card ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="《3000W 的晶片，散熱比算力更難：從海光「深算四號」到 AI 寫晶片內核》 | 鄭哥 Hany">
+  <meta name="twitter:description" content="海光「深算四號」DCU-4G 單晶片功耗 3000W，首發金剛石均熱層；OpenAI 只用 28 小時為 Etched 寫出 Kimi-K3 推理內核。鄭哥從 26 年外貿經驗講：算力下一關不是晶片，是散熱、供電與應用落地。">
+  <meta name="twitter:image" content="https://www.glomarket.online/hany-chip-3000w-cover.webp">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "《3000W 的晶片，散熱比算力更難：從海光「深算四號」到 AI 寫晶片內核》",
+  "description": "海光「深算四號」DCU-4G 單晶片功耗 3000W，首發金剛石均熱層；OpenAI 只用 28 小時為 Etched 寫出 Kimi-K3 推理內核。鄭哥從 26 年外貿經驗講：算力下一關不是晶片，是散熱、供電與應用落地。",
+  "image": "https://www.glomarket.online/hany-chip-3000w-cover.webp",
+  "datePublished": "2026-12-21T14:31:38+08:00",
+  "dateModified": "2026-12-21T14:31:38+08:00",
+  "inLanguage": "zh-HK",
+  "author": {
+    "@type": "Person",
+    "name": "鄭哥 Hany"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "鄭哥博客點評"
+  },
+  "mainEntityOfPage": "https://www.glomarket.online/post-2026-12-21-chip-3000w.html"
+}
+  </script>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[
+  {"href_matches":"/*"},
+  {"not":{"href_matches":"/cdn-cgi/*"}},
+  {"not":{"selector_matches":"[target=_blank]"}}
+]},"eagerness":"moderate"}]}
+</script>
+<link rel="alternate" type="application/rss+xml" title="鄭哥 Hany — 生意筆記" href="/rss.xml">
+<link rel="stylesheet" href="/site.css">
+<style>
+:root {
+
+      --bg: #fafafa; --bg-elevated: #ffffff; --text: #1a1a1a; --text-secondary: #555555; --text-muted: #888888;
+
+      --accent: #c41e3a; --accent-light: rgba(196,30,58,0.08); --border: #e8e8e8; --border-light: #f0f0f0;
+
+      --radius: 12px; --radius-sm: 8px; --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02);
+
+      --shadow-hover: 0 4px 16px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.04); --max-width: 720px;
+
+    }
+html { scroll-behavior:smooth; }
+body {
+
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang HK', 'Noto Sans SC', sans-serif;
+
+      background: var(--bg); color: var(--text); line-height: 1.75; font-size: 16px; -webkit-font-smoothing: antialiased;
+
+    }
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+nav { background:#fff; border-bottom:1px solid #e8e8ed; padding:14px 0; position:sticky; top:0; z-index:1000; }
+nav .container { display:flex; justify-content:space-between; align-items:center; position:relative; }
+.logo { font-size:1.05rem; font-weight:700; color:#1a1a2e; }
+.hamburger { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; padding:4px 8px; }
+.nav-wrapper { display:flex; align-items:center; }
+.nav-links { display:flex; align-items:center; gap:20px; }
+nav a { text-decoration:none; color:#444; font-size:0.9rem; transition:color 0.2s; }
+nav a:hover, nav a.active { color:#e94560; }
+
+
+
+
+        
+
+    @media (max-width:768px) {
+
+      .hamburger { display:block; }
+
+      .nav-wrapper { display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border-top:1px solid #e8e8ed; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+
+      .nav-wrapper.open { display:block; }
+
+      .nav-links { flex-direction:column; align-items:stretch; gap:0; padding:8px 0; }
+
+      .nav-links > a, .lang-toggle { padding:12px 24px; border-bottom:1px solid #f0f0f5; width:100%; text-align:left; }
+
+      .nav-links > a:last-of-type { border-bottom:none; }
+
+      .lang-toggle { border-radius:0; }
+
+    }
+header { background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%); color: #fff; padding: 80px 0 60px; text-align:center; position: relative; overflow: hidden; }
+header::before { content:''; position:absolute; top: -30%; right: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(196,30,58,0.15) 0%, transparent 70%); border-radius: 50%; }
+header .container { position:relative; z-index: 1; }
+header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.5px; }
+header h1 .en { font-size: 1.3rem; font-weight: 400; opacity: 0.7; display:block; margin-top: 8px; }
+header p { color: rgba(255,255,255,0.55); max-width: 480px; margin: 0 auto; font-size: 0.95rem; line-height: 1.7; }
+.section { padding: 56px 0; }
+.section-alt { background: var(--bg-elevated); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+.section-header { margin-bottom: 32px; }
+.section-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.3px; }
+.section-sub { color: var(--text-muted); font-size: 0.95rem; }
+.post-list { display: flex; flex-direction: column; gap: 16px; }
+.post-card { background: var(--bg-elevated); border-radius: var(--radius); border: 1px solid var(--border-light); padding: 28px; transition: all 0.3s ease; }
+.post-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: var(--border); }
+.post-card:last-child { margin-bottom: 0; }
+.post-meta-top { display:flex; align-items:center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.post-date { font-size: 0.8rem; color: var(--text-muted); font-family: 'SF Mono', monospace; }
+.post-tag { background: var(--accent-light); color: var(--accent); padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; }
+.post-card h3 { font-size: 1.15rem; margin-bottom: 8px; font-weight: 600; line-height: 1.4; }
+.post-card h3 a { text-decoration:none; color: var(--text); transition: color 0.2s; }
+.post-card h3 a:hover { color: var(--accent); }
+.post-card .en-title { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }
+.post-card .excerpt { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px; }
+.post-card .read-more { font-size: 0.88rem; color: var(--accent); text-decoration:none; font-weight: 500; }
+.post-card .read-more:hover { text-decoration: underline; }
+.note-card {
+
+      background: linear-gradient(135deg, #fff5f5 0%, #fff0f0 100%);
+
+      border: 1px solid #ffe0e0; border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; position: relative;
+
+    }
+.note-card::before { content: ''; position: absolute; top: 0; left: 24px; width: 60px; height: 4px; background: var(--accent); border-radius: 0 0 4px 4px; }
+.note-card h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+.note-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+.category-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.category-tag { background: var(--bg-elevated); border: 1px solid var(--border-light); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; transition: all 0.2s; }
+.category-tag:hover, .category-tag.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cta-section { background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%); color: #fff; padding: 48px 0; text-align:center; position: relative; overflow: hidden; }
+.cta-section::before { content:''; position:absolute; bottom: -50%; left: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(196,30,58,0.12) 0%, transparent 70%); border-radius: 50%; }
+.cta-section .container { position: relative; z-index: 1; }
+.cta-section h2 { font-size: 1.3rem; margin-bottom: 10px; font-weight: 600; }
+.cta-section p { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 20px; }
+.cta-btn { display:inline-flex; align-items:center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 28px; border-radius: var(--radius-sm); text-decoration:none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+.cta-btn:hover { background: #a31830; transform: translateY(-1px); }
+footer { background: var(--bg-elevated); border-top: 1px solid var(--border-light); padding: 32px 0; text-align:center; }
+body.show-en .en-inline { display:inline; }
+body.show-en .cn-inline { display:none; }
+.en-inline, .cn-inline { display:inline; }
+
+
+    
+
+    @media (max-width: 640px) {
+
+      header h1 { font-size: 1.7rem; }
+
+      header h1 .en { font-size: 1.1rem; }
+
+      .post-card { padding: 20px; }
+
+    }
+.comments h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 24px; }
+.social-footer{background:#f0f0f5;padding:40px 0 32px;text-align:center;margin-top:48px;border-top:1px solid var(--border);overflow:hidden}
+
+.social-footer .container{max-width:960px;box-sizing:border-box}
+
+
+
+    @media (max-width:420px){}
+.copyright{font-size:.82rem;color:#999;margin-top:8px;padding:0 24px}
+img { max-width: 100%; height: auto; }
+
+    /* ===== 導航不再被擠壓換行（2026-10-07） ===== */
+    .logo { white-space: nowrap; flex: 0 0 auto; }
+    .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle { white-space: nowrap; }
+    @media (min-width: 769px) {
+      .nav-wrapper { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+      .nav-links { flex-wrap: nowrap; gap: 14px; }
+      .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle {
+        flex: 0 0 auto; font-size: .88rem; padding: 8px 6px; }
+    }
+    @media (min-width: 769px) and (max-width: 1200px) {
+      .nav-links { gap: 7px; }
+      .nav-links > a, .nav-links .nav-parent { font-size: .82rem; padding: 7px 4px; }
+      .nav-links .lang-toggle { padding: 6px 10px; font-size: .78rem; }
+    }
+
+    /* ===== 導航不換行保險（2026-10-07） ===== */
+    @media (min-width: 769px) {
+      .nav-wrapper { overflow-x: auto; scrollbar-width: none; }
+      .nav-wrapper::-webkit-scrollbar { display: none; }
+      .nav-links { flex-wrap: nowrap; }
+      .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle {
+        white-space: nowrap; flex: 0 0 auto; }
+    }
+    /* ===== 社交 footer 排列（2026-10-07 修正：先前漏了 media query 外層） ===== */
+    .social-footer h3 { font-size: .95rem; margin-bottom: 20px; color: #444;
+      font-weight: 600; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+      align-items: stretch; margin: 0 auto 22px; padding: 0 16px; max-width: 780px;
+      box-sizing: border-box; }
+    .social-links a { flex: 0 1 calc(25% - 9px); display: flex; align-items: center;
+      justify-content: center; gap: 7px; color: #444; text-decoration: none;
+      font-size: .85rem; padding: 12px 10px; border: 1px solid #e0e0e0; border-radius: 10px;
+      background: #fff; transition: all .2s; box-sizing: border-box; white-space: nowrap;
+      line-height: 1.3; }
+    .social-links a:hover { color: var(--accent); border-color: var(--accent);
+      transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,.05); }
+    @media (max-width: 700px) {
+      .social-links { max-width: 520px; gap: 10px; }
+      .social-links a { flex: 0 1 calc(50% - 5px); font-size: .8rem; padding: 11px 8px; }
+    }
+    @media (max-width: 420px) {
+      .social-links { max-width: 320px; }
+      .social-links a { flex: 0 1 100%; }
+    }
+
+/* 本篇新增：正文配圖、圖說、資料卡、上／下一篇（site.css 未定義，故寫在頁面 <style> 內） */
+.post-figure{margin:28px auto;max-width:760px;}
+.post-figure img{width:100%;height:auto;border-radius:var(--radius);display:block;box-shadow:var(--shadow);}
+.post-figure figcaption{text-align:center;font-size:.83rem;color:var(--text-muted);margin-top:10px;line-height:1.6;}
+.fact-block{margin:2.2em 0;border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;background:var(--bg-elevated);}
+.fact-block h2{margin:0 0 12px;padding:0;border:none;font-size:1.05rem;}
+.fact-block table{width:100%;border-collapse:collapse;}
+.fact-block th,.fact-block td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border-light);font-size:.92rem;vertical-align:top;}
+.fact-block th{width:32%;color:var(--text-muted);font-weight:600;white-space:nowrap;}
+.fact-block tr:last-child th,.fact-block tr:last-child td{border-bottom:none;}
+.prev-next{display:flex;flex-wrap:wrap;gap:14px;margin:2.6em 0 0;}
+.prev-next a{flex:1 1 240px;display:block;padding:16px 18px;border:1px solid var(--border-light);border-radius:var(--radius);text-decoration:none;background:var(--bg-elevated);}
+.prev-next a:hover{border-color:var(--accent);}
+.prev-next .pn-label{display:block;font-size:.75rem;color:var(--text-muted);margin-bottom:6px;}
+.prev-next .pn-title{display:block;font-size:.95rem;color:var(--text);line-height:1.5;}
+
+/* 本篇新增：來源連結還長，手機上唔好爆出版面 */
+.src{font-size:.85rem;color:var(--text-muted);margin:12px 0 0;}
+.src a{color:var(--accent);word-break:break-all;overflow-wrap:anywhere;}
+</style>
+
+
+</head></head>
+
+<body>
+
+<article>
+  <div class="container">
+    <header class="post-header">
+      <h1><span class="cn">《3000W 的晶片，散熱比算力更難：從海光「深算四號」到 AI 寫晶片內核》</span><span class="en">3000W Chip: Cooling Is Harder Than Compute - From Hygon 'Deep Compute Four' to AI Writing Chip Kernels</span></h1>
+      <div class="post-meta">
+        <time datetime="2026-12-21T14:31:38+08:00"><span class="cn">2026年12月21日</span><span class="en">Dec 21, 2026</span></time>
+        <span class="tag"><span class="cn">AI 觀察</span><span class="en">AI Watch</span></span>
+        <span class="tag"><span class="cn">晶片散熱</span><span class="en">Chip Cooling</span></span>
+      </div>
+    </header>
+
+        <div class="post-content">
+
+      <div class="cn">
+
+      <figure class="post-figure">
+        <img src="hany-chip-3000w-cover.webp" alt="封面：3000W AI 晶片與鑽石均熱層概念示意圖。" loading="lazy" width="1024" height="576">
+        <figcaption>封面：3000W AI 晶片與鑽石均熱層概念示意圖。<br><em>圖片由 AI輔助創作（Z-Image-Turbo）</em></figcaption>
+      </figure>
+
+      <blockquote>【鄭哥點評】欄目：鄭哥博客點評｜日期：2026-12-21</blockquote>
+
+      <p>我畀人叫做「老外贸」。1995 年大學畢業，當過中學教師，1998 年入行做貿易，跑過電子消費品、家用電器、服裝、鞋履、珠寶、教育培訓；近年賣 API 模型、做生圖、短視頻、直播、亞馬遜自動化，手邊累積過幾百 GB 嘅國外客戶電郵。做咗這麼多年，最大嘅體會係：新技術落地嘅瓶頸，幾乎都唔係技術本身，而係「周圍夠唔夠得着」——電源夠唔夠、散熱夠唔夠、應用場景夠唔夠。</p>
+
+      <p>喺 2026 年 12 月 15 號，海光資訊發表「深算四號」DCU-4G。單張晶片功耗 3000W，配對 288GB HBM3E 顯存同 7.2TB/s 記憶體頻寬，外加 C86-4G/H 處理器；重點係，佢同步首發「金剛石均熱層」。我哋做外貿嘅最清楚：規格表上面每一行數字，背後都係成本、功耗同配套。3000W 嘅晶片，等於喺機櫃入面擺咗一個大功率電暖爐；散熱架構搞唔掂，再強嘅算力都係廢鐵。</p>
+
+      <p>同時間，AI 已經開始幫 AI 寫晶片。OpenAI 用 28 小時為 Etched 寫出 Kimi-K3 推理內核，達到理論性能 97%；Gated MLA 內核讓單芯片預填充吞吐提升 14.2%。以前我哋講「AI 寫代碼」，而家係「AI 寫晶片內核」。</p>
+
+      <p>阿偉係我 2006 年認識嘅客戶，做伺服機批發。佢上個月買咗一批新晶片機，搬返機房先發現機櫃冇足夠電位，冷氣機負荷唔夠，晶片降頻運行，實際效能比標準參數差咗近半。佢問我：「點解買返咁貴嘅晶片，開唔到機？」我答佢：「晶片係工具，機櫃先係家。養唔到晶片，參數再漂亮都係零。」呢個故事，其實係喺講今日嘅國產算力。（文中阿偉已改寫。）阿偉最後把兩卡收納起來，只開兩卡，反而穩定賺錢。晶片唔係買得愈多愈好，養到先係真。</p>
+
+      <p>我由九十年代開始跑電子產品，見過 MP3 潮、智能手機潮、挖礦潮，每一次都係「硬件先行、配套後補」。今次 AI 算力潮都一樣：晶片出得快，但機房、電網、冷卻同應用，永遠慢半拍。做貿易咁多年，我學會睇「整條鏈」，唔係只睇單一產品嘅參數。</p>
+
+      <p>我唔係晶片工程師，做貿易出身，見過太多產品週期。我想講三點：第一，算力嘅下一關係散熱，唔係線電路；第二，晶片設計正變返軟體工程；第三，對我哋賣 API、做自動化嘅公司嚟講，晶片缺口比得多係應用缺口。</p>
+
+      <h2>幕一：3000W 嘅晶片，機櫃先夠唔夠？</h2>
+
+      <p>3000W，呢個數字對外貿人嚟講好熟悉——好多工業設備、大功率伺服機都喺呢個數量級。但放喺單張 AI 加速器晶片入面，就係另一回事。傳統 AI 晶片動輒幾百瓦，機櫃嘅電路同冷氣系統都按呢樣設計；深算四號一嚟，單位面積嘅發熱量翻番，原有機房嘅供電同散熱預算直接唔夠用。一個 3000W 嘅晶片，用電量接近一部大功率工業焗爐，二十四小時不停運行，電費本身已經係一筆大數。</p>
+
+      <p>傳統機櫃電力密度約 6kW 級別，深算四號滿載之後，單櫃發熱可以超過 20kW；冷氣要加碼，電路要改線，機房本身可能要重新評估。我印象深刻嗰個案例，客戶機房原本設計每櫃 8kW，裝咗兩張深算四號之後，出風口溫度直接衝上去，晶片自己降頻護核，實際算力只得紙上規格嗰半。拆機房、換冷氣、重新佈線，成本幾乎等於再買一批晶片。晶片參數表寫得再漂亮，機櫃「養唔到」佢，都係零。買返晶片、開唔到機，呢種情況喺國產算力剛起步嘅時候特別常見。</p>
+
+      <h2>幕二：金剛石均熱層：營銷辭，定係轉機？</h2>
+
+      <p>海光同步首發「金剛石均熱層」，聽上去係高端營銷辭，但物理原理係實的。鑽石嘅熱導率遠高於銅同鋁，可以將晶片核心嘅熱量更快導出去；對 3000W 嘅晶片嚟講，幾度嘅降溫，就係全功率運行同降頻護核之間嘅分別。</p>
+
+      <p>但金剛石貴，量產難，同傳統散熱方案結合成本更高。對中小型 AI 公司嚟講，買得起晶片未必買得起配套散熱系統。一套液冷散熱系統，可能貴過晶片本身一半。我嘅結論係：均熱層係一條有效路徑，但唔係唯一答案；氣冷、液冷、浸沒冷卻，最終要睇成本同電價，唔好被參數表帶著走。</p>
+
+      <p>我同機房工程師傾過，佢話：「均熱層係好嘢，但客戶問嘅第一句永遠係幾錢、幾時交貨。」呢句說話，正好講出技術同生意之間嘅距離。</p>
+
+      <h2>幕三：AI 寫晶片內核，開發者邊度站？</h2>
+
+      <p>OpenAI 用 28 小時為 Etched 寫出 Kimi-K3 推理內核，理論性能 97%，Gated MLA 內核讓單芯片預填充吞吐提升 14.2%。呢件事背後嘅訊號係：晶片開發嘅迭代速度，正變得同軟體一樣快。以前晶片設計一輪一兩年，而家幾十小時就可以跑通一個推理內核。晶片係硬件，但內核係代碼；代碼可以十幾小時改好，晶片製程還是幾個月。硬件同軟體嘅節奏，開始脫節。</p>
+
+      <p>但「寫得動」唔代表「落得場」。Etched 做專用晶片，面對係固定模型、固定工作量；通用晶片要應付千變萬化嘅模型同應用，難度完全唔同。開發者唔係要變晶片工程師，而是要明白：算力平台嘅底層在變，你寫嘅代碼要配合呢種變化，先唔會被平台拋棄。好似我早年做外貿，客戶轉用網上下單，唔肯學網上系統嘅業務員，最後都係被淘汰。</p>
+
+      <p>我同一個做推理服務嘅朋友傾過，佢話真正嘅難處唔係跑得幾快，而係跑一個月唔出錯、電費唔爆標、客戶唔投訴。AI 寫內核幫你省咗開發時間，但運維同成本控制，仍然要人。</p>
+
+      <h2>幕四：我賣 API 嘅觀察：晶片多，應用少？</h2>
+
+      <p>我賣 API 模型，每日同客戶傾晶片、算力、每百萬 token 嘅價錢。客戶問得最多係：「咁多算力，點樣搞到錢？」呢個問題本身，就話咗晶片缺口唔係最大問題。</p>
+
+      <p>現實係，晶片愈來愈多，能真正落地、賺到錢嘅 AI 應用反而愈來愈少。散熱解決咗、晶片製得出，係前提；真正難嘅係業務流程、客戶教育、同落地後嘅運維。國產算力想做大，唔可以只比晶片參數，要比得過應用落地嘅最後一哩路。我見過好多公司買咗幾百張 AI 加速器卡，最後用嚟跑內部同事問答機械人，算力落塵，應用冇着落。</p>
+
+      <p>所以每當有新晶片發布，我都問同一條問題：佢幫邊個行業、解決邊個實際問題？答唔到，就只係多咗一台發熱機器。</p>
+
+      <h2>幕五：鄭哥點評：散熱比算力更難</h2>
+
+      <p>3000W 嘅晶片，係進步嘅標誌，亦係提醒：算力再強，機櫃養唔到，都係零；AI 再聰明，應用落唔地，都係零。深算四號、Kimi-K3 內核，都係好消息，但好消息唔係終點。以前我哋講「摩爾定律」，晶體管愈細就愈快；而家晶體管愈細，熱量愈集中，散熱變成第一瓶頸。呢個轉折，對整個行業都係大變化。</p>
+
+      <p>做貿易 26 年，我學到一句話：條件唔完美先開始，邊做邊調。晶片熱唔熱、算力強唔強，係工程師嘅事；點樣令技術賺到錢、令客戶用得上，係我哋嘅事。散熱比算力更難，應用比晶片更難——而家，就係開始做嗰陣。</p>
+
+      <p>如果你喺做 AI 應用、賣算力或者搞自動化，歡迎同我傾。晶片係工具，生意先係目的。先解決散熱同應用，晶片能力先會變咗真實嘅生產力。</p>
+
+      </div>
+
+      <div class="en">
+
+      <figure class="post-figure">
+        <img src="hany-chip-3000w-cover.webp" alt="Cover: 3000W AI chip and diamond heat spreader concept." loading="lazy" width="1024" height="576">
+        <figcaption>Cover: 3000W AI chip and diamond heat spreader concept.<br><em>Image made with AI assistance (Z-Image-Turbo)</em></figcaption>
+      </figure>
+
+      <blockquote>\[Zheng Ge's Take\] Column: Zheng Ge's blog commentary | Date: 2026-12-21</blockquote>
+
+      <p>People call me &#x27;the old trader&#x27;. I graduated in 1995, taught in a middle school, and started trading in 1998 - consumer electronics, home appliances, clothing, shoes, jewellery, education. These years I sell API models, make images, short video, live streaming and Amazon automation, with hundreds of GB of foreign-client emails behind me. After all this time, my biggest lesson: the bottleneck for a new technology is almost never the technology itself - it is whether everything around it can carry it: enough power, enough cooling, enough real use-cases.</p>
+
+      <p>On 15 December 2026, Hygon Information announced the &#x27;Deep Compute Four&#x27; DCU-4G. A single chip draws 3000W, paired with 288GB HBM3E memory and 7.2TB/s bandwidth, plus C86-4G/H CPUs; the headline is its first-ever &#x27;diamond heat spreader&#x27;. A 3000W chip is like parking a big electric heater inside a server rack - if the cooling architecture can&#x27;t keep up, the strongest compute is scrap metal.</p>
+
+      <p>Meanwhile, AI has started writing AI chips. OpenAI spent 28 hours writing Etched&#x27;s Kimi-K3 inference kernel, reaching 97% of theoretical performance; the Gated MLA kernel lifted single-chip prefill throughput by 14.2%. We used to say &#x27;AI writes code&#x27;; now it is &#x27;AI writes chip kernels&#x27;.</p>
+
+      <p>A Wei is a client I&#x27;ve known since 2006, wholesaling servers. Last month he bought a batch of new chip machines, moved them into his data room, and found the racks had not enough power outlets and the air-conditioning could not carry the load - chips ran throttled, and real performance was nearly half of spec. He asked me: &#x27;Why buy such expensive chips and not even boot them?&#x27; I told him: &#x27;The chip is the tool; the rack is the home. If it can&#x27;t house the chip, a beautiful spec sheet is still zero.&#x27; That story is really about domestic compute today. (The client&#x27;s name has been changed.) In the end A Wei shelved two cards, ran only two, and started making steady money. More chips is not better - what you can feed is better.</p>
+
+      <p>I&#x27;ve run electronics since the 90s - MP3 waves, smartphone waves, mining waves - each time &#x27;hardware first, support later&#x27;. The AI compute wave is the same: chips ship fast, but data rooms, the grid, cooling and applications always lag half a step behind. Trade taught me to read the whole chain, not one product&#x27;s spec sheet.</p>
+
+      <p>I&#x27;m no chip engineer - I come from trade and have watched too many product cycles. Three points I want to make: first, the next wall for compute is cooling, not circuits; second, chip design is becoming software engineering again; third, for a company selling APIs and automation like ours, the chip gap is smaller than the application gap.</p>
+
+      <h2>Act 1: A 3000W chip - can the rack carry it?</h2>
+
+      <p>3000W is a familiar number to any trader - plenty of industrial equipment and high-power servers sit in that range. But inside a single AI accelerator chip it is another matter. Traditional AI chips run at hundreds of watts, and racks, circuits and air conditioning were all designed for that; the Deep Compute Four doubles heat per unit area, and the room&#x27;s power and cooling budgets are simply not enough.</p>
+
+      <p>A conventional rack carries roughly 6kW of power density. With the DCU-4G at full load, heat per rack can top 20kW: air-conditioning must be upgraded, wiring redone, the room itself re-assessed. However pretty the spec sheet, if the rack cannot house the chip, it is zero. Buying chips that won&#x27;t boot is exactly the kind of thing that happens when domestic compute is still young.</p>
+
+      <h2>Act 2: The diamond heat spreader - marketing or a turning point?</h2>
+
+      <p>Hygon rolled out its &#x27;diamond heat spreader&#x27; at launch. It sounds like high-end marketing, but the physics is real: diamond conducts heat far better than copper or aluminium, pulling heat out of the chip core faster. For a 3000W chip, a few degrees cooler is exactly the difference between running at full power and throttling to protect the core.</p>
+
+      <p>But diamond is expensive and hard to mass-produce, and combining it with conventional cooling costs even more. For small and mid-sized AI companies, being able to afford the chip does not mean affording the cooling system around it - a liquid-cooling loop can cost half as much as the chip. My conclusion: the heat spreader is a valid path, not the only answer - air, liquid and immersion cooling all come down to cost and electricity price. Don&#x27;t let a spec sheet lead you by the nose.</p>
+
+      <p>A data-room engineer once told me: &#x27;The spreader is nice, but the first question is always how much and when can you deliver.&#x27; That sentence says exactly how far technology is from business.</p>
+
+      <h2>Act 3: AI writing chip kernels - where does the developer stand?</h2>
+
+      <p>OpenAI wrote Etched&#x27;s Kimi-K3 inference kernel in 28 hours, at 97% of theoretical performance, with the Gated MLA kernel lifting single-chip prefill throughput by 14.2%. The signal: chip-development iteration is getting as fast as software. Design cycles used to take a year or two; now a day or two can get an inference kernel running.</p>
+
+      <p>But &#x27;can write it&#x27; does not mean &#x27;can ship it&#x27;. Etched builds special-purpose chips facing fixed models and fixed workloads; a general-purpose chip must handle a thousand changing models and applications - a completely different difficulty. The developer does not need to become a chip engineer; the developer needs to understand that the compute platform&#x27;s foundations are shifting, and code has to move with it - just like salespeople back in my trading days who refused to learn online ordering and got left behind.</p>
+
+      <p>An inference-service friend told me the real pain isn&#x27;t speed but running a month without errors, without the power bill blowing up, without customer complaints. AI writing kernels saves you development time; operations and cost control still need people.</p>
+
+      <h2>Act 4: What I see selling APIs - more chips, fewer applications?</h2>
+
+      <p>I sell API models, and every day I talk to clients about chips, compute and price per million tokens. The question I hear most: &#x27;With all this compute, how do we make money?&#x27; That question itself says the chip gap is not the biggest problem.</p>
+
+      <p>The reality: more and more chips, but fewer AI applications that actually land and earn money. Solved cooling and manufacturable chips are the premise; what is truly hard is business process, customer education, and operations after go-live. Domestic compute wants to grow big - it cannot compete on chip specs alone; it has to win the last mile of application. I&#x27;ve seen companies buy hundreds of accelerator cards only to run an internal chatbot, the compute gathering dust with no application in sight.</p>
+
+      <p>So whenever a new chip launches, I ask the same question: which industry does it help, which real problem does it solve? If it can&#x27;t answer, it&#x27;s just another heat machine.</p>
+
+      <h2>Act 5: Zheng Ge&#x27;s take - cooling is harder than compute</h2>
+
+      <p>A 3000W chip is a sign of progress and a reminder: no matter how strong the compute, if the rack can&#x27;t carry it, it&#x27;s zero; no matter how smart the AI, if the application can&#x27;t land, it&#x27;s zero. The Deep Compute Four and the Kimi-K3 kernel are both good news - but good news is not the finish line.</p>
+
+      <p>Twenty-six years in trade taught me one sentence: start before conditions are perfect, and adjust as you go. Whether chips run hot, whether compute is strong, is the engineers&#x27; business; how to turn technology into money and make it usable for clients is ours. Cooling is harder than compute, and application is harder than chips - and now is when we start.</p>
+
+      <p>If you build AI applications, sell compute or do automation, I&#x27;m happy to talk. Chips are tools; business is the point.</p>
+
+      </div>
+
+    </div>
+
+    <nav class="prev-next">
+      <a href="blog.html" class="pn-card pn-prev">
+        <span class="pn-label"><span class="cn">← 最新文章列表</span><span class="en">← All posts</span></span>
+        <span class="pn-title"><span class="cn">返回文章列表</span><span class="en">Back to all posts</span></span>
+      </a>
+      <a href="topics.html#ai" class="pn-card pn-next">
+        <span class="pn-label"><span class="cn">相關閱讀</span><span class="en">Related</span></span>
+        <span class="pn-title"><span class="cn">《AI 與算力：更多同類文章》</span><span class="en">AI &amp; compute: more like this</span></span>
+      </a>
+    </nav>
+
+    <div class="post-footer">
+      <p><span class="cn">發布於 2026年12月21日 | 鄭哥 Hany</span><span class="en">Published 2026-12-21 | Hany</span></p>
+      <div class="tags">
+        <span class="tag"><span class="cn">#AI算力</span><span class="en">#AICompute</span></span>
+        <span class="tag"><span class="cn">#晶片散熱</span><span class="en">#ChipCooling</span></span>
+        <span class="tag"><span class="cn">#國產算力</span><span class="en">#DomesticCompute</span></span>
+        <span class="tag"><span class="cn">#AI晶片</span><span class="en">#AIChip</span></span>
+        <span class="tag"><span class="cn">#鄭哥點評</span><span class="en">#ZhengGeTake</span></span>
+      </div>
+    </div>
+
+    <div class="author-card">
+      <img src="hany-portrait.webp" alt="鄭哥 Hany">
+      <div>
+        <h4><span class="cn">關於作者</span><span class="en">About the Author</span></h4>
+        <p><span class="cn">鄭哥，90年代大學畢業，26年橫跨電子、家電、服裝、珠寶、教育、AI算力多個行業。做過中學教師、翻譯、外貿，現在搞七善門科技和星辰算力。口頭禪：「點解唔得？」</span><span class="en">Hany, university grad from the 90s, 26 years across electronics, appliances, fashion, jewelry, education, and AI compute. Former teacher, translator, trader. Now running Qishanmen Tech and Star Compute. Catchphrase: "Why not?"</span></p>
+      </div>
+    </div>
+
+    <div class="next-post">
+      <p><span class="cn">📖 推薦閱讀：</span><span class="en">📖 Read next:</span></p>
+      <p><a href="blog.html"><span class="cn">← 返回文章列表</span><span class="en">← Back to all posts</span></a></p>
+    </div>
+  </div>
+</article></article></div></main>
+
+<footer class="social-footer">
+
+    <div class="container">
+
+      <h3><span class="cn">鄭哥社群 / Follow on Social</span><span class="en">Follow Hany on Social</span></h3>
+
+      <div class="social-links">
+
+        <a href="xhs.html">📕 小紅書 Xiaohongshu</a>
+
+        <a href="youtube.html">📺 YouTube</a>
+
+        <a href="linkedin.html">💼 LinkedIn</a>
+
+        <a href="facebook.html">📘 Facebook</a>
+
+        <a href="instagram.html">📸 Instagram</a>
+
+        <a href="tiktok.html">🎵 TikTok</a>
+
+        <a href="twitter.html">🐦 Twitter / X</a>
+
+      </div>
+
+      <p class="copyright">© 2026 鄭哥 / Hany · 七善門科技 · 星辰算力 · 香港旺角</p>
+
+    </div>
+
+  </footer>
+
+
+
+
+
+  <script>
+
+    function toggleLang() {
+
+      document.body.classList.toggle('show-en');
+
+      const btn = document.getElementById('langBtn');
+
+      btn.textContent = document.body.classList.contains('show-en') ? '中' : 'EN';
+
+      localStorage.setItem('lang', document.body.classList.contains('show-en') ? 'en' : 'cn');
+
+    }
+
+
+
+    if (localStorage.getItem('lang') === 'en') {
+
+      document.body.classList.add('show-en');
+
+      const langBtn = document.getElementById('langBtn');
+
+      if (langBtn) langBtn.textContent = '中';
+
+    }
+
+  </script>
+
+
+
+<script>
+/* ===== 手機導航內聯手風琴（2026-10-08）=====
+   修復三件事：
+   1) 手機點一級項目（文章／點評／專題／搜尋／關於／連結）時，toggleNavPanel() 會開
+      .nav-panels，而 site.css 的 nav:has(.nav-panels.open) .nav-wrapper.open{display:none}
+      會連整個漢堡選單一齊隱藏 —— 二級連結就變成一個脫離選單、被 flex 壓到只剩
+      58px 闊的長面板（實測 320px／375px）。該規則已移除。
+   2) 16 頁（about / blog / contact / 6 個社交頁 / products / search / topics / xhs）
+      的漢堡按鈕 onclick="toggleMobileMenu()"，但呢個 function 從來冇定義過，
+      點一下直接 ReferenceError，選單完全開唔到。下面的 navInit() 會直接綁定
+      點擊事件（唔再靠 inline onclick），所以全部頁面都由同一段程式控制。
+   3) 鍵盤：Escape 同時收埋選單同手風琴，焦點交返漢堡按鈕。
+
+   注意：呢段註解唔可以出現 HTML 標籤寫法（例如 script 的開標籤），
+   否則 HTML parser 會提早結束呢個 inline script，後面全部程式都唔會執行。
+
+   手機（≤768px）：一級項目在選單內、按鈕正下方展開自己的二級連結，再點收埋。
+   桌面（≥769px）：完全保留原本 .nav-panels 面板機制，一行都唔改。 */
+function navIsMobile(){
+  return window.matchMedia && window.matchMedia('(max-width:768px)').matches;
+}
+function navWrapperEl(){ return document.getElementById('navWrapper'); }
+function navHamburgerEl(){ return document.querySelector('.hamburger'); }
+function navMenuOpen(){
+  var w=navWrapperEl();
+  return !!(w && (' '+w.className+' ').indexOf(' open ')>-1);
+}
+/* 由選單推導漢堡按鈕狀態：即使頁面自己的 inline onclick 中途干預，最後都一致。 */
+function navSyncMenu(){
+  var h=navHamburgerEl();
+  if(h && h.getAttribute('aria-expanded')!==null){
+    h.setAttribute('aria-expanded', navMenuOpen()?'true':'false');
+  }
+}
+/* 取得（首次會建立）某個一級項目對應的內聯手風琴容器。 */
+function navAccordionFor(btn){
+  var panel=btn.parentNode;
+  while(panel && !(panel.className||'').match(/(^|\s)nav-links(\s|$)/)) panel=panel.parentNode;
+  if(!panel) return null;
+  var id=btn.getAttribute('data-panel');
+  var acc=panel.querySelector('.nav-accordion[data-panel="'+id+'"]');
+  if(!acc){
+    var src=document.querySelector('.nav-panel[data-id="'+id+'"]');
+    if(!src) return null;
+    acc=document.createElement('div');
+    acc.className='nav-accordion';
+    acc.setAttribute('data-panel',id);
+    if(btn.nextSibling) panel.insertBefore(acc,btn.nextSibling);
+    else panel.appendChild(acc);
+    /* 面板裡的 .panel-title 會重複一級項目名稱，抽走。 */
+    var tmp=document.createElement('div');
+    tmp.innerHTML=src.innerHTML;
+    var titles=tmp.querySelectorAll('.panel-title');
+    for(var t=0;t<titles.length;t++) titles[t].parentNode.removeChild(titles[t]);
+    while(tmp.firstChild) acc.appendChild(tmp.firstChild);
+  }
+  return acc;
+}
+function navSetExpanded(btn,on){
+  btn.setAttribute('aria-expanded', on?'true':'false');
+  var acc=navAccordionFor(btn);
+  if(acc){ if(on) acc.classList.add('open'); else acc.classList.remove('open'); }
+}
+/* 手機：切換單一項目的內聯展開。 */
+function navToggleAccordion(btn){
+  var acc=navAccordionFor(btn);
+  if(!acc) return;
+  var on=!acc.classList.contains('open');
+  navSetExpanded(btn,on);
+  try{ acc.scrollIntoView({block:'nearest'}); }catch(e){}
+}
+function navCloseAll(){
+  var bs=document.querySelectorAll('.nav-links .nav-parent');
+  for(var i=0;i<bs.length;i++) navSetExpanded(bs[i],false);
+}
+function navCloseMenu(){
+  var w=navWrapperEl(), h=navHamburgerEl();
+  if(w) w.className=(' '+w.className+' ').replace(' open ',' ').replace(/\s+/g,' ').replace(/^ | $/g,'');
+  navSyncMenu();
+  navCloseAll();
+}
+function navOpenMenu(){
+  var w=navWrapperEl();
+  if(w && (' '+w.className+' ').indexOf(' open ')<0) w.className=(w.className+' open').replace(/\s+/g,' ').replace(/^ | $/g,'');
+  navSyncMenu();
+}
+/* 漢堡按鈕：由本程式獨佔。
+   用 capture 階段攔截，順序係 capture -> target，所以頁面自己那個
+   onclick="toggleMobileMenu()"（或者 inline onclick）永遠唔會執行，
+   亦唔會被重複 toggle 兩次。唔需要等 DOMContentLoaded，就算某頁面有語法
+   錯誤令後面整段 script 唔執行，只要呢段跑到就得。
+   （實情：facebook / instagram / linkedin / tiktok / twitter 五頁的主要
+   inline script 有一句 `function copyXhs(this){` 語法錯誤，令成段 script 由頭
+   到尾都唔執行 -> toggleMobileMenu 從未定義 -> 點漢堡按鈕完全冇反應。） */
+function navToggleMenu(){
+  if(navMenuOpen()) navCloseMenu(); else navOpenMenu();
+}
+function navBindMenu(){
+  if(document.__navMenuBound) return;
+  document.__navMenuBound=1;
+  document.addEventListener('click',function(e){
+    var h=e.target && e.target.closest ? e.target.closest('.hamburger') : null;
+    if(!h) return;
+    e.preventDefault();
+    if(e.stopPropagation) e.stopPropagation();
+    navToggleMenu();
+  },true);
+}
+/* 兜底：個別頁面自己仲會叫 toggleMobileMenu()（inline onclick、舊快取），
+   定義一個同名 function，令佢哋指向同一套邏輯而唔係 ReferenceError。 */
+function toggleMobileMenu(){ navToggleMenu(); }
+function navCloseMenuIfOpen(){
+  if(navMenuOpen()) navCloseMenu();
+}
+/* 轉桌面：徹底清理手機狀態。手風琴容器要拆走，唔可以只係靠 CSS 收埋 ——
+   桌面 .nav-links 係 flex row，多一個 100% 闊的 flex item 會撐散整個導航條。 */
+function navDropAccordions(){
+  var accs=document.querySelectorAll('.nav-accordion');
+  for(var i=0;i<accs.length;i++){
+    if(accs[i].parentNode) accs[i].parentNode.removeChild(accs[i]);
+  }
+}
+function navInit(){
+  navBindMenu();                        /* 唔加 media guard：桌面按鈕本身係隱藏 */
+  if(!navIsMobile()){ navDropAccordions(); return; }   /* 桌面：面板機制照舊，唔建手風琴 */
+  var bs=document.querySelectorAll('.nav-links .nav-parent');
+  for(var i=0;i<bs.length;i++) navAccordionFor(bs[i]);
+  /* 點任何真正的連結就跟住收起選單，唔會困住用戶。
+     注意一：手風琴容器裡的二級連結唔會被綁，否則一開手風琴就會連選單一齊消失。
+     注意二：一級項目係 button.nav-parent，佢哋唔可以被綁 ——
+     佢哋係 .nav-links 的直接子項，用 `.nav-links > *` 之類的寫法會連按鈕一齊中，
+     結果點「文章」即刻又被 navCloseMenu() 收埋（實測過，手風琴永遠開唔到）。 */
+  var links=document.querySelectorAll('.nav-links > a, .nav-links .lang-btn, .nav-links .lang-toggle, .nav-panels a');
+  for(var j=0;j<links.length;j++){
+    if(links[j].getAttribute('data-nav-close')) continue;
+    links[j].setAttribute('data-nav-close','1');
+    links[j].addEventListener('click',navCloseMenu);
+  }
+  if(!document.__navKeys){
+    document.__navKeys=1;
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Escape' && e.keyCode!==27) return;
+      if(!navMenuOpen()) return;
+      navCloseMenu();
+      var h=navHamburgerEl();
+      if(h && h.focus) h.focus();       /* 焦點唔會丟失 */
+    });
+  }
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',navInit);
+}else{
+  navInit();
+}
+window.addEventListener('resize',function(){
+  if(navIsMobile()){
+    var bs=document.querySelectorAll('.nav-links .nav-parent');
+    for(var i=0;i<bs.length;i++) navAccordionFor(bs[i]);
+  }else{
+    navCloseAll();
+    navDropAccordions();      /* 轉桌面時徹底清走，唔留低多餘的 flex item */
+    navCloseMenu();
+  }
+});
+
+</script>
+<script>
+function toggleNavPanel(btn){
+  if(navIsMobile()){ navToggleAccordion(btn); return; }
+  var box=document.getElementById('navPanels'); if(!box) return;
+  var id=btn.getAttribute('data-panel');
+  var open=box.getAttribute('data-open');
+  var parents=document.querySelectorAll('.nav-parent');
+  if(open===id){
+    box.classList.remove('open'); box.setAttribute('data-open','');
+    for(var i=0;i<parents.length;i++) parents[i].setAttribute('aria-expanded','false');
+    return;
+  }
+  var panels=box.querySelectorAll('.nav-panel');
+  for(var j=0;j<panels.length;j++){
+    panels[j].style.display=(panels[j].getAttribute('data-id')===id?'block':'none');
+  }
+  box.classList.add('open'); box.setAttribute('data-open',id);
+  for(var k=0;k<parents.length;k++){
+    parents[k].setAttribute('aria-expanded', parents[k]===btn?'true':'false');
+  }
+}
+</script>
