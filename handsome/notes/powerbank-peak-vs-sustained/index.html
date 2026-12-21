@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大功率充电宝给笔记本充电，瓦数背后的代价｜涵哥（Alan）</title>
+<meta name="description" content="壳上标 140W 只是充电宝「能给」的数。12 月 20 日行业早报又有新国标充电宝认证动态。功率竞赛、电芯发热、多口分配、PD3.1 EPR 与 UFCS、登机红线与召回成本，拆开看一遍。">
+<link rel="canonical" href="https://www.gulangma.com/notes/powerbank-peak-vs-sustained/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="大功率充电宝给笔记本充电，瓦数背后的代价｜涵哥（Alan）">
+<meta property="og:description" content="壳上标 140W 只是充电宝「能给」的数。12 月 20 日行业早报又有新国标充电宝认证动态。功率竞赛、电芯发热、多口分配、PD3.1 EPR 与 UFCS、登机红线与召回成本，拆开看一遍。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/powerbank-peak-vs-sustained-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/powerbank-peak-vs-sustained/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero dark">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">Peak Wattage vs. Sustained Power: What a High-Watt Power Bank Really Costs</span><span class="t-cn">大功率充电宝给笔记本充电，瓦数背后的代价</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">A 140W badge on the shell is what the bank can give, not what it will keep giving. On December 20 the charging-industry daily digest carried fresh new-standard certifications; here is how I read the wattage race, cell heat, port sharing, PD3.1 EPR and UFCS, airline limits and recall costs.</span><span class="t-cn">壳上标 140W，是「能给」，不是「会一直给」。12 月 20 日的充电行业早报里又有新国标充电宝的认证动态。我把功率竞赛的代价、电芯与热、多口分配、PD3.1 EPR 与 UFCS、登机红线和召回成本拆开看了一遍。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-21 15:22:23</span><span class="t-cn">发布于 2026-12-21 15:22:23</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/powerbank-peak-vs-sustained-cover.webp" alt="A black rectangular power bank standing upright on a wooden table with a plain grey wall behind" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">&quot;A black rectangular power bank standing upright on a wooden table, plain grey wall behind, cover · 2026-12-21 15:22:23&quot;</span><span class="t-cn">&quot;一只黑色长方体充电宝直立在木质桌面上，背景是素色浅灰墙面，封面 · 2026-12-21 15:22:23&quot;</span><span class="cover-time">封面 · Cover · 2026-12-21 15:22:23</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">12 月 20 日，充电头网发了当天的行业早报。里面有一条我很在意：闪极型号 T2 的移动电源已经拿到新国标 3C 认证，证书是 12 月 10 日由中国质量认证中心颁的，编号 2026010914913026，认证依据里明确写着 GB 47372-2026《移动电源安全技术规范》。这款产品额定能量 15.84Wh，两个口都是 15W 输入、22.5W 输出，双口同时输出总功率 15W。它是闪极第一款过新国标的充电宝，用的是 21700 动力电芯，官方说通过了针刺和挤压测试。</p>
+<p class="story-lede">这条新闻本身不大，22.5W 也不是给笔记本供电的级别。但我把它和桌上那块壳上印着大瓦数、专门给笔记本续命的充电宝放在一起看，就觉得它把整个品类的逻辑说清楚了：电芯先过安全关，瓦数才有意义。今天这条线轮到我来谈大功率充电宝，我不想再重复「登机与充电是两张票」，我想谈的是这两张票背后更硬的那张底牌：峰值瓦数和持续瓦数，从来不是一回事。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>壳上的瓦数，是峰值还是持续</span></h2>
+<p class="dropcap">我给笔记本供电的那块充电宝，壳上写的是一个很大的数字。但真正决定它能不能边充边用的，是它能把这个数字撑多久。放电时电芯温度往上走，保护板和电芯管理芯片会主动降功率，这是所有大功率产品的默认动作，不是故障。厂商在详情页印峰值，因为峰值好看；用户在机场候机室里想要的是持续，因为笔记本不是充十分钟就满的东西。</p>
+<p>怎么判断？看三个东西：单口在满载下能维持多久、多口同时用时的重新分配表、以及温度保护触发后的回落档位。这三样在参数表里常常一行都不写。大概率接下来一年，敢把「持续输出功率」单独一栏印出来的品牌会是少数；成立条件是平台继续不强制拆分这几个字段，反向信号是哪家主流平台把「单口最大」「双口同时」「三口同时」做成必填参数，或者新国标的认证测试要求标注多口分配策略。真到那天，这个灰区就会被照亮，我的判断作废。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>功率竞赛的第一笔账，落在电芯上</span></h2>
+<figure class="story-figure"><img src="/assets-founder/powerbank-peak-vs-sustained-scene1.webp" alt="一排圆柱形电芯横放露出金属截面，背景是密集竖立的电芯阵列" loading="eager"><figcaption><span class="t-en">Cylindrical battery cells lying in a row with their metal cross-sections facing the camera, a dense array of upright cells behind them</span><span class="t-cn">一排圆柱形电芯横放露出金属截面，背景是密集竖立的电芯阵列</span></figcaption></figure>
+<p>要给笔记本稳定供 140W，物理上有两条路：堆更多电芯，让每个电芯分担的放电电流小一点；或者用倍率更高的电芯，让同样容量扛更大的电流。前者把额定能量推高，撞上登机红线；后者把热压进更小的体积，撞上安全红线。这就是功率竞赛的第一笔代价，厂商必须在两条红线之间挑一条。</p>
+<p>热这件事没有商量余地。电芯内阻上消耗的功率跟电流的平方成正比，所以快充标准这两年拼命抬电压：PD3.1 EPR 把电压从 20V 抬到 28V、36V、48V，就是为了同样的功率下电流小一点、发热少一点。但电芯那头的放电倍率绕不开，一个两万毫安时的包要扛 140W，电芯、保护板、外壳的温度都会跟着电流走。我自己那块充电宝，满功率给笔记本放电十几分钟外壳就明显发烫。我没有测温枪，不给具体度数，但「大功率等于热」这件事，手掌就能验证。</p>
+<p>大概率未来一年，大功率充电宝的方向会是「大电芯、低倍率」而不是「小电芯、高倍率」。成立条件有两个：车规级圆柱电芯和高压快充电芯的成本继续下降；新国标在 2027 年 4 月 1 日如期实施，针刺、热滥用这些测试把小体积高倍率的取巧方案挡在门外。反向信号也很清楚：如果哪天一万毫安时的小方块能稳定打出 140W 单口、机身还不烫，说明高倍率方案被工程彻底驯服，我的判断作废。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>多口分配与那根不解释的线</span></h2>
+<p>给笔记本供电的人，包里从来不只有笔记本。手机、耳机、相机电池，全排在充电宝后面。多口分配因此成了大功率充电宝最核心也最不透明的工程：单口跑 140W 的那个口，插上第二台设备后总输出重新分配，笔记本那一路大概率从 EPR 高压档退回 20V 标准档，掉到 100W 以下。屏幕不会弹提示，你只会觉得「插上手机之后，笔记本充得慢了」。</p>
+<p>线是另一道暗闸。PD3.1 EPR 的 28V/5A 需要 5A 级线材，靠线里的 E-Marker 芯片认证；一根不标参数的普通线插上去，握手直接退回低档，140W 秒变 60W。线连屏幕都没有，退档了它也不解释，锅全让充电宝背。</p>
+<p>大概率 2027 年新国标全面实施之后，「总功率」和「任意组合下的实际总功率」之间的差距不会自动消失，而是从营销问题慢慢变成售后问题：用户拿着标称 140W 的充电宝投诉充不动笔记本，客服一句「您换个口试试」就打发掉。成立条件是厂商继续沿用「峰值相加」的标注法、平台不强制拆分字段；反向信号是主流电商把三个功率档做成必填参数，或者认证测试明确要求标注多口分配策略。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>PD3.1 EPR 与 UFCS：笔记本只认一种语言</span></h2>
+<figure class="story-figure"><img src="/assets-founder/powerbank-peak-vs-sustained-scene2.webp" alt="一黑一白两根编织数据线交叉放在米白缎面上，露出 USB-A 接头" loading="eager"><figcaption><span class="t-en">One black and one white braided USB cable crossing on cream satin fabric, both USB-A plugs visible</span><span class="t-cn">一黑一白两根编织数据线交叉放在米白缎面上，露出 USB-A 接头</span></figcaption></figure>
+<p>协议层面，大功率充电宝同时在说两种语言。PD3.1 EPR 是国际通用那套，把电压抬到 28V、36V、48V，上限 240W，MacBook 这类笔记本原生听懂它。UFCS 是国内电信终端产业协会牵头的融合快充，把安卓阵营各家私有协议往一张桌子前拉，手机侧覆盖越来越广。12 月 14 日 vivo 发布的那两款新国标充电宝就是例子：33W 和 66W 两个版本，主打跨品牌兼容，连苹果的 AVS 都照顾到，但功率档位仍然是为手机准备的。给笔记本供电的那张桌子，坐的还是 PD3.1 EPR。</p>
+<p>这不是 UFCS 不行，是场景不同。笔记本的充电输入走的是 PD 时代的路线，机身侧的握手语言短期内不会为了快充协议另起炉灶。所以厂商嘴上说「全协议兼容」，真正决定笔记本能不能跑满的，永远是 PD3.1 EPR 那条路走得全不全：单口有没有 28V/5A，线有没有 5A E-Marker，多口时 EPR 路由给谁。</p>
+<p>大概率未来一年，笔记本供电场景会继续收敛在 PD3.1 EPR 上，UFCS 在这里是加分项而不是决定项。成立条件是笔记本厂商继续不在充电输入口原生支持 UFCS 握手；反向信号是联想、戴尔这类 Windows 阵营的下一代机型把 UFCS 写进充电输入规格，或者苹果在 MagSafe 之外的口上认 UFCS。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>登机红线、召回与那张动态清单</span></h2>
+<p>把自己那一块带到机场，规则只看三样：CCC 标识清晰、不在召回批次、额定能量达标。100Wh 以内不用航空公司批准，100 到 160Wh 要批，超过 160Wh 禁止；每人最多带两个，只能随身不能托运。20000 毫安时大概 74Wh，稳在免批线内；做到 27000 毫安时左右就贴着 100Wh 的红线。12 月 11 日民航局发布的征求意见稿（12 月 16 日已公开回应，意见截止 12 月 24 日）还提出，机上全程不得使用充电宝，并要建立「有 CCC 标识但不符合要求」的动态清单。</p>
+<p>瓦数竞赛往上走，能量数字跟着往上走，登机这张票反而越来越难买。这条线上更硬的成本是召回：11 月 27 日深圳市市场监督管理局公告，广东品胜召回 6 款型号共 11860 个移动电源，生产批次覆盖 2025 年 5 月到 2026 年 7 月，原因是设计裕度不足、生产制造偏差，极少数产品可能过热。12 月 2 日，又有一款宣称符合新国标的充电宝，其 3C 证书状态被改为暂停，商品同步下架。召回是产品层面的动作，证书暂停是认证层面的动作，两件事性质不同，但都说明一个事实：合规不是拿到证书那一刻就结束的。</p>
+<p>大概率新国标过渡期内，零售端会先经历一轮「证书清洗」，白牌高瓦数产品先从货架和航司清单里退场。成立条件是新国标 2027 年 4 月 1 日如期实施，且动态清单真的公开、可查、常更新。反向信号是实施日期推迟、清单迟迟不上线，或者渠道继续按瓦数竞价，那样白牌的生存空间就没有被真正压缩。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>B2B 客户真正在意什么，我押的几句</span></h2>
+<p>给员工配差旅充电宝的企业，从 2025 年那轮召回潮开始就学会了核证书、核批次，现在还多一条：2027 年 4 月 1 日之后，库存里不合新国标的存量怎么消化。采购单上真正难谈的从来不是最大瓦数，而是：批次能不能追溯到电芯厂、召回响应走不走官方流程、认证证书在过渡期会不会被暂停、出事故时找不找得到人。这些在参数表上一行都不占，却决定采购敢不敢签字。</p>
+<p>我自己押的几句，也留好退路：一是大功率充电宝的竞争会从「谁的数字大」转到「谁敢标持续功率」，成立条件是用户开始拿笔记本的充电速度当体验指标，反向信号是市场继续只看壳上那串数字；二是电芯与热的账会先于价格战爆发，成立条件是新国标针刺测试真的落到每一批货上，反向信号是测试被简化或认证造假再次出现；三是差旅场景会被航空规则切走一大块，成立条件是机上禁用最终落地执行，反向信号是安检和机组对机上使用继续睁一只眼闭一只眼。</p>
+<p>写到这里，我把那块充电宝翻过来又看了一遍：壳上那个大数字还在，只是我现在更清楚，它买的是峰值，不是承诺。给笔记本供电这件事，真正的胜负手在电芯、在散热、在端口分配、在那根不说话的线，而不在壳上印了几个零。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
