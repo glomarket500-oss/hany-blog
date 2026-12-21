@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+
+<html lang="zh-HK">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  
+
+  <!-- ===== SEO ===== -->
+  <title>《AI 搜尋查外貨：快係快，準唔準要人眼睇》 | 鄭哥 Hany</title>
+  <meta name="description" content="AI 搜尋（Perplexity、DeepSeek 聯網搜尋）可以幫外貿人快速搵供應商、查關稅、比報價，但 AI 會「編」——查貨核貨嘅關鍵數字，最終要人眼核實原始來源。鄭哥用一次實測講清楚邊啲可以信、邊啲要親手查。">
+  <meta name="keywords" content="鄭哥Hany,AI搜尋,聯網搜尋,外貿查貨,供應商核實,Perplexity,DeepSeek,關稅,中小企">
+  <meta name="author" content="鄭哥博客點評">
+  <link rel="canonical" href="https://www.glomarket.online/post-2026-12-21-ai-search-trade.html">
+
+  <!-- ===== Open Graph ===== -->
+  <meta property="og:title" content="《AI 搜尋查外貨：快係快，準唔準要人眼睇》">
+  <meta property="og:description" content="AI 搜尋（Perplexity、DeepSeek 聯網搜尋）可以幫外貿人快速搵供應商、查關稅、比報價，但 AI 會「編」——查貨核貨嘅關鍵數字，最終要人眼核實原始來源。鄭哥用一次實測講清楚邊啲可以信、邊啲要親手查。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.glomarket.online/post-2026-12-21-ai-search-trade.html">
+  <meta property="og:image" content="https://www.glomarket.online/hany-ai-search-trade-cover.webp">
+  <meta property="og:site_name" content="鄭哥 Hany">
+  <meta property="og:locale" content="zh_HK">
+  <meta property="article:published_time" content="2026-12-21T09:32:33+08:00">
+  <meta property="article:section" content="AI 觀察">
+  <meta property="article:tag" content="AI搜尋,外貿實戰,聯網搜尋,鄭哥點評">
+
+  <!-- ===== Twitter Card ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="《AI 搜尋查外貨：快係快，準唔準要人眼睇》 | 鄭哥 Hany">
+  <meta name="twitter:description" content="AI 搜尋（Perplexity、DeepSeek 聯網搜尋）可以幫外貿人快速搵供應商、查關稅、比報價，但 AI 會「編」——查貨核貨嘅關鍵數字，最終要人眼核實原始來源。鄭哥用一次實測講清楚邊啲可以信、邊啲要親手查。">
+  <meta name="twitter:image" content="https://www.glomarket.online/hany-ai-search-trade-cover.webp">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "《AI 搜尋查外貨：快係快，準唔準要人眼睇》",
+    "description": "AI 搜尋（Perplexity、DeepSeek 聯網搜尋）可以幫外貿人快速搵供應商、查關稅、比報價，但 AI 會「編」——查貨核貨嘅關鍵數字，最終要人眼核實原始來源。鄭哥用一次實測講清楚邊啲可以信、邊啲要親手查。",
+    "image": "https://www.glomarket.online/hany-ai-search-trade-cover.webp",
+    "datePublished": "2026-12-21T09:32:33+08:00",
+    "dateModified": "2026-12-21T09:32:33+08:00",
+    "inLanguage": "zh-HK",
+    "author": {"@type": "Person", "name": "鄭哥 Hany"},
+    "publisher": {"@type": "Organization", "name": "鄭哥博客點評"},
+    "mainEntityOfPage": "https://www.glomarket.online/post-2026-12-21-ai-search-trade.html"
+  }
+  </script>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[
+  {"href_matches":"/*"},
+  {"not":{"href_matches":"/cdn-cgi/*"}},
+  {"not":{"selector_matches":"[target=_blank]"}}
+]},"eagerness":"moderate"}]}
+</script>
+<link rel="alternate" type="application/rss+xml" title="鄭哥 Hany — 生意筆記" href="/rss.xml">
+<link rel="stylesheet" href="/site.css">
+<style>
+:root {
+
+      --bg: #fafafa; --bg-elevated: #ffffff; --text: #1a1a1a; --text-secondary: #555555; --text-muted: #888888;
+
+      --accent: #c41e3a; --accent-light: rgba(196,30,58,0.08); --border: #e8e8e8; --border-light: #f0f0f0;
+
+      --radius: 12px; --radius-sm: 8px; --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02);
+
+      --shadow-hover: 0 4px 16px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.04); --max-width: 720px;
+
+    }
+html { scroll-behavior:smooth; }
+body {
+
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang HK', 'Noto Sans SC', sans-serif;
+
+      background: var(--bg); color: var(--text); line-height: 1.75; font-size: 16px; -webkit-font-smoothing: antialiased;
+
+    }
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+nav { background:#fff; border-bottom:1px solid #e8e8ed; padding:14px 0; position:sticky; top:0; z-index:1000; }
+nav .container { display:flex; justify-content:space-between; align-items:center; position:relative; }
+.logo { font-size:1.05rem; font-weight:700; color:#1a1a2e; }
+.hamburger { display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; padding:4px 8px; }
+.nav-wrapper { display:flex; align-items:center; }
+.nav-links { display:flex; align-items:center; gap:20px; }
+nav a { text-decoration:none; color:#444; font-size:0.9rem; transition:color 0.2s; }
+nav a:hover, nav a.active { color:#e94560; }
+
+
+
+
+        
+
+    @media (max-width:768px) {
+
+      .hamburger { display:block; }
+
+      .nav-wrapper { display:none; position:absolute; top:100%; left:0; right:0; background:#fff; border-top:1px solid #e8e8ed; box-shadow:0 4px 12px rgba(0,0,0,.08); }
+
+      .nav-wrapper.open { display:block; }
+
+      .nav-links { flex-direction:column; align-items:stretch; gap:0; padding:8px 0; }
+
+      .nav-links > a, .lang-toggle { padding:12px 24px; border-bottom:1px solid #f0f0f5; width:100%; text-align:left; }
+
+      .nav-links > a:last-of-type { border-bottom:none; }
+
+      .lang-toggle { border-radius:0; }
+
+    }
+header { background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%); color: #fff; padding: 80px 0 60px; text-align:center; position: relative; overflow: hidden; }
+header::before { content:''; position:absolute; top: -30%; right: -10%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(196,30,58,0.15) 0%, transparent 70%); border-radius: 50%; }
+header .container { position:relative; z-index: 1; }
+header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.5px; }
+header h1 .en { font-size: 1.3rem; font-weight: 400; opacity: 0.7; display:block; margin-top: 8px; }
+header p { color: rgba(255,255,255,0.55); max-width: 480px; margin: 0 auto; font-size: 0.95rem; line-height: 1.7; }
+.section { padding: 56px 0; }
+.section-alt { background: var(--bg-elevated); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+.section-header { margin-bottom: 32px; }
+.section-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.3px; }
+.section-sub { color: var(--text-muted); font-size: 0.95rem; }
+.post-list { display: flex; flex-direction: column; gap: 16px; }
+.post-card { background: var(--bg-elevated); border-radius: var(--radius); border: 1px solid var(--border-light); padding: 28px; transition: all 0.3s ease; }
+.post-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: var(--border); }
+.post-card:last-child { margin-bottom: 0; }
+.post-meta-top { display:flex; align-items:center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.post-date { font-size: 0.8rem; color: var(--text-muted); font-family: 'SF Mono', monospace; }
+.post-tag { background: var(--accent-light); color: var(--accent); padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 500; }
+.post-card h3 { font-size: 1.15rem; margin-bottom: 8px; font-weight: 600; line-height: 1.4; }
+.post-card h3 a { text-decoration:none; color: var(--text); transition: color 0.2s; }
+.post-card h3 a:hover { color: var(--accent); }
+.post-card .en-title { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }
+.post-card .excerpt { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px; }
+.post-card .read-more { font-size: 0.88rem; color: var(--accent); text-decoration:none; font-weight: 500; }
+.post-card .read-more:hover { text-decoration: underline; }
+.note-card {
+
+      background: linear-gradient(135deg, #fff5f5 0%, #fff0f0 100%);
+
+      border: 1px solid #ffe0e0; border-radius: var(--radius); padding: 20px 24px; margin: 20px 0; position: relative;
+
+    }
+.note-card::before { content: ''; position: absolute; top: 0; left: 24px; width: 60px; height: 4px; background: var(--accent); border-radius: 0 0 4px 4px; }
+.note-card h4 { font-size: 0.95rem; color: var(--accent); margin-bottom: 8px; font-weight: 600; }
+.note-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+.category-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.category-tag { background: var(--bg-elevated); border: 1px solid var(--border-light); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; transition: all 0.2s; }
+.category-tag:hover, .category-tag.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.cta-section { background: linear-gradient(135deg, #1a1a2e 0%, #2d2d44 100%); color: #fff; padding: 48px 0; text-align:center; position: relative; overflow: hidden; }
+.cta-section::before { content:''; position:absolute; bottom: -50%; left: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(196,30,58,0.12) 0%, transparent 70%); border-radius: 50%; }
+.cta-section .container { position: relative; z-index: 1; }
+.cta-section h2 { font-size: 1.3rem; margin-bottom: 10px; font-weight: 600; }
+.cta-section p { color: rgba(255,255,255,0.5); font-size: 0.9rem; margin-bottom: 20px; }
+.cta-btn { display:inline-flex; align-items:center; gap: 8px; background: var(--accent); color: #fff; padding: 12px 28px; border-radius: var(--radius-sm); text-decoration:none; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+.cta-btn:hover { background: #a31830; transform: translateY(-1px); }
+footer { background: var(--bg-elevated); border-top: 1px solid var(--border-light); padding: 32px 0; text-align:center; }
+body.show-en .en-inline { display:inline; }
+body.show-en .cn-inline { display:none; }
+.en-inline, .cn-inline { display:inline; }
+
+
+    
+
+    @media (max-width: 640px) {
+
+      header h1 { font-size: 1.7rem; }
+
+      header h1 .en { font-size: 1.1rem; }
+
+      .post-card { padding: 20px; }
+
+    }
+.comments h2 { font-size: 1.3rem; font-weight: 600; margin-bottom: 24px; }
+.social-footer{background:#f0f0f5;padding:40px 0 32px;text-align:center;margin-top:48px;border-top:1px solid var(--border);overflow:hidden}
+
+.social-footer .container{max-width:960px;box-sizing:border-box}
+
+
+
+    @media (max-width:420px){}
+.copyright{font-size:.82rem;color:#999;margin-top:8px;padding:0 24px}
+img { max-width: 100%; height: auto; }
+
+    /* ===== 導航不再被擠壓換行（2026-10-07） ===== */
+    .logo { white-space: nowrap; flex: 0 0 auto; }
+    .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle { white-space: nowrap; }
+    @media (min-width: 769px) {
+      .nav-wrapper { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+      .nav-links { flex-wrap: nowrap; gap: 14px; }
+      .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle {
+        flex: 0 0 auto; font-size: .88rem; padding: 8px 6px; }
+    }
+    @media (min-width: 769px) and (max-width: 1200px) {
+      .nav-links { gap: 7px; }
+      .nav-links > a, .nav-links .nav-parent { font-size: .82rem; padding: 7px 4px; }
+      .nav-links .lang-toggle { padding: 6px 10px; font-size: .78rem; }
+    }
+
+    /* ===== 導航不換行保險（2026-10-07） ===== */
+    @media (min-width: 769px) {
+      .nav-wrapper { overflow-x: auto; scrollbar-width: none; }
+      .nav-wrapper::-webkit-scrollbar { display: none; }
+      .nav-links { flex-wrap: nowrap; }
+      .nav-links > a, .nav-links .nav-parent, .nav-links .lang-toggle {
+        white-space: nowrap; flex: 0 0 auto; }
+    }
+    /* ===== 社交 footer 排列（2026-10-07 修正：先前漏了 media query 外層） ===== */
+    .social-footer h3 { font-size: .95rem; margin-bottom: 20px; color: #444;
+      font-weight: 600; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+      align-items: stretch; margin: 0 auto 22px; padding: 0 16px; max-width: 780px;
+      box-sizing: border-box; }
+    .social-links a { flex: 0 1 calc(25% - 9px); display: flex; align-items: center;
+      justify-content: center; gap: 7px; color: #444; text-decoration: none;
+      font-size: .85rem; padding: 12px 10px; border: 1px solid #e0e0e0; border-radius: 10px;
+      background: #fff; transition: all .2s; box-sizing: border-box; white-space: nowrap;
+      line-height: 1.3; }
+    .social-links a:hover { color: var(--accent); border-color: var(--accent);
+      transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,.05); }
+    @media (max-width: 700px) {
+      .social-links { max-width: 520px; gap: 10px; }
+      .social-links a { flex: 0 1 calc(50% - 5px); font-size: .8rem; padding: 11px 8px; }
+    }
+    @media (max-width: 420px) {
+      .social-links { max-width: 320px; }
+      .social-links a { flex: 0 1 100%; }
+    }
+
+/* 本篇新增：正文配圖、圖說、資料卡、上／下一篇（site.css 未定義，故寫在頁面 <style> 內） */
+.post-figure{margin:28px auto;max-width:760px;}
+.post-figure img{width:100%;height:auto;border-radius:var(--radius);display:block;box-shadow:var(--shadow);}
+.post-figure figcaption{text-align:center;font-size:.83rem;color:var(--text-muted);margin-top:10px;line-height:1.6;}
+.fact-block{margin:2.2em 0;border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;background:var(--bg-elevated);}
+.fact-block h2{margin:0 0 12px;padding:0;border:none;font-size:1.05rem;}
+.fact-block table{width:100%;border-collapse:collapse;}
+.fact-block th,.fact-block td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border-light);font-size:.92rem;vertical-align:top;}
+.fact-block th{width:32%;color:var(--text-muted);font-weight:600;white-space:nowrap;}
+.fact-block tr:last-child th,.fact-block tr:last-child td{border-bottom:none;}
+.prev-next{display:flex;flex-wrap:wrap;gap:14px;margin:2.6em 0 0;}
+.prev-next a{flex:1 1 240px;display:block;padding:16px 18px;border:1px solid var(--border-light);border-radius:var(--radius);text-decoration:none;background:var(--bg-elevated);}
+.prev-next a:hover{border-color:var(--accent);}
+.prev-next .pn-label{display:block;font-size:.75rem;color:var(--text-muted);margin-bottom:6px;}
+.prev-next .pn-title{display:block;font-size:.95rem;color:var(--text);line-height:1.5;}
+
+/* 本篇新增：來源連結還長，手機上唔好爆出版面 */
+.src{font-size:.85rem;color:var(--text-muted);margin:12px 0 0;}
+.src a{color:var(--accent);word-break:break-all;overflow-wrap:anywhere;}
+</style>
+
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="container">
+
+      <a href="index.html" class="logo">鄭哥 / Hany</a>
+
+      <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu">☰</button>
+
+      <div class="nav-wrapper" id="navWrapper">
+
+        <div class="nav-links">
+
+          <a href="index.html"><span class="cn">首頁</span><span class="en">Home</span></a>
+
+          <button type="button" class="nav-parent" data-panel="articles" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">文章</span><span class="en">Articles</span> <span class="caret">▼</span></button>
+
+          <button type="button" class="nav-parent" data-panel="reviews" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">點評</span><span class="en">Reviews</span> <span class="caret">▼</span></button>
+
+          <button type="button" class="nav-parent" data-panel="topics" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">專題</span><span class="en">Collections</span> <span class="caret">▼</span></button><button type="button" class="nav-parent" data-panel="search" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">搜尋</span><span class="en">Search</span> <span class="caret">▼</span></button>
+          <button type="button" class="nav-parent" data-panel="about" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">關於</span><span class="en">About</span> <span class="caret">▼</span></button>
+
+          <button type="button" class="nav-parent" data-panel="links" onclick="toggleNavPanel(this)" aria-expanded="false"><span class="cn">連結</span><span class="en">Links</span> <span class="caret">▼</span></button>
+
+          <a href="contact.html"><span class="cn">聯繫</span><span class="en">Contact</span></a>
+
+          <button class="lang-toggle" onclick="toggleLang()" id="langBtn">EN</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  <div class="nav-panels" id="navPanels" data-open="">
+  <div class="nav-panel" data-id="articles" style="display:none">
+    <div class="inner">
+      <div class="panel-title"><span class="cn">文章</span><span class="en">Articles</span></div>
+      <a href="blog.html"><span class="cn">全部文章</span><span class="en">All articles</span></a>
+      <a href="search.html?q=外貿"><span class="cn">外貿故事</span><span class="en">Trade stories</span></a>
+      <a href="search.html?q=AI"><span class="cn">AI 點評</span><span class="en">AI</span></a>
+      <a href="search.html?q=城市"><span class="cn">城市觀察</span><span class="en">City notes</span></a>
+      <a href="search.html?q=文化"><span class="cn">文化</span><span class="en">Culture</span></a>
+      <a href="search.html?q=行業"><span class="cn">行業觀察</span><span class="en">Industry</span></a>
+      <a href="search.html?q=產品"><span class="cn">產品創新</span><span class="en">Products</span></a>
+    </div>
+  </div>
+  <div class="nav-panel" data-id="reviews" style="display:none">
+    <div class="inner">
+      <div class="panel-title"><span class="cn">點評</span><span class="en">Reviews</span></div>
+      <a href="xhs.html"><span class="cn">全部點評</span><span class="en">All reviews</span></a>
+      <a href="search.html?q=AI"><span class="cn">AI 點評</span><span class="en">AI</span></a>
+      <a href="search.html?q=外銷"><span class="cn">外銷點評</span><span class="en">Export</span></a>
+      <a href="search.html?q=茶"><span class="cn">茶葉點評</span><span class="en">Tea</span></a>
+      <a href="search.html?q=文化"><span class="cn">文化點評</span><span class="en">Culture</span></a>
+      <a href="search.html?q=行業"><span class="cn">行業觀察</span><span class="en">Industry</span></a>
+    </div>
+  </div>
+  <div class="nav-panel" data-id="topics" style="display:none"><div class="inner"><div class="panel-title"><span class="cn">專題</span><span class="en">Collections</span></div><a href="topics.html"><span class="cn">全部主題</span><span class="en">All topics</span></a><a href="topics.html#trade"><span class="cn">外貿實戰</span><span class="en">Trade</span></a><a href="topics.html#ai"><span class="cn">AI 與算力</span><span class="en">AI &amp; compute</span></a><a href="topics.html#products"><span class="cn">產品回憶</span><span class="en">Products</span></a><a href="topics.html#people"><span class="cn">人物故事</span><span class="en">People</span></a><a href="topics.html#industry"><span class="cn">行業觀察</span><span class="en">Industry</span></a><a href="topics.html#city"><span class="cn">城市觀察</span><span class="en">City notes</span></a><a href="topics.html#culture"><span class="cn">文化與歷史</span><span class="en">Culture</span></a><a href="topics.html#affairs"><span class="cn">時事點評</span><span class="en">Current affairs</span></a><a href="topics.html#tea"><span class="cn">茶葉點評</span><span class="en">Tea</span></a><a href="topics.html#life"><span class="cn">人生感悟</span><span class="en">Life</span></a><a href="products.html"><span class="cn">產品回憶專題</span><span class="en">Product memories</span></a></div></div><div class="nav-panel" data-id="search" style="display:none"><div class="inner"><div class="panel-title"><span class="cn">搜尋</span><span class="en">Search</span></div><form action="search.html" method="get" style="width:100%;display:flex;gap:8px;margin:4px 0 8px"><input type="search" name="q" placeholder="打關鍵字，例如：土耳其、AI 算力…" style="flex:1;min-width:0;padding:9px 13px;border:1px solid var(--border-light);border-radius:8px;font-size:.88rem;font-family:inherit;outline:none;box-sizing:border-box"><button type="submit" style="padding:9px 18px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit">搜尋</button></form><a href="search.html"><span class="cn">去搜尋頁</span><span class="en">Open search page</span></a><a href="topics.html"><span class="cn">按主題瀏覽</span><span class="en">Browse by topic</span></a></div></div><div class="nav-panel" data-id="about" style="display:none"><div class="inner"><div class="panel-title"><span class="cn">關於</span><span class="en">About</span></div><a href="about.html"><span class="cn">關於鄭哥</span><span class="en">About Hany</span></a><a href="about.html#business"><span class="cn">我做緊乜</span><span class="en">What I do</span></a><a href="about.html#invest"><span class="cn">我投資年輕創業者</span><span class="en">I back young founders</span></a><a href="products.html"><span class="cn">產品回憶</span><span class="en">Product memories</span></a><a href="contact.html"><span class="cn">聯繫鄭哥</span><span class="en">Contact</span></a><a href="/handsome/"><span class="cn">HANDSOME 訂造奢侈品</span><span class="en">HANDSOME (a brand I invested in)</span></a></div></div><div class="nav-panel" data-id="links" style="display:none">
+    <div class="inner">
+      <div class="panel-title"><span class="cn">連結</span><span class="en">Links</span></div>
+      <a href="links.html"><span class="cn">全部連結</span><span class="en">All links</span></a>
+      <a href="xhs.html"><span class="cn">小紅書</span><span class="en">Xiaohongshu</span></a>
+      <a href="youtube.html"><span class="cn">YouTube</span><span class="en">YouTube</span></a>
+      <a href="linkedin.html"><span class="cn">LinkedIn</span><span class="en">LinkedIn</span></a>
+      <a href="facebook.html"><span class="cn">Facebook</span><span class="en">Facebook</span></a>
+      <a href="instagram.html"><span class="cn">Instagram</span><span class="en">Instagram</span></a>
+      <a href="tiktok.html"><span class="cn">TikTok</span><span class="en">TikTok</span></a>
+      <a href="twitter.html"><span class="cn">X / Twitter</span><span class="en">X / Twitter</span></a>
+    </div>
+  </div>
+</div>
+  
+  </nav>
+
+<main class="search-page"><div class="search-inner" style="max-width:820px"><article>
+  <div class="container">
+    <header class="post-header">
+      <h1><span class="cn">《AI 搜尋查外貨：快係快，準唔準要人眼睇》</span><span class="en">AI Search for Sourcing: Fast, Yes - But Verify With Your Own Eyes</span></h1>
+      <div class="post-meta">
+        <time datetime="2026-12-21T09:32:33+08:00"><span class="cn">2026年12月21日</span><span class="en">Dec 21, 2026</span></time>
+        <span class="tag"><span class="cn">AI 觀察</span><span class="en">AI Watch</span></span>
+        <span class="tag"><span class="cn">外貿實戰</span><span class="en">Trade in Practice</span></span>
+      </div>
+    </header>
+
+        <div class="post-content">
+
+      <div class="cn">
+
+      <figure class="post-figure">
+        <img src="hany-ai-search-trade-cover.webp" alt="封面：辦公室裡，商人對住筆電屏幕上的 AI 搜尋結果，旁邊疊住貿易單據同茶杯。" loading="lazy" width="1024" height="576">
+        <figcaption>封面：辦公室裡，商人對住筆電屏幕上的 AI 搜尋結果，旁邊疊住貿易單據同茶杯。<br><em>圖片由 AI輔助創作（Z-Image-Turbo）</em></figcaption>
+      </figure>
+
+      <blockquote>【鄭哥點評】欄目：鄭哥博客點評｜日期：2026-12-21</blockquote>
+
+      <p>['阿文做手機配件外貿十幾年，上個月用 Perplexity 搜「印度手機殼供應商」，AI 幾秒鐘就吐出一張表：公司名、網址、報價，仲寫住「月產能五十萬」。佢信到十足，發咗八封詢價信，返嚟三封：兩家話「我哋唔做手機殼」，一家報價比阿里貴四成。阿文問我：「點解 AI 講到咁肯定，結果全錯？」我答佢：「AI 搜尋係第一道篩子，唔係最後一個字。查貨核貨，人眼睇過先算數。」（文中阿文已改寫。）']</p>
+
+      <h2>一、AI 搜尋，火到邊度去？</h2>
+
+      <p>['呢兩個月，AI 搜尋嘅火燒到好旺。十二月十七日，Perplexity 發布「Perplexity for Engineering」，主打 coding agent，跑喺 Mac app 同 CLI 入面，可以將任務派去任意一台機，agent 喺你合上筆記本之後繼續做嘢。我哋做外貿嘅唔使寫 code，但呢個訊號好清楚：AI 搜尋由「答你一條問題」，變成「幫你跑成件事」。']</p>
+
+      <p>['十一月十三日，DeepSeek 亦都將 App 入面嘅聯網搜索、文件輸入、讀取連結等能力開放畀開發者 API，我賣嘅 API 服務第一時間就接咗聯網搜索。以前客戶問我「呢個型號仲有冇貨」，我要自己開網頁查；而家 API 自己上網搵，仲附埋引用來源。工具越強，人就越容易懶——呢個係我最近最擔心嘅事。']</p>
+
+      <p>['DeepSeek 自家嘅搜索引擎今年十月上線，Perplexity 每個月處理超過十億次查詢。AI 搜尋市場咁大，係因為大家真係覺得佢快、佢方便。但快同準，係兩件事。']</p>
+
+      <h2>二、一次實測：AI 幫阿文查供應商，準唔準？</h2>
+
+      <p>['上星期我坐喺電腦前，叫 AI 搜尋「巴基斯坦紡織原料供應商」。AI 幾秒就列出五家公司，連網址都有。阿文喺旁邊睇到，話「呢個效率，人手查要查成日」。我逐個點開來源連結：兩個網址打唔開，一個打開係一間紡織廠嘅「關於我們」，但產品線寫住「家居寢具」，唔係「原料」。']</p>
+
+      <p>['即係話，AI 將廠名同網址湊埋一齊，砌出一個「睇落好專業」嘅答案，但答案入面嘅公司，根本唔係做呢樣嘢。呢種錯，唔係 AI 唔識，係佢「唔知自己唔知」——生成模型嘅老毛病，叫幻覺（hallucination）。你用中文問、英文問、換個講法再問，佢可以三次都答得唔同，但三次都好有信心。']</p>
+
+      <p>['我再試關稅。問「印度進口手機配件關稅 2026」，AI 答得幾詳細，連 HS 編碼都有。但我上印度海關官網一對，AI 引用嘅稅率係舊年嘅，今年四月已經調整。AI 嘅資料庫有截止日期，聯網搜索又未必搜到官方最新公告——呢個時候，AI 嘅「詳細」反而最危險。']</p>
+
+      <h2>三、查貨核貨，有幾樣唔可以只靠 AI</h2>
+
+      <p>['做咗二十幾年外貿，我總結：AI 搜尋可以幫你做「第一道篩子」，但有幾樣嘢，一定要人手核實。第一樣係報價。AI 搵到嘅價格，多數係網上公開價、舊價、甚至係零售價；真正嘅工廠出廠價、MOQ、階梯價，要發詢價信、要傾、要睇樣板，AI 幫你唔到。']</p>
+
+      <p>['第二樣係認證同資質。AI 會話你「呢間廠有 ISO 9001、CE、RoHS」，但張證書係邊間機構發、幾時到期、個廠名同證書上嘅名係咪一致，要你自己上認證機構網站查。我見過唔少「AI 推薦」嘅供應商，證書係過期嘅，甚至係別廠嘅。']</p>
+
+      <p>['第三樣係關稅同物流。稅率、原產地規則、反傾銷稅，各國年年改，AI 嘅答案隨時滯後半年。最穩陣嘅做法，係去目的地海關官網、或者問你嘅貨代，攞白紙黑字嘅稅則。AI 可以幫你整理，但唔可以幫你孭飛。']</p>
+
+      <p>['仲有一樣，係「間廠仲喺唔喺度」。AI 嘅資料庫入面，好多公司十年前仲好風光，今日已經執笠、轉行、或者被收購。你照住 AI 嘅名單發信，好彩嘅話石沉大海，唔好彩嘅話，對方係一間同名嘅空殼公司。']</p>
+
+      <h2>四、鄭哥點評：AI 係助手，唔係老板</h2>
+
+      <p>['有人問我，既然 AI 咁多錯，係咪唔好用？我話唔係。AI 搜尋嘅價值，係幫你喺半個鐘內由「零」去到「有個方向」——以前要翻十幾頁 Google、睇幾十個網站，而家 AI 幫你撮要、幫你列名單、幫你搵來源。呢個第一步，慳返嘅時間係實實在在嘅。']</p>
+
+      <p>['但方向還方向，落單還落單。報價、認證、關稅、公司仲喺唔喺度，呢四樣係真金白銀嘅風險，唔可以交畀一個「唔知自己唔知」嘅模型。我嘅做法係：AI 搵名單，我點開每一個來源連結；AI 講嘅每個數字，我搵到原始出處先算數；搵唔到出處嘅，當佢冇講過。']</p>
+
+      <p>['做外貿，最貴嘅唔係時間，係一次落錯單、一次報錯價、一次用錯稅率。AI 可以幫你慳時間，但唔可以幫你孭呢啲風險。所以，AI 搜尋查外貨，準唔準？——準嘅時候好準，錯嘅時候好肯定。人眼睇過先算數，呢句話，喺 2026 年嘅今日，仍然成立。']</p>
+
+      <p class="src">['來源：<a href="https://vibefix.work/zh/explore/perplexity-for-engineering-coding-agent-december-2026" target="_blank" rel="noopener">Perplexity for Engineering 發布報道</a>（VibeFix，2026-12-17）；<a href="https://api-docs.deepseek.com/zh-cn/updates" target="_blank" rel="noopener">DeepSeek API 更新日誌</a>：全家桶應用 API 上線（2026-11-13）。']</p>
+
+      </div>
+
+      <div class="en">
+
+      <blockquote>\[Zheng Ge's Take\] Column: Zheng Ge's blog commentary | Date: 2026-12-21</blockquote>
+
+      <p>["A-wen has been in phone-accessory export for over a decade. Last month he searched Perplexity for 'phone case suppliers in India' and the AI spat out a table within seconds: company names, websites, quotes - and 'monthly capacity 500,000 units'. He believed it completely and sent eight enquiry letters. Three came back: two said 'we don't make phone cases', one quoted 40 per cent above Alibaba. A-wen asked me: 'Why is the AI so confident when the results are all wrong?' I told him: 'AI search is the first sieve, not the final word. When checking goods, your own eyes have the last say.' (Names in this piece are changed.)"]</p>
+
+      <h2>1. How far has AI search come?</h2>
+
+      <p>["These two months, AI search has been on fire. On 17 December, Perplexity launched 'Perplexity for Engineering', a coding agent that runs in a Mac app and a CLI, dispatches tasks to any machine, and keeps working after you close your laptop. Traders like us don't write code, but the signal is clear: AI search is moving from 'answering a question' to 'running the whole job'."]</p>
+
+      <p>["On 13 November, DeepSeek also opened up its App's web search, file input and link reading to developers through its API, and the API service I sell wired web search in on day one. Before, when a client asked 'is this model still in stock', I had to open the web page myself; now the API goes online, finds it, and cites the source. The stronger the tool, the lazier people get - that is what worries me most lately."]</p>
+
+      <p>["DeepSeek's own search engine went live in October, and Perplexity handles over a billion queries a month. The AI search market is big because it really is fast and convenient. But fast and accurate are two different things."]</p>
+
+      <h2>2. One live test: can AI really find suppliers for A-wen?</h2>
+
+      <p>["Last week I sat at my screen and asked AI search for 'textile raw material suppliers in Pakistan'. Within seconds it listed five companies, websites included. A-wen, watching over my shoulder, said 'at this speed, doing it by hand would take a whole day'. I opened each source link one by one: two URLs wouldn't load, one opened on a textile mill's 'About us' - but the product line read 'home bedding', not 'raw materials'."]</p>
+
+      <p>["In other words, the AI stitched mill names and URLs together into an answer that looked professional, but the companies in it don't even do that business. This kind of error isn't the AI being ignorant - it's the AI 'not knowing what it doesn't know', the old disease of generative models called hallucination. Ask in Chinese, ask in English, rephrase and ask again: it can answer three different things, all with full confidence."]</p>
+
+      <p>["I tried tariffs next. 'India import tariff on phone accessories 2026' got a detailed answer, HS codes included. But when I checked the Indian customs site, the rate it cited was last year's - it changed in April. An AI's training data has a cut-off date, and web search doesn't always reach the latest official notice. That is when an AI's 'detail' is the most dangerous thing about it."]</p>
+
+      <h2>3. Four things you can't leave to AI when sourcing</h2>
+
+      <p>["After twenty-odd years in trade, here is my summary: AI search can run the first sieve, but some things must be checked by hand. The first is price. What AI finds is usually a public price, an old price, even a retail price; the real ex-factory price, MOQ and tier pricing only come from sending enquiries, negotiating and seeing samples. AI can't do that for you."]</p>
+
+      <p>["The second is certification. AI will tell you 'this factory has ISO 9001, CE, RoHS' - but who issued the certificate, when it expires, and whether the factory name matches the certificate name are all things you must check on the certifier's own website. I have seen plenty of 'AI-recommended' suppliers whose certificates were expired, or belonged to another factory."]</p>
+
+      <p>["The third is tariffs and logistics. Duty rates, rules of origin and anti-dumping duties change every year, and AI's answer can be half a year stale. The safest route is the destination customs website, or your freight forwarder, for a tariff schedule in black and white. AI can organise it for you, but it can't take the risk for you."]</p>
+
+      <p>["And one more: is the factory still there? In an AI's database, many companies were thriving a decade ago and have since closed, changed trade, or been acquired. You send letters to the AI's list: if you're lucky, silence; if you're not, the recipient is a shell company that shares the name."]</p>
+
+      <h2>4. Zheng Ge's take: AI is an assistant, not the boss</h2>
+
+      <p>["People ask me: with so many errors, is AI search not worth using? I say no. Its value is taking you from zero to a direction in half an hour - before, you flipped through ten pages of Google and dozens of sites; now AI summarises, lists names and finds sources. That first step saves real time."]</p>
+
+      <p>["But a direction is a direction, and an order is an order. Price, certification, tariff, and whether the company still exists are four risks paid in real money - you can't hand them to a model that doesn't know what it doesn't know. My method: AI finds the list, I open every source link; every number AI gives, I trace to the original source before I count it; if there's no source, I treat it as never said."]</p>
+
+      <p>["In trade, the most expensive thing isn't time - it's one wrong order, one wrong quote, one wrong duty rate. AI can save you time, but it can't carry those risks for you. So: AI search for sourcing, accurate or not? - When it's right it's very right; when it's wrong it's very sure. Your own eyes have the last say - that sentence still holds today, in 2026."]</p>
+
+      </div>
+
+    </div>
+
+    <nav class="prev-next">
+      <a href="blog.html" class="pn-card pn-prev">
+        <span class="pn-label"><span class="cn">← 最新文章列表</span><span class="en">← All posts</span></span>
+        <span class="pn-title"><span class="cn">返回文章列表</span><span class="en">Back to all posts</span></span>
+      </a>
+      <a href="topics.html#ai" class="pn-card pn-next">
+        <span class="pn-label"><span class="cn">相關閱讀</span><span class="en">Related</span></span>
+        <span class="pn-title"><span class="cn">《AI 與算力：更多同類文章》</span><span class="en">AI &amp; compute: more like this</span></span>
+      </a>
+    </nav>
+
+    <div class="post-footer">
+      <p><span class="cn">發布於 2026年12月21日 | 鄭哥 Hany</span><span class="en">Published 2026-12-21 | Hany</span></p>
+      <div class="tags">
+        <span class="tag"><span class="cn">#AI搜尋</span><span class="en">#AISearch</span></span>
+        <span class="tag"><span class="cn">#外貿查貨</span><span class="en">#Sourcing</span></span>
+        <span class="tag"><span class="cn">#聯網搜尋</span><span class="en">#WebSearch</span></span>
+        <span class="tag"><span class="cn">#鄭哥點評</span><span class="en">#ZhengGeTake</span></span>
+      </div>
+    </div>
+
+    <div class="author-card">
+      <img src="hany-portrait.webp" alt="鄭哥 Hany">
+      <div>
+        <h4><span class="cn">關於作者</span><span class="en">About the Author</span></h4>
+        <p><span class="cn">鄭哥，90年代大學畢業，26年橫跨電子、家電、服裝、珠寶、教育、AI算力多個行業。做過中學教師、翻譯、外貿，現在搞七善門科技和星辰算力。口頭禪：「點解唔得？」</span><span class="en">Hany, university grad from the 90s, 26 years across electronics, appliances, fashion, jewelry, education, and AI compute. Former teacher, translator, trader. Now running Qishanmen Tech and Star Compute. Catchphrase: "Why not?"</span></p>
+      </div>
+    </div>
+
+    <div class="next-post">
+      <p><span class="cn">📖 推薦閱讀：</span><span class="en">📖 Read next:</span></p>
+      <p><a href="blog.html"><span class="cn">← 返回文章列表</span><span class="en">← Back to all posts</span></a></p>
+    </div>
+  </div>
+</article></div></main>
+
+<footer class="social-footer">
+
+    <div class="container">
+
+      <h3><span class="cn">鄭哥社群 / Follow on Social</span><span class="en">Follow Hany on Social</span></h3>
+
+      <div class="social-links">
+
+        <a href="xhs.html">📕 小紅書 Xiaohongshu</a>
+
+        <a href="youtube.html">📺 YouTube</a>
+
+        <a href="linkedin.html">💼 LinkedIn</a>
+
+        <a href="facebook.html">📘 Facebook</a>
+
+        <a href="instagram.html">📸 Instagram</a>
+
+        <a href="tiktok.html">🎵 TikTok</a>
+
+        <a href="twitter.html">🐦 Twitter / X</a>
+
+      </div>
+
+      <p class="copyright">© 2026 鄭哥 / Hany · 七善門科技 · 星辰算力 · 香港旺角</p>
+
+    </div>
+
+  </footer>
+
+
+
+
+
+  <script>
+
+    function toggleLang() {
+
+      document.body.classList.toggle('show-en');
+
+      const btn = document.getElementById('langBtn');
+
+      btn.textContent = document.body.classList.contains('show-en') ? '中' : 'EN';
+
+      localStorage.setItem('lang', document.body.classList.contains('show-en') ? 'en' : 'cn');
+
+    }
+
+
+
+    if (localStorage.getItem('lang') === 'en') {
+
+      document.body.classList.add('show-en');
+
+      const langBtn = document.getElementById('langBtn');
+
+      if (langBtn) langBtn.textContent = '中';
+
+    }
+
+  </script>
+
+
+
+<script>
+/* ===== 手機導航內聯手風琴（2026-10-08）=====
+   修復三件事：
+   1) 手機點一級項目（文章／點評／專題／搜尋／關於／連結）時，toggleNavPanel() 會開
+      .nav-panels，而 site.css 的 nav:has(.nav-panels.open) .nav-wrapper.open{display:none}
+      會連整個漢堡選單一齊隱藏 —— 二級連結就變成一個脫離選單、被 flex 壓到只剩
+      58px 闊的長面板（實測 320px／375px）。該規則已移除。
+   2) 16 頁（about / blog / contact / 6 個社交頁 / products / search / topics / xhs）
+      的漢堡按鈕 onclick="toggleMobileMenu()"，但呢個 function 從來冇定義過，
+      點一下直接 ReferenceError，選單完全開唔到。下面的 navInit() 會直接綁定
+      點擊事件（唔再靠 inline onclick），所以全部頁面都由同一段程式控制。
+   3) 鍵盤：Escape 同時收埋選單同手風琴，焦點交返漢堡按鈕。
+
+   注意：呢段註解唔可以出現 HTML 標籤寫法（例如 script 的開標籤），
+   否則 HTML parser 會提早結束呢個 inline script，後面全部程式都唔會執行。
+
+   手機（≤768px）：一級項目在選單內、按鈕正下方展開自己的二級連結，再點收埋。
+   桌面（≥769px）：完全保留原本 .nav-panels 面板機制，一行都唔改。 */
+function navIsMobile(){
+  return window.matchMedia && window.matchMedia('(max-width:768px)').matches;
+}
+function navWrapperEl(){ return document.getElementById('navWrapper'); }
+function navHamburgerEl(){ return document.querySelector('.hamburger'); }
+function navMenuOpen(){
+  var w=navWrapperEl();
+  return !!(w && (' '+w.className+' ').indexOf(' open ')>-1);
+}
+/* 由選單推導漢堡按鈕狀態：即使頁面自己的 inline onclick 中途干預，最後都一致。 */
+function navSyncMenu(){
+  var h=navHamburgerEl();
+  if(h && h.getAttribute('aria-expanded')!==null){
+    h.setAttribute('aria-expanded', navMenuOpen()?'true':'false');
+  }
+}
+/* 取得（首次會建立）某個一級項目對應的內聯手風琴容器。 */
+function navAccordionFor(btn){
+  var panel=btn.parentNode;
+  while(panel && !(panel.className||'').match(/(^|\s)nav-links(\s|$)/)) panel=panel.parentNode;
+  if(!panel) return null;
+  var id=btn.getAttribute('data-panel');
+  var acc=panel.querySelector('.nav-accordion[data-panel="'+id+'"]');
+  if(!acc){
+    var src=document.querySelector('.nav-panel[data-id="'+id+'"]');
+    if(!src) return null;
+    acc=document.createElement('div');
+    acc.className='nav-accordion';
+    acc.setAttribute('data-panel',id);
+    if(btn.nextSibling) panel.insertBefore(acc,btn.nextSibling);
+    else panel.appendChild(acc);
+    /* 面板裡的 .panel-title 會重複一級項目名稱，抽走。 */
+    var tmp=document.createElement('div');
+    tmp.innerHTML=src.innerHTML;
+    var titles=tmp.querySelectorAll('.panel-title');
+    for(var t=0;t<titles.length;t++) titles[t].parentNode.removeChild(titles[t]);
+    while(tmp.firstChild) acc.appendChild(tmp.firstChild);
+  }
+  return acc;
+}
+function navSetExpanded(btn,on){
+  btn.setAttribute('aria-expanded', on?'true':'false');
+  var acc=navAccordionFor(btn);
+  if(acc){ if(on) acc.classList.add('open'); else acc.classList.remove('open'); }
+}
+/* 手機：切換單一項目的內聯展開。 */
+function navToggleAccordion(btn){
+  var acc=navAccordionFor(btn);
+  if(!acc) return;
+  var on=!acc.classList.contains('open');
+  navSetExpanded(btn,on);
+  try{ acc.scrollIntoView({block:'nearest'}); }catch(e){}
+}
+function navCloseAll(){
+  var bs=document.querySelectorAll('.nav-links .nav-parent');
+  for(var i=0;i<bs.length;i++) navSetExpanded(bs[i],false);
+}
+function navCloseMenu(){
+  var w=navWrapperEl(), h=navHamburgerEl();
+  if(w) w.className=(' '+w.className+' ').replace(' open ',' ').replace(/\s+/g,' ').replace(/^ | $/g,'');
+  navSyncMenu();
+  navCloseAll();
+}
+function navOpenMenu(){
+  var w=navWrapperEl();
+  if(w && (' '+w.className+' ').indexOf(' open ')<0) w.className=(w.className+' open').replace(/\s+/g,' ').replace(/^ | $/g,'');
+  navSyncMenu();
+}
+/* 漢堡按鈕：由本程式獨佔。
+   用 capture 階段攔截，順序係 capture -> target，所以頁面自己那個
+   onclick="toggleMobileMenu()"（或者 inline onclick）永遠唔會執行，
+   亦唔會被重複 toggle 兩次。唔需要等 DOMContentLoaded，就算某頁面有語法
+   錯誤令後面整段 script 唔執行，只要呢段跑到就得。
+   （實情：facebook / instagram / linkedin / tiktok / twitter 五頁的主要
+   inline script 有一句 `function copyXhs(this){` 語法錯誤，令成段 script 由頭
+   到尾都唔執行 -> toggleMobileMenu 從未定義 -> 點漢堡按鈕完全冇反應。） */
+function navToggleMenu(){
+  if(navMenuOpen()) navCloseMenu(); else navOpenMenu();
+}
+function navBindMenu(){
+  if(document.__navMenuBound) return;
+  document.__navMenuBound=1;
+  document.addEventListener('click',function(e){
+    var h=e.target && e.target.closest ? e.target.closest('.hamburger') : null;
+    if(!h) return;
+    e.preventDefault();
+    if(e.stopPropagation) e.stopPropagation();
+    navToggleMenu();
+  },true);
+}
+/* 兜底：個別頁面自己仲會叫 toggleMobileMenu()（inline onclick、舊快取），
+   定義一個同名 function，令佢哋指向同一套邏輯而唔係 ReferenceError。 */
+function toggleMobileMenu(){ navToggleMenu(); }
+function navCloseMenuIfOpen(){
+  if(navMenuOpen()) navCloseMenu();
+}
+/* 轉桌面：徹底清理手機狀態。手風琴容器要拆走，唔可以只係靠 CSS 收埋 ——
+   桌面 .nav-links 係 flex row，多一個 100% 闊的 flex item 會撐散整個導航條。 */
+function navDropAccordions(){
+  var accs=document.querySelectorAll('.nav-accordion');
+  for(var i=0;i<accs.length;i++){
+    if(accs[i].parentNode) accs[i].parentNode.removeChild(accs[i]);
+  }
+}
+function navInit(){
+  navBindMenu();                        /* 唔加 media guard：桌面按鈕本身係隱藏 */
+  if(!navIsMobile()){ navDropAccordions(); return; }   /* 桌面：面板機制照舊，唔建手風琴 */
+  var bs=document.querySelectorAll('.nav-links .nav-parent');
+  for(var i=0;i<bs.length;i++) navAccordionFor(bs[i]);
+  /* 點任何真正的連結就跟住收起選單，唔會困住用戶。
+     注意一：手風琴容器裡的二級連結唔會被綁，否則一開手風琴就會連選單一齊消失。
+     注意二：一級項目係 button.nav-parent，佢哋唔可以被綁 ——
+     佢哋係 .nav-links 的直接子項，用 `.nav-links > *` 之類的寫法會連按鈕一齊中，
+     結果點「文章」即刻又被 navCloseMenu() 收埋（實測過，手風琴永遠開唔到）。 */
+  var links=document.querySelectorAll('.nav-links > a, .nav-links .lang-btn, .nav-links .lang-toggle, .nav-panels a');
+  for(var j=0;j<links.length;j++){
+    if(links[j].getAttribute('data-nav-close')) continue;
+    links[j].setAttribute('data-nav-close','1');
+    links[j].addEventListener('click',navCloseMenu);
+  }
+  if(!document.__navKeys){
+    document.__navKeys=1;
+    document.addEventListener('keydown',function(e){
+      if(e.key!=='Escape' && e.keyCode!==27) return;
+      if(!navMenuOpen()) return;
+      navCloseMenu();
+      var h=navHamburgerEl();
+      if(h && h.focus) h.focus();       /* 焦點唔會丟失 */
+    });
+  }
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',navInit);
+}else{
+  navInit();
+}
+window.addEventListener('resize',function(){
+  if(navIsMobile()){
+    var bs=document.querySelectorAll('.nav-links .nav-parent');
+    for(var i=0;i<bs.length;i++) navAccordionFor(bs[i]);
+  }else{
+    navCloseAll();
+    navDropAccordions();      /* 轉桌面時徹底清走，唔留低多餘的 flex item */
+    navCloseMenu();
+  }
+});
+
+</script>
+<script>
+function toggleNavPanel(btn){
+  if(navIsMobile()){ navToggleAccordion(btn); return; }
+  var box=document.getElementById('navPanels'); if(!box) return;
+  var id=btn.getAttribute('data-panel');
+  var open=box.getAttribute('data-open');
+  var parents=document.querySelectorAll('.nav-parent');
+  if(open===id){
+    box.classList.remove('open'); box.setAttribute('data-open','');
+    for(var i=0;i<parents.length;i++) parents[i].setAttribute('aria-expanded','false');
+    return;
+  }
+  var panels=box.querySelectorAll('.nav-panel');
+  for(var j=0;j<panels.length;j++){
+    panels[j].style.display=(panels[j].getAttribute('data-id')===id?'block':'none');
+  }
+  box.classList.add('open'); box.setAttribute('data-open',id);
+  for(var k=0;k<parents.length;k++){
+    parents[k].setAttribute('aria-expanded', parents[k]===btn?'true':'false');
+  }
+}
+</script>
+</body>
+
+</html>
