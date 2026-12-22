@@ -1,5 +1,15 @@
 [
   {
+    "t": "《512Gb晶圓跌三成，DDR5卻繼續衝高：明年內存點買先唔蝕？》 | 鄭哥 Hany",
+    "e": "512Gb NAND Falls 30%, DDR5 Keeps Rising: How to Buy Memory Without Losing Next Year",
+    "u": "https://www.glomarket.online/post-2026-11-21-storage-divergence.html",
+    "f": "post-2026-11-21-storage-divergence.html",
+    "d": "2026-11-21",
+    "s": "科技觀察 · 博客點評",
+    "x": "DRAM 由 AI 數據中心撐住繼續漲，NAND 就因消費電子疲弱掉頭向下。鄭哥拆解存儲芯片分叉、BOM 成本與明年備貨策略：邊樣要鎖貨，邊樣要等價。",
+    "b": "《512Gb晶圓跌三成，DDR5卻繼續衝高：明年內存點買先唔蝕？》 | 鄭哥 Hany\n  \n  \n  \n  \n\n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n\n  \n  \n  \n  \n  \n\n  \n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"BlogPosting\",\n    \"headline\": \"《512Gb晶圓跌三成，DDR5卻繼續衝高：明年內存點買先唔蝕？》\",\n    \"description\": \"DRAM 由 AI 數據中心撐住繼續漲，NAND 就因消費電子疲弱掉頭向下。鄭哥拆解存儲芯片分叉、BOM 成本與明年備貨策略：邊樣要鎖貨，邊樣要等價。\",\n    \"image\": \"https://www.glomarket.online/hany-storage-divergence-cover.webp\",\n    \"datePublished\": \"2026-11-21T09:00:00+08:00\",\n    \"dateModified\": \"2026-11-21T09:00:00+08:00\",\n    \"inLanguage\": \"zh-HK\",\n    \"author\": {\"@type\": \"Person\", \"name\": \"鄭哥 Hany\"},\n    \"publisher\": {\"@type\": \"Organization\", \"name\": \"鄭哥博客點評\"},\n    \"mainEntityOfPage\": \"https://www.glomarket.online/post-2026-11-21-storage-divergence.html\"\n  }\n  \n\n\n\n\n\n\n{\"prerender\":[{\"where\":{\"and\":[\n  {\"href_matches\":\"/*\"},\n  {\"not\":{\"href_matches\":\"/cdn-cgi/*\"}},\n  {\"not\":{\"selector_matches\":\"[target=_blank]\"}}\n]},\"eagerness\":\"moderate\"}]}\n\n\n\n\n:root {\n\n      --bg: #fafafa; --bg-elevated: #ffffff; --text: #1a1a1a; --text-secondary: #555555; --text-muted: #888888;\n\n      --accent: #c41e3a; --accent-light: rgba(196,30,58,0.08); --border: #e8e8e8; --border-light: #f0f0f0;\n\n      --radius: 12px; --radius-sm: 8px; --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.02);\n\n      --shadow-hover: 0 4px 16px rgba(0,0,0,0.06), 0 12px 40px rgba(0,0,0,0.04); --max-width: 720px;\n\n    }\nhtml { scroll-behavior:smooth; }\nbody {\n\n      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Se"
+  },
+  {
     "t": "《3000W 的晶片，散熱比算力更難：從海光「深算四號」到 AI 寫晶片內核》 | 鄭哥 Hany",
     "e": "3000W Chip: Cooling Is Harder Than Compute - From Hygon 'Deep Compute Four' to AI Writing Chip Kernels",
     "u": "https://www.glomarket.online/post-2026-12-21-chip-3000w.html",
