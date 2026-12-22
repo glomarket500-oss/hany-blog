@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>60W 充电器开始离开书桌：防护、能效和一根线的边界｜涵哥（Alan）</title>
+<meta name="description" content="12月21日充电头网关于Starlink Mini 2配套60W USB-C充电器的报道，把IP67、宽温和户外供电带到大功率充电器的讨论里。涵哥从防护、GaN、PD、UFCS、彩屏和能效标准谈选择边界。">
+<link rel="canonical" href="https://www.gulangma.com/notes/charger-ip67-60w-rugged/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="60W 充电器开始离开书桌：防护、能效和一根线的边界｜涵哥（Alan）">
+<meta property="og:description" content="12月21日充电头网关于Starlink Mini 2配套60W USB-C充电器的报道，把IP67、宽温和户外供电带到大功率充电器的讨论里。涵哥从防护、GaN、PD、UFCS、彩屏和能效标准谈选择边界。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/charger-ip67-60w-rugged-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/charger-ip67-60w-rugged/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero essay-charger">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">The 60W Charger Is Learning to Survive Outside the Desk</span><span class="t-cn">60W 充电器开始离开书桌：防护、能效和一根线的边界</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On December 21, ChargerLAB noted a 60W USB-C supply for Starlink Mini 2 with IP67 protection and a wide operating temperature range. I use that case to look at where high-power chargers are really going.</span><span class="t-cn">12 月 21 日，充电头网写到一款给 Starlink Mini 2 配套的 60W USB-C 充电器，亮点不是彩屏，而是 IP67 和宽温工作。我想借这个案例，聊聊大功率充电头真正要跨出去的边界。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-22 10:04:50</span><span class="t-cn">发布于 2026-12-22 10:04:50</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/charger-ip67-60w-rugged-cover.webp" alt="A white charger block with white braided cables and a few green leaves at upper left" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A white charger block with white braided cables plugged in, green leaves at the upper left corner</span><span class="t-cn">封面 · Cover · 2026-12-22 10:04:50 · 一只白色充电设备插着白色编织线，左上角有几片绿叶</span><span class="cover-time">封面 · Cover · 2026-12-22 10:04:50</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">12 月 21 日，充电头网刊出《光宝科技或为马斯克旗下星链代工 60W 快充充电器》。这不是一条普通的“又有一个 60W 充电头”消息：报道提到，SpaceX 旗下 Starlink Mini 2 面向海外市场推出新一代便携式卫星互联网终端，配套的 USB-C 充电器标称 60W，具备 IP67 防尘防水能力，工作温度范围为 -40℃ 至 60℃。Starlink 官方的 Mini 2 页面也写明，设备通过 USB-C 60W 充电，配有 71Wh 电池。</p>
+<p class="story-lede">我看到这里，第一反应不是“它能不能跑满 60W”，而是：当充电器要跟着卫星终端去户外，彩屏显示功率还重要吗？我的答案是，重要，但优先级已经变了。大功率充电头下一阶段大概率不会只在书桌上比谁的屏幕更亮，而会比谁能把高功率、协议握手、温度管理和防护做成一个能长期工作的系统。成立条件是户外终端继续把 USB-C 当成统一供电入口，反向信号是厂商仍然把防护等级只写在包装背面、却不愿公开完整的认证和工况。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>一款 60W 户外电源，改变了我看“高功率”的顺序</span></h2>
+<p class="dropcap">以前我看 60W 到 140W 充电器，顺序大概是先看单口功率，再看端口数量，最后看有没有屏。这个顺序适合书桌，却不完全适合户外。Starlink Mini 2 的官方页面给出的是一个很具体的使用场景：USB-C 60W 供电、IP67 防护、内置可拆卸电池，续航最长 4.5 小时。这里的充电器不是摆在电脑旁边给手机补电，而是要面对灰尘、雨水、温差和延长线。</p>
+<p>这让我重新理解了“60W”。它不是一个只代表速度的数字，而是设备在一条供电链上允许的上限。充电器、线、设备端和电源环境必须一起工作，任何一环掉链子，铭牌上的数字都只是理论值。大概率会出现更多为特定终端定制的 60W、100W 和 140W 适配器，它们不一定追求更多接口，却会把输入范围、温度、防水和线缆固定方式写得更清楚。成立条件是户外网络设备、显示器、投影设备和小型工作站继续采用 USB-C 供电；反向信号是这些终端重新退回专用圆口，或者配套电源继续把 USB-C 只当作营销接口。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-ip67-60w-rugged-scene1.webp" alt="一只白色圆柱形供电设备，端面有两个 USB-A 接口" loading="eager"><figcaption><span class="t-en">A small white power device with two USB-A ports on its end</span><span class="t-cn">一只白色圆柱形供电设备，端面有两个 USB-A 接口</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">02</span><span>GaN 的价值，不只是把充电头做小</span></h2>
+<p>氮化镓的讨论经常被压缩成一句“体积更小”。这句话没错，但不够完整。高频开关带来的体积优势，真正要转化成可靠产品，还要靠变压器、滤波、电容、绝缘距离、导热材料和结构固定一起配合。尤其是 60W 以上的产品，工程师不能只把壳子缩小，再把热量留在里面。</p>
+<p>我更愿意把 GaN 看成一种给设计团队增加余量的材料方案：同样的输出目标下，开关损耗和器件体积有机会下降，余下的空间可以拿去做散热、隔离、保护或更好的接口布局。但“用了 GaN”不等于一定凉，也不等于一定安全。没有具体型号、认证文件和实际工况，不能把材料名称直接翻译成产品结论。</p>
+<p>大概率会发生的变化，是 60W 到 140W 这段产品越来越多地采用合封 GaN、立体堆叠和更高集成度的方案。成立条件是芯片供应商继续把协议控制、功率开关和保护功能做进更少的器件，厂商又愿意把省下的体积投入散热和绝缘；反向信号是拆解报告持续看到大量堆叠，却看不到导热路径、爬电距离和保护器件的清晰说明。对我来说，后者比“第五代”这样的代际名称更有用。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>PD3.1、AVS 和 UFCS，必须回到真实设备</span></h2>
+<p>谈 60W 到 240W，不能只念协议缩写。USB PD 3.1 的 EPR 把功率范围推到 240W，核心路径是更高电压和 5A 线缆；AVS 则允许电源在一定范围内更细地调节电压。它们解决的是设备如何协商、怎样减少不必要的转换和发热。UFCS 解决的重点是跨品牌终端之间能否用更统一的方式握手。</p>
+<p>但协议不是万能通行证。Starlink Mini 2 需要的是 USB-C 60W 输入，充电器支持更高功率，并不意味着设备就会主动吃下 140W。反过来，充电器写着 PD3.1，也不能替代 EPR 线缆，更不能保证每台手机都触发自己的私有快充。</p>
+<p>我的判断是，未来的大功率头大概率会把 PD、PPS 和 UFCS 放在同一张兼容表里，但不会承诺“所有设备都满血”。成立条件是终端厂商保留公有协议入口，并把认证型号、线缆要求和功率分配写清楚；反向信号是商品页继续只写“全协议”，却不列 PDO、PPS 范围、UFCS 版本和多口分配。买之前我会问一句：这 60W 到底给谁？如果答案说不清，瓦数越大越容易变成心理安慰。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>彩屏有用，但它不能替代防护</span></h2>
+<p>我并不反对彩屏。此前 12 月 21 日前后，充电行业页面还出现了 140W、桌面多口和屏显产品的密集讨论。屏幕能把总功率、分口功率、电压、电流和温度放到用户眼前，尤其适合固定桌面。多口同时给笔记本、手机和平板补电时，屏幕确实比“设备好像变慢了”更容易让人判断发生了什么。</p>
+<p>不过，屏幕是观察窗口，不是保护本身。它能告诉我温度上升，却不能单独决定什么时候降功率；它能显示 60W，却不能证明线缆、插头和设备端的整个链路都通过了相应测试。户外场景下，IP67、绝缘结构、宽温、抗拉和接口密封的优先级，可能比一块漂亮的 TFT 更高。</p>
+<p>大概率会出现两条产品线：桌面充继续把彩屏和 App 做深，户外或随设备出货的电源适配器则把防护、宽温和固定线缆做实。成立条件是用户场景继续分化，桌面用户需要可视化，户外用户需要耐候性；反向信号是所有产品都用同一套彩屏模板，却没有针对环境的认证和结构差异。那样的彩屏只是壳上的灯，不是体验升级。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-ip67-60w-rugged-scene2.webp" alt="浅灰背景前，一根黑色编织线和一根白色线缆交叠，接头露出金属端子" loading="eager"><figcaption><span class="t-en">A black braided cable and a white cable crossed on a pale grey background, connector ends showing metal contacts</span><span class="t-cn">浅灰背景前，一根黑色编织线和一根白色线缆交叠，接头露出金属端子</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">05</span><span>能效和认证，会比“峰值瓦数”更早变成硬门槛</span></h2>
+<p>充电头网 12 月 21 日还写到航嘉推出三级能效识别标识，背景是 GB 20943-2025《交流-直流和交流-交流电源能效限定值及能效等级》将在 2027 年 2 月 1 日正式实施。报道提到，新标准把适用的外部电源额定输出功率上限从 250W 提到 500W，也把多路输出式外部电源、带 USB 充电功能的插线板和墙壁插座电源部分纳入范围。</p>
+<p>这件事和 60W 充电器有关，因为它改变了“效率只是厂商内部指标”的想法。充电器长期插着，空载功耗、轻载效率和满载发热都会变成用户的电费、温度和寿命。航嘉也特别说明，自主设计的三级标识不是国家官方能效标签，具体合规仍要看认证和检测文件。这个限定很重要：一个颜色标识只能帮助识别，不能替代证书。</p>
+<p>我判断，2027 年大功率充电头大概率会进入“证书可查、效率可比、工况要说清”的阶段。成立条件是能效标准按时间实施，平台和品牌把证书编号、适用型号与版本公开；反向信号是宣传页继续只放“240W、彩屏、GaN”，不放负载条件、能效依据和认证状态。到那时，消费者真正要比较的不是谁把数字印得更大，而是谁能把数字和文件对应起来。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我会怎样挑一只 60W 到 240W 的头</span></h2>
+<p>如果我只是给手机、平板和轻薄本日常补电，我不会因为 240W 就自动升级。60W 或 100W 只要协议清楚、线缆合适、接口够用，就能覆盖大部分移动办公。Starlink Mini 2 这个案例还提醒我：如果设备会去露营、工地、海边或长途车辆里，防护和温度范围要先于彩屏。</p>
+<p>如果是桌面固定使用，我会看三件事：第一，单口功率和多口分配是否写明；第二，屏幕显示的是总功率、分口功率还是估算值；第三，满载下有没有温度策略和认证依据。需要 140W 或 240W 时，我还会把 EPR 线缆一起算进去，不把“充电器支持”误当成“整条链路支持”。</p>
+<p>我的最后判断是：大功率充电头大概率不会消失，反而会从一个单品变成设备系统的一部分。它既可能是彩屏桌面中枢，也可能是户外终端的耐候电源。成立条件是 USB-C 继续扩展到更多终端，协议和认证信息保持可查；反向信号是高功率产品继续用虚假的万能兼容叙事遮住线材、温控和证书问题。</p>
+<p>我现在买充电器，先看它要服务什么设备，再看协议和线缆，接着看温控、防护和认证，最后才看彩屏是不是好看。瓦数当然重要，但它只是起点，不是结论。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
