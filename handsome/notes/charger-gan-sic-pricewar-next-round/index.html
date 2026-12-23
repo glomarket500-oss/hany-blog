@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>当碳化硅碰上氮化镓，充电器的价格战有了第二轮｜涵哥（Alan）</title>
+<meta name="description" content="12月22日充电头网统计六家芯片企业19款合封SiC快充芯片，碳化硅开始进入18W至140W快充。涵哥从合封SiC、氮化镓降本、能效新国标谈充电器价格与选择。">
+<link rel="canonical" href="https://www.gulangma.com/notes/charger-gan-sic-pricewar-next-round/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="当碳化硅碰上氮化镓，充电器的价格战有了第二轮｜涵哥（Alan）">
+<meta property="og:description" content="12月22日充电头网统计六家芯片企业19款合封SiC快充芯片，碳化硅开始进入18W至140W快充。涵哥从合封SiC、氮化镓降本、能效新国标谈充电器价格与选择。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/charger-gan-sic-pricewar-next-round-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/charger-gan-sic-pricewar-next-round/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero essay-charger">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">When Silicon Carbide Meets GaN, the Charger Price War Gets a Second Round</span><span class="t-cn">当碳化硅碰上氮化镓，充电器的价格战有了第二轮</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">On December 22, ChargerLAB noted that six chip companies had shipped integrated-package SiC chips covering 18W to 140W — the third semiconductor is moving down into fast chargers. I use this to look at what really drives charger pricing.</span><span class="t-cn">12 月 22 日，充电头网统计到六家芯片企业推出了 19 款可用于快充的合封 SiC 芯片，功率段从 18W 覆盖到 140W。我想借这个信号，聊聊充电器价格真正由什么决定。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-23 09:45:27</span><span class="t-cn">发布于 2026-12-23 09:45:27</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/charger-gan-sic-pricewar-next-round-cover.webp" alt="A compact matte black charger cube with one USB-C port beside a coiled black braided cable on cream linen" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">A compact matte black charger cube with one USB-C port beside a coiled cable on cream linen</span><span class="t-cn">封面 · Cover · 2026-12-23 09:45:27 · 一只黑色充电头与一根盘好的线放在米白布面上</span><span class="cover-time">封面 · Cover · 2026-12-23 09:45:27</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">12 月 22 日，充电头网刊出一份统计：目前已有晶丰明源、芯茂微、恒成微、智融科技、茂睿芯和硅动力 6 家芯片企业，推出了 19 款可用于 AC-DC 快充的合封 SiC 芯片，功率段覆盖 18W 到 140W。同一天，充电头网还写到芯茂微一款支持直驱碳化硅 MOSFET 的 PFC+LLC 二合一控制芯片 LP99624AXC，已向头部客户批量出货。</p>
+<p class="story-lede">我为什么要专门把这两条放在一起看？因为它们都发生在「充电器」这个品类，而不是汽车或工业电源。合封 SiC 把碳化硅功率器件和电源控制器塞进同一封装，本意是简化电路、减少外围元器件；当这件事开始被整理成一张快充芯片清单，说明碳化硅正在从「高功率专属」下探到 60W 到 140W 这个我们最熟悉的价格带。</p>
+<p class="dropcap">先说结论：碳化硅大概率不会很快取代氮化镓，但它大概率会改变快充的成本结构。成立条件是合封 SiC 的良率和封装成本能继续往下走，让 65W 到 100W 的方案算得过账；反向信号是半年后主流零售页面上仍然只有 GaN 字样，合封 SiC 只活在芯片公司的资料页里。</p>
+<h2 class="story-chapter"><span class="story-num">01</span><span>六家企业、19 款芯片，先把「合封 SiC」是什么讲清楚</span></h2>
+<p>合封 SiC，英文语境里常叫 integrated power stage 或 integrated GaN/SiC，思路很简单：以前一只充电器里，控制器一颗、驱动电路一段、功率管一颗，分立式摆好；合封之后，功率器件和控制器住进同一颗封装。外围元器件少了，PCB 布板面积小了，设计难度也下来了。</p>
+<p>这件事放在 2026 年的快充行业里看，有一个很具体的时间坐标。6 月 12 日，功率之心主办、充电头网和芯片网协办的 2026 世界碳化硅大会在深圳举办；充电头网在那前后已经累计拆解了 28 款应用碳化硅的快充充电器与电源适配器。换句话说，到 12 月这份「6 家 19 款」的清单出现时，合封 SiC 在快充里的位置已经从「展会概念」走到了「方案选型」——芯片厂出料，电源厂选料，整机厂按料报价。</p>
+<p>对我这种只看零售价的人来说，芯片清单的意义在于：它把「这只充电器贵在哪」从一个模糊的问题，变成了可以拆开的问题。功率密度、效率、温升、BOM 数量，每一项都能对应到芯片厂的具体型号。以前我只看到 149 元和 249 元的差价，现在我知道差价里可能躺着一颗合封芯片。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>氮化镓把价格打下来了，碳化硅想接的是「效率」这一棒</span></h2>
+<p>氮化镓这几年的故事大家都看熟了：开关频率高、损耗低，能把充电器做小。但氮化镓也有自己的天花板——它在 650V 以下的消费电子电压段已经够用，再往上是碳化硅的地盘。所以你会看到一个很有意思的分工：氮化镓负责「把 67W、100W 做小做便宜」，碳化硅负责「把 140W 以上做稳做省」。</p>
+<p>充电头网 12 月 22 日那篇芯茂微的报道里有一组数字：基于 LP99624AXC 打造的 300W 适配器方案，在 230V 输入条件下转换效率达到 95.2%，待机功耗低于 90mW。另一家芯片企业茂睿芯的 MK2799DAM，是把 750V、450mΩ 的 SiC 功率管直接合封进 65W 级控制器的例子，实验板在 230VAC 下峰值效率 94.2%；硅动力的 SP9477W 同样在 65W 适配器上做到 230Vac 下 94.6% 的转换效率。</p>
+<p>这些数字说明什么？说明碳化硅进快充，不是为了「更能扛瓦数」，而是为了在同等瓦数下把效率再做高一点、把散热做省一点。效率高意味着同样输出下废热少，废热少意味着散热片可以小一点、外壳温度可以低一点、长期可靠性可以好一点。对厂商来说，这直接对应 BOM 成本和售后成本。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-gan-sic-pricewar-next-round-scene1.webp" alt="一只哑光黑充电头立在浅米色布面上，背后有可折叠插脚" loading="eager"><figcaption><span class="t-en">A matte black charger cube standing on light beige fabric with folded prongs visible behind it</span><span class="t-cn">一只哑光黑充电头立在浅米色布面上，背后有可折叠插脚</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">03</span><span>效率为什么突然变成硬指标：2027 年 2 月的能效大限</span></h2>
+<p>如果只看芯片厂的动作，我可能会把这事理解成「又一次技术军备竞赛」。但把时间线拉长，你会发现 2026 年下半年行业集体往「效率」上靠，是因为一条明确的标准在落地。</p>
+<p>GB 20943-2025《交流-直流和交流-交流电源能效限定值及能效等级》将在 2027 年 2 月 1 日正式实施。相比旧标准，新标准把适用范围的额定输出功率上限从 250W 提到 500W，把直流输出电压上限从 36V 提到 60V，并且把多路输出外部电源、带 USB 充电功能的插线板和墙壁插座电源部分也纳入了管理。也就是说，过去只管「单口小电源」的标准，现在管到了多口充电器、桌面充和带 USB 的排插。</p>
+<p>这件事对充电器的影响很直接：效率不再是厂商自己说的「我们效率很高」，而是有等级、有门槛、有检测方法的国家标准。12 月 22 日前后，充电头网还报道了航嘉推出自己的三级能效识别标识——注意，这是企业自主设计的标识，不是国家官方能效标签，但它的出现本身就说明厂商已经开始把「能效」当成卖点来运营。</p>
+<p>我判断，2027 年 2 月之后，60W 到 240W 这个价格带大概率会出现一轮「按能效重新定价」：效率高的方案敢卖贵一点，效率低的方案要么降价清库存，要么退出渠道。成立条件是标准按实施日期执行、平台把能效等级写进商品参数；反向信号是到 2027 年上半年，线上页面仍然只标瓦数和协议，没人标能效等级。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>那消费者到底该看什么：把「贵有贵道理」拆开</span></h2>
+<p>我见过太多人买充电器只看两个数字：多少瓦、多少钱。这两个数字当然重要，但它们回答不了「为什么这只比那只贵一百块」。把 12 月 22 日这两条新闻放回购买决策里，我会多看三层。</p>
+<p>第一层看芯片方案。合封 SiC 芯片的意义在于它把控制器、驱动和功率管集成在一起，外围元器件少，理论上效率更高、温升更低。如果一只 100W 充电器明确写了采用合封 SiC 方案，而且敢公布效率测试条件，那它贵的部分大概率花在效率上。反过来，如果页面只写「氮化镓」三个字却不提具体方案，那只说明它用了 GaN，不代表它把 GaN 用好了。</p>
+<p>第二层看认证与工况。CCC 是强制的，但更有区分度的是能效等级和满载温升。以 12 月 22 日充电头网评测的一款 67W 三口氮化镓充电器为例，它在 220V 市电下以 20V 3.25A 恒功率输出跑了 24 小时，全程无波动；同场测试里它的空载功耗只有 0.086W 到 0.103W，满载一小时后表面温度在 65.7℃ 到 71.1℃ 之间。这些数字放在一起，比「峰值 67W」更能说明一只充电器的真实水平。</p>
+<p>第三层看协议与线材。大功率不等于快，协议握手不上，140W 的头上只能跑出 60W。买之前先确认自己的设备支持什么协议、配什么线材，比盯着充电器功率数字更有意义。</p>
+<figure class="story-figure"><img src="/assets-founder/charger-gan-sic-pricewar-next-round-scene2.webp" alt="浅灰布面上，一根黑色编织线和一根白色线缆交叠，接头露出金属端子" loading="eager"><figcaption><span class="t-en">A black braided cable and a white cable crossed on a pale grey cloth, connector ends showing metal contacts</span><span class="t-cn">浅灰布面上，一根黑色编织线和一根白色线缆交叠，接头露出金属端子</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">05</span><span>我押的三件事，以及它们什么时候算错</span></h2>
+<p>基于 12 月 22 日这组信号，我押三件事。</p>
+<p>第一，2027 年上半年，65W 到 100W 价位段大概率会出现更多明确标注「合封 SiC」的零售充电器。成立条件是芯片厂的价格继续下探、电源厂把方案成本压进主流价位；反向信号是芯片清单停在 19 款不再扩容，或者扩容的型号仍然只出现在工业电源而不是快充适配器。</p>
+<p>第二，充电器价格的解释变量会从「瓦数」转向「效率等级 + 方案」。成立条件是 GB 20943-2025 按期实施、平台把能效写进参数栏；反向信号是标准实施后线上销售页面仍然不标能效，消费者继续用瓦数比价。</p>
+<p>第三，氮化镓不会被碳化硅取代，两者会在不同功率段共存。成立条件是 GaN 在 650V 以下继续拥有成本和供应链优势，SiC 专注 140W 以上和高温高压场景；反向信号是 GaN 器件在 140W 以上市场大规模失守，或者 SiC 充电器在 65W 段打出与 GaN 相同的价格。</p>
+<p>我不确定的地方也写在这里：合封 SiC 目前最大的敌人是成本。芯片厂把功能做进去了，但如果封装和良率让单颗芯片价格居高不下，那它只会停在「高端型号」的展示柜里。这个判断的退路是：只要碳化硅衬底价格不快速下降，我就继续认为 GaN 是 2027 年主流快充的第一方案。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>回到我自己的购买清单</span></h2>
+<p>说了这么多行业判断，回到我自己。如果我现在要买一只 60W 到 140W 的充电头，我会按这个顺序看：先确认设备协议和线材，再看这只头的效率等级和满载温升数据，接着看它采用的功率器件方案是不是有公开测试，最后才看价格和颜色。</p>
+<p>我不打算为了「碳化硅」三个字多付钱，也不打算因为「氮化镓」三个字就放心。材料名词只是起点，真正决定体验的是效率、温控和协议匹配。12 月 22 日这组新闻给我的最大提醒是：充电器的技术竞争正在从「谁瓦数大」转向「谁把每一瓦电用得更省」，而这场转向的最终裁判，是 2027 年 2 月开始生效的能效标准和每一张真实的使用账单。</p>
+<p>在此之前，我会继续做那个在参数页里找效率数字、在拆解报告里找芯片型号的人。毕竟对消费者来说，最实在的「快充」，是这只头用三年之后，还记得自己当初为什么贵。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
