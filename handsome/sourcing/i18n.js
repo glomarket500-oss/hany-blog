@@ -377,6 +377,17 @@ var I18N = {
   },
 
   /* ---------- footer ---------- */
+  "ph_eyebrow": { en: "With Clients", zh: "客户合影" },
+  "ph_h2": { en: "With Clients", zh: "客户合影" },
+  "ph_lead": { en: "Moments with clients from around the world — business dinners, factory visits and time in Guangzhou.", zh: "与来自世界各地的客户在一起的时刻——商务晚宴、验厂、在广州的日常。" },
+  "ph1_h": { en: "Business Dinner with Clients", zh: "与客户的商务晚宴" },
+  "ph1_p": { en: "Meeting clients over dinner to discuss their sourcing plans.", zh: "和客户一起吃饭，聊他们的采购计划。" },
+  "ph2_h": { en: "Visiting Guangzhou with Clients", zh: "陪客户看广州" },
+  "ph2_p": { en: "Showing clients the culture of Guangzhou between factory visits.", zh: "验厂间隙带客户了解广州文化。" },
+  "ph3_h": { en: "Airport Pickup", zh: "机场接机" },
+  "ph3_p": { en: "Picking up clients for their China sourcing trip.", zh: "到机场接客户来中国看货。" },
+  "ph4_h": { en: "Factory Visit with Clients", zh: "带客户进厂" },
+  "ph4_p": { en: "Inspecting a factory together with the client.", zh: "陪客户一起验厂。" },
   "ft_role": { en: "China Sourcing Partner", zh: "中国采购伙伴", ru: "Партнёр по закупкам в Китае", ar: "شريك التوريد من الصين", es: "Socio de abastecimiento en China" },
   "ft_loc": { en: "Guangzhou · Serving International Buyers", zh: "广州 · 服务全球买家", ru: "Гуанчжоу · Работаем с покупателями по всему миру", ar: "قوانغتشو · نخدم المشترين حول العالم", es: "Guangzhou · Sirviendo a compradores de todo el mundo" }
 };
