@@ -41,13 +41,13 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.section{padding:56px 0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.section{padding:40px 0}
 .section.tint{background:var(--panel)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-head);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--primary-soft)}
 .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
 h1,h2,h3,h4{font-family:var(--font-head);margin:0;color:var(--text)}
-h2{font-size:clamp(30px,4vw,44px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+h2{font-size:clamp(26px,2.8vw,36px);line-height:1.2;letter-spacing:-.02em;font-weight:700}
 h3{font-size:20px;line-height:1.35;letter-spacing:-.01em;font-weight:700}
 p{margin:0}
 .lead{font-size:18px;color:var(--text-2);line-height:1.75}
@@ -113,7 +113,7 @@ p{margin:0}
 
 /* services */
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.product-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,0,0,1),box-shadow .3s,border-color .3s;box-shadow:var(--shadow)}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,0,0,1),box-shadow .3s,border-color .3s;box-shadow:var(--shadow)}
 .product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
 .product-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:0;transition:opacity .3s}
 .product-card:hover::before{opacity:1}
@@ -121,17 +121,17 @@ p{margin:0}
 .icon-box{width:56px;height:56px;border-radius:16px;background:var(--panel-2);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .icon-box svg{width:28px;height:28px}
 .card-index{font-family:var(--font-head);font-size:13px;font-weight:800;color:var(--text-3);letter-spacing:.06em}
-.product-card h3{margin-top:24px;font-size:22px}
+.product-card h3{margin-top:18px;font-size:18px}
 .product-card p{margin-top:10px;color:var(--text-2);font-size:15px}
 .tag-new{display:inline-block;margin-top:16px;background:rgba(232,163,61,.14);color:var(--accent-deep);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
 
 /* why us */
-.why-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}
+.why-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
 .why-intro{position:sticky;top:110px}
-.why-intro .big-quote{margin-top:24px;font-family:var(--font-head);font-size:24px;line-height:1.45;letter-spacing:-.01em;color:var(--primary);font-weight:700}
+.why-intro .big-quote{margin-top:18px;font-family:var(--font-head);font-size:19px;line-height:1.45;letter-spacing:-.01em;color:var(--primary);font-weight:700}
 .why-intro .big-quote .hl{color:var(--accent)}
 .why-list{display:grid;gap:2px;background:var(--line-strong);border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden}
-.why-item{background:#fff;padding:26px 28px;display:grid;grid-template-columns:48px 1fr;gap:20px;align-items:start;transition:background .25s}
+.why-item{background:#fff;padding:20px 22px;display:grid;grid-template-columns:48px 1fr;gap:20px;align-items:start;transition:background .25s}
 .why-item:hover{background:var(--panel)}
 .why-item .mini{width:44px;height:44px;border-radius:12px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:15px}
 .why-item h3{font-size:18px}
@@ -183,8 +183,8 @@ p{margin:0}
 @media (max-width:560px){.photo-grid{grid-template-columns:1fr}}
 
 /* about */
-.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.about-art{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-art{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .about-art h3{font-size:18px;margin-bottom:20px}
 .about-copy p{margin-top:18px;color:var(--text-2)}
 .about-copy p strong{color:var(--text)}
@@ -193,7 +193,7 @@ p{margin:0}
 .check-list svg{color:var(--accent);flex-shrink:0;margin-top:4px}
 .cat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .cat-chips span{background:var(--panel-2);border:1px solid var(--line-strong);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;color:var(--primary-soft)}
-.photo-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.photo-wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .photo-wall img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
 .photo-wall img:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
 .photo-caption{margin-top:12px;font-size:12.5px;color:var(--text-3);text-align:center}
@@ -285,9 +285,9 @@ html[dir="rtl"] .contact-lines .v{direction:ltr}
   .reveal{opacity:1;transform:none;transition:none}
 }
 
-.page-hero{padding:48px 0 8px}
-.page-hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:14px 0 0}
-.page-hero p{margin-top:14px;max-width:680px;color:var(--text-2);font-size:16px;line-height:1.75}
+.page-hero{padding:32px 0 4px}
+.page-hero h1{font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:14px 0 0}
+.page-hero p{margin-top:12px;max-width:640px;color:var(--text-2);font-size:15px;line-height:1.7}
 </style>
 <script src="i18n.js?v=20261225"></script>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -342,7 +342,6 @@ html[dir="rtl"] .contact-lines .v{direction:ltr}
           <div class="photo-caption" data-i18n="abt_photo_cap">Genuine client relationships: from factory inspections to business dinners, I am present throughout.</div>
         </div>
         <div class="about-copy reveal">
-          <span class="eyebrow" data-i18n="abt_eyebrow">About Me</span>
           <h2 style="margin-top:16px" data-i18n="abt_h2">Twenty Years of Sourcing in China.</h2>
           <p data-i18n="abt_p1">I am Vicky Yang, a graduate of Central South University. A chance encounter led me into foreign trade, where I have worked for twenty years. Over the years I have served clients from around the world and sourced a wide range of products on their behalf, including daily necessities, household appliances, furniture, hotel supplies, agricultural machinery, industrial equipment, chemical products, food and complete production lines.</p>
           <p data-i18n="abt_p2">These experiences have deepened my knowledge across multiple industries and exposed me to cultures and customs around the world. As an outgoing person with a genuine enthusiasm for this work, I am truly passionate about my profession.</p>
