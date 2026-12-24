@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Deliveries | Vicky Yang, China Sourcing Partner</title>
+<meta name="description" content="Photos and videos shared by customers after receiving their goods from China.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.1.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.1.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.1.1/chinese-simplified-400.css">
+<style>
+:root{
+  --primary:#0B3A6F;
+  --primary-deep:#072A52;
+  --accent:#E8A33D;
+  --accent-deep:#CE8522;
+  --bg:#FFFFFF;
+  --panel:#F5F7FA;
+  --text:#14243D;
+  --text-2:#4A5B74;
+  --text-3:#8896A9;
+  --line:rgba(11,58,111,.10);
+  --line-strong:rgba(11,58,111,.18);
+  --radius:18px;
+  --shadow:0 12px 36px rgba(11,58,111,.08);
+  --shadow-hover:0 20px 48px rgba(11,58,111,.16);
+  --font-head:'Plus Jakarta Sans','Noto Sans SC',sans-serif;
+  --font-body:'Inter','Noto Sans SC',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#14518F,var(--primary-deep));display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-head);font-weight:800;font-size:18px;letter-spacing:-.04em}
+.brand-name{font-family:var(--font-head);font-weight:800;font-size:17px;line-height:1.1}
+.brand-sub{display:block;font-size:10px;letter-spacing:.14em;color:var(--text-3);text-transform:uppercase;font-weight:600;white-space:nowrap;line-height:1.3}
+.header-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.lang-switch{display:flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;flex-wrap:nowrap;flex-shrink:0}
+.lang-switch button{border:0;background:transparent;color:var(--text-3);font-size:11px;font-weight:700;padding:6px 8px;min-height:34px;transition:all .2s;white-space:nowrap;line-height:1;letter-spacing:0}
+.lang-switch button.is-on{background:var(--primary);color:#fff}
+.back-link{font-size:14px;font-weight:600;color:var(--text-2);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.back-link:hover{color:var(--primary)}
+.hero-head{padding:56px 0 30px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-head);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#14518F}
+.kicker::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+h1{font-family:var(--font-head);font-size:clamp(30px,4.4vw,46px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:16px 0 0}
+.lead{margin:16px 0 0;max-width:680px;color:var(--text-2);font-size:16px;line-height:1.75}
+.listing{padding-bottom:72px}
+.gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,border-color .3s}
+.gcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
+.gmedia{display:grid;gap:2px;background:#eef2f7}
+.gmedia img,.gmedia video{width:100%;display:block;object-fit:cover;max-height:420px}
+.gmedia img{aspect-ratio:4/3}
+.gmedia video{background:#000}
+.gbody{padding:18px 20px 20px}
+.gmeta{font-family:var(--font-head);font-size:12px;font-weight:700;color:var(--text-2);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gmeta .date{color:var(--text-3);font-weight:600}
+.gtext{margin:9px 0 0;color:var(--text-2);font-size:14px;line-height:1.6;white-space:pre-wrap}
+.empty{color:var(--text-3);text-align:center;padding:48px 0;font-size:15px}
+.site-footer{background:#061f3d;color:rgba(255,255,255,.6);padding:32px 0;font-size:13px}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (max-width:1024px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.brand-sub{display:none}}
+@media (max-width:640px){.wrap{padding:0 18px}.gal-grid{grid-template-columns:1fr}.header-inner{gap:8px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">VY</span>
+      <span>
+        <span class="brand-name">VICKY YANG</span>
+        <span class="brand-sub" data-i18n="brand_sub">China Sourcing Partner</span>
+      </span>
+    </a>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="is-on" id="lang-en" aria-label="English">EN</button>
+        <button type="button" id="lang-zh" aria-label="中文">中文</button>
+      </div>
+      <a class="back-link" href="index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="back_home">Home</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero-head">
+    <span class="kicker" data-i18n="g_kicker">Customer Deliveries</span>
+    <h1 data-i18n="g_title">Customer Deliveries</h1>
+    <p class="lead" data-i18n="g_lead">Photos and videos shared by customers after receiving their goods. Only submissions where the customer has given permission are shown here.</p>
+  </section>
+  <section class="wrap listing">
+    <div class="gal-grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none" data-i18n="g_empty">No customer photos yet.</div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© <span id="year">2026</span> Vicky Yang · <span data-i18n="ft_role">China Sourcing Partner</span></div>
+    <div data-i18n="ft_loc">Guangzhou · Serving International Buyers</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var LANGS = ['en', 'zh'];
+  var lang = 'en';
+  var UI = {
+    brand_sub: { en: "China Sourcing Partner", zh: "中国采购伙伴" },
+    back_home: { en: "Home", zh: "首页" },
+    g_kicker: { en: "Customer Deliveries", zh: "客户实拍" },
+    g_title: { en: "Customer Deliveries", zh: "客户实拍" },
+    g_lead: { en: "Photos and videos shared by customers after receiving their goods. Only submissions where the customer has given permission are shown here.", zh: "客户收到货后分享的照片和视频。只有客户勾选同意公开展示的内容会出现在这里。" },
+    g_empty: { en: "No customer photos yet.", zh: "暂无客户实拍。" },
+    ft_role: { en: "China Sourcing Partner", zh: "中国采购伙伴" },
+    ft_loc: { en: "Guangzhou · Serving International Buyers", zh: "广州 · 服务全球买家" }
+  };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function t(k) { var d = UI[k]; return d ? (d[lang] || d.en || '') : ''; }
+
+  function render() {
+    var items = (window.VICKY_GALLERY || []).slice();
+    items.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+    var grid = document.getElementById('grid');
+    var empty = document.getElementById('empty');
+    if (!items.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+    grid.innerHTML = items.map(function (it) {
+      var files = (it.files || []).slice(0, 12);
+      var media = files.map(function (f) {
+        if (f.type === 'video') return '<video controls playsinline preload="metadata" src="' + esc(f.url) + '"></video>';
+        return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener"><img src="' + esc(f.url) + '" alt="' + esc((it.name || '') + ' delivery') + '" loading="lazy"></a>';
+      }).join('');
+      var who = [it.name, it.company, it.country].filter(Boolean).join(' · ');
+      return '<article class="gcard">' +
+        (media ? '<div class="gmedia">' + media + '</div>' : '') +
+        '<div class="gbody">' +
+        '<div class="gmeta"><span>' + esc(who) + '</span><span class="date">' + esc(it.date || '') + '</span></div>' +
+        (it.text ? '<p class="gtext">' + esc(it.text) + '</p>' : '') +
+        '</div></article>';
+    }).join('');
+  }
+
+  function applyLang(next) {
+    lang = next;
+    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : lang;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var d = UI[nodes[i].getAttribute('data-i18n')];
+      if (d) nodes[i].textContent = d[lang] || d.en;
+    }
+    for (var b = 0; b < LANGS.length; b++) {
+      var btn = document.getElementById('lang-' + LANGS[b]);
+      if (btn) btn.className = (lang === LANGS[b]) ? 'is-on' : '';
+    }
+    render();
+    try { localStorage.setItem('vy-lang', lang); } catch (e) {}
+  }
+
+  for (var c = 0; c < LANGS.length; c++) {
+    (function (code) {
+      var btn = document.getElementById('lang-' + code);
+      if (btn) btn.addEventListener('click', function () { applyLang(code); });
+    })(LANGS[c]);
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('vy-lang'); } catch (e) {}
+  lang = (saved === 'zh') ? 'zh' : 'en';
+
+  // 从 COS 加载 gallery 数据（用 script 标签避免跨域限制）
+  var s = document.createElement('script');
+  s.src = 'https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-data/gallery.js?t=' + Date.now();
+  s.onload = function () { applyLang(lang); };
+  s.onerror = function () { window.VICKY_GALLERY = []; applyLang(lang); };
+  document.head.appendChild(s);
+  applyLang(lang);
+
+  var year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
