@@ -18,6 +18,22 @@ var VICKY_CONTENT = {
       // 可选：如果该视频已根据内容生成文章，取消下面一行注释并填路径，
       // 视频卡片上就会出现「阅读相关文章」入口。
       // article: "articles/xxx.html"
+    },
+    {
+      id: "nEna-gi9-VA",
+      date: "2026-12-25",
+      title: { en: "Starting Import-Export in India, A to Z", zh: "印度进出口贸易，从 A 到 Z" },
+      desc: {
+        en: "A practical guide for international buyers: how to start an import-export business in India, from product selection to customs clearance, step by step.",
+        zh: "面向海外买家的实操指南：如何在印度起步一门进出口生意，从选品到清关，一步步拆解。"
+      },
+      video: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-videos/nEna-gi9-VA.mp4",
+      poster: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/nEna-gi9-VA-poster.jpg",
+      tags: {
+        en: ["Import-Export", "India Market", "Step-by-Step"],
+        zh: ["进出口贸易", "印度市场", "分步指南"]
+      },
+      article: "articles/import-export-india.html"
     }
   ],
   articles: [
@@ -31,6 +47,17 @@ var VICKY_CONTENT = {
         zh: "每个人都有自己的第一次。我的第一次生意，教会了我后来 20 年最重要的道理。"
       },
       tag: { en: "Experience", zh: "经验分享" }
+    },
+    {
+      slug: "import-export-india",
+      date: "2026-12-25",
+      href: "articles/import-export-india.html",
+      title: { en: "Starting Import-Export in India, A to Z", zh: "印度进出口贸易，从 A 到 Z" },
+      excerpt: {
+        en: "A practical guide for international buyers on how to start an import-export business, from product selection to customs clearance.",
+        zh: "面向海外买家的实操指南：从选品到清关，如何启动一项进出口贸易。"
+      },
+      tag: { en: "Guide", zh: "实操指南" }
     }
   ]
 };
