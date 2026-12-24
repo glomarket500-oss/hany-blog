@@ -2,7 +2,7 @@
 var I18N_ARTICLE = {
   "nav_home": { en: "Home", zh: "首页" },
   "nav_video": { en: "Video", zh: "视频" },
-  "nav_articles": { en: "Notes", zh: "笔记" },
+  "nav_articles": { en: "Articles", zh: "笔记" },
   "nav_about": { en: "About", zh: "关于" },
   "nav_contact": { en: "Contact", zh: "联系" },
   "page_title": {
