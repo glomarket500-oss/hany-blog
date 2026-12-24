@@ -166,6 +166,8 @@ var I18N = {
   },
 
   /* ---------- video ---------- */
+  "vid_play": { en: "Watch the Video", zh: "点击观看视频" },
+  "vid_all": { en: "View All Videos", zh: "查看全部视频" },
   "vid_eyebrow": { en: "In Practice", zh: "我的视频", ru: "Смотрите в работе", ar: "شاهدوني أعمل", es: "Véame en acción" },
   "vid_h2": { en: "How I Work", zh: "视频里，看我怎么干活", ru: "Посмотрите, как я работаю", ar: "شاهد كيف أعمل", es: "Vea cómo trabajo" },
   "vid_lead": {
@@ -188,6 +190,7 @@ var I18N = {
   "vid_tag3": { en: "On-Site Inspection", zh: "现场验货", ru: "Инспекция на месте", ar: "فحص في الموقع", es: "Inspección en sitio" },
 
   /* ---------- articles ---------- */
+  "art_all": { en: "View All Articles", zh: "查看全部文章" },
   "art_eyebrow": { en: "Insights", zh: "我的文章", ru: "Из моего рабочего стола", ar: "من مكتبي", es: "Desde mi escritorio" },
   "art_h2": { en: "Articles and Insights", zh: "写下来的经验，给想少走弯路的人", ru: "Опыт, записанный на бумаге", ar: "دروس مكتوبة", es: "Lecciones escritas" },
   "art_lead": {
