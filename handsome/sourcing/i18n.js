@@ -5,7 +5,7 @@ var I18N = {
   "brand_name": { en: "VICKY YANG", zh: "杨欣琪", ru: "ВИККИ ЯН", ar: "فيكي يانغ", es: "VICKY YANG" },
   "brand_sub": { en: "China Sourcing Partner", zh: "中国采购伙伴", ru: "Ваш партнёр по закупкам в Китае", ar: "شريككم في التوريد من الصين", es: "Su socio de abastecimiento en China" },
   "nav_services": { en: "Services", zh: "服务", ru: "Услуги", ar: "الخدمات", es: "Servicios" },
-  "nav_why": { en: "Why Me", zh: "为什么是我", ru: "Почему я", ar: "لماذا أنا", es: "Por qué yo" },
+  "nav_why": { en: "Why Vicky", zh: "为什么是我", ru: "Почему Викки", ar: "لماذا فيكي", es: "Por qué Vicky" },
   "nav_markets": { en: "Markets", zh: "采购情报", ru: "Рынки", ar: "الأسواق", es: "Mercados" },
   "nav_video": { en: "Video", zh: "我的视频", ru: "Видео", ar: "الفيديو", es: "Vídeo" },
   "nav_articles": { en: "Articles", zh: "我的文章", ru: "Статьи", ar: "المقالات", es: "Artículos" },
