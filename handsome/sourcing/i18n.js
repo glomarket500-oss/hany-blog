@@ -9,6 +9,7 @@ var I18N = {
   "nav_markets": { en: "Markets", zh: "采购情报", ru: "Рынки", ar: "الأسواق", es: "Mercados" },
   "nav_video": { en: "Video", zh: "我的视频", ru: "Видео", ar: "الفيديو", es: "Vídeo" },
   "nav_articles": { en: "Articles", zh: "我的文章", ru: "Статьи", ar: "المقالات", es: "Artículos" },
+  "nav_contact": { en: "Contact", zh: "联系", ru: "Контакты", ar: "اتصل بي", es: "Contacto" },
   "nav_about": { en: "About", zh: "关于我", ru: "Обо мне", ar: "نبذة عني", es: "Sobre mí" },
   "btn_quote": { en: "Get a Quote", zh: "立即询价", ru: "Запросить цену", ar: "اطلب عرض سعر", es: "Solicitar cotización" },
 
@@ -23,6 +24,7 @@ var I18N = {
     ar: "أنا فيكي يانغ. منذ عام 2003، أساعد المشترين الأجانب على التوريد من الصين — من مطابقة المنتجات والتحقق من المصانع إلى الفحص والتصدير. أنا على الأرض، فلا داعي للتخمين.",
     es: "Soy Vicky Yang. Desde 2003 ayudo a compradores extranjeros a abastecerse en China — desde la selección de productos y verificación de fábricas hasta inspección y exportación. Estoy en el terreno, para que usted no tenga que adivinar."
   },
+  "hero_watch": { en: "Watch My Video", zh: "看我的视频", ru: "Смотреть моё видео", ar: "شاهد الفيديو", es: "Ver mi vídeo" },
   "hero_what": { en: "What I Do", zh: "看看我能做什么", ru: "Что я делаю", ar: "ماذا أقدم", es: "Lo que hago" },
   "hero_whatsapp": { en: "Chat on WhatsApp", zh: "WhatsApp 咨询", ru: "Написать в WhatsApp", ar: "تواصل عبر واتساب", es: "Chatear por WhatsApp" },
   "stat_years": { en: "Years sourcing", zh: "年找货经验", ru: "лет в закупках", ar: "سنوات في التوريد", es: "Años de experiencia" },
