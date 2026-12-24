@@ -1,5 +1,10 @@
 /* Vicky Yang — article "My First Deal" 多语言字典（EN/中文/RU/AR/ES） */
 var I18N_ARTICLE = {
+  "nav_home": { en: "Home", zh: "首页" },
+  "nav_video": { en: "Video", zh: "视频" },
+  "nav_articles": { en: "Articles", zh: "文章" },
+  "nav_about": { en: "About", zh: "关于我" },
+  "nav_contact": { en: "Contact", zh: "联系" },
   "page_title": {
     en: "My First Order | Vicky Yang, China Sourcing Partner",
     zh: "我的第一次生意 | 杨碧霞 — 中国采购伙伴",
