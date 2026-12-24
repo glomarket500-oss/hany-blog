@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share with Vicky | Send a Requirement or Delivery Feedback</title>
+<meta name="description" content="Send your sourcing requirement or share the photos and videos of the goods you received. Upload directly, no size limit.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.1.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.1.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.1.1/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.1.1/chinese-simplified-400.css">
+<style>
+:root{
+  --primary:#0B3A6F;
+  --primary-deep:#072A52;
+  --primary-soft:#14518F;
+  --accent:#E8A33D;
+  --accent-deep:#CE8522;
+  --bg:#FFFFFF;
+  --panel:#F5F7FA;
+  --panel-2:#EDF2F8;
+  --text:#14243D;
+  --text-2:#4A5B74;
+  --text-3:#8896A9;
+  --line:rgba(11,58,111,.10);
+  --line-strong:rgba(11,58,111,.18);
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 12px 36px rgba(11,58,111,.08);
+  --font-head:'Plus Jakarta Sans','Noto Sans SC',sans-serif;
+  --font-body:'Inter','Noto Sans SC',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px;flex-wrap:nowrap;max-width:1200px;margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand-mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#14518F,var(--primary-deep));display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-head);font-weight:800;font-size:18px;letter-spacing:-.04em}
+.brand-name{font-family:var(--font-head);font-weight:800;font-size:17px;line-height:1.1}
+.brand-sub{display:block;font-size:10px;letter-spacing:.14em;color:var(--text-3);text-transform:uppercase;font-weight:600;white-space:nowrap;line-height:1.3}
+.header-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.lang-switch{display:flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;flex-wrap:nowrap;flex-shrink:0}
+.lang-switch button{border:0;background:transparent;color:var(--text-3);font-size:11px;font-weight:700;padding:6px 8px;min-height:34px;transition:all .2s;white-space:nowrap;line-height:1;letter-spacing:0}
+.lang-switch button.is-on{background:var(--primary);color:#fff}
+.back-link{font-size:14px;font-weight:600;color:var(--text-2);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.back-link:hover{color:var(--primary)}
+.hero-head{padding:48px 0 24px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-head);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#14518F}
+.kicker::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+h1{font-family:var(--font-head);font-size:clamp(28px,4.2vw,42px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:14px 0 0}
+.lead{margin:14px 0 0;max-width:640px;color:var(--text-2);font-size:16px;line-height:1.7}
+.tabs{display:flex;gap:10px;margin:26px 0 22px;flex-wrap:wrap}
+.tab{border:1px solid var(--line-strong);background:#fff;color:var(--text-2);font-family:var(--font-head);font-weight:700;font-size:14px;padding:11px 20px;border-radius:12px;transition:all .2s}
+.tab:hover{border-color:var(--primary);color:var(--primary)}
+.tab.is-on{background:var(--primary);border-color:var(--primary);color:#fff}
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:64px}
+.form.hidden{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label.field{display:block;margin-bottom:16px;font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--text)}
+label.field > span{display:block;margin-bottom:6px}
+label.field input[type=text], label.field input[type=email], label.field textarea{width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:11px 13px;font:inherit;font-family:var(--font-body);font-weight:400;font-size:15px;color:var(--text);background:#fff;transition:border-color .2s,box-shadow .2s}
+label.field input:focus, label.field textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(11,58,111,.1)}
+label.field textarea{resize:vertical;min-height:110px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.file-note{font-family:var(--font-body);font-weight:400;font-size:12.5px;color:var(--text-3);margin:2px 0 6px}
+input[type=file]{font-family:var(--font-body);font-size:13.5px;color:var(--text-2);max-width:100%}
+.filelist{margin-top:10px;display:grid;gap:8px}
+.fileitem{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--text-2)}
+.fileitem .fname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fileitem .fsize{color:var(--text-3);flex-shrink:0}
+.progress{height:6px;background:var(--panel-2);border-radius:99px;overflow:hidden;margin-top:14px}
+.progress > i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.consent{display:flex;align-items:flex-start;gap:10px;margin:6px 0 18px;font-family:var(--font-body);font-weight:400;font-size:14px;color:var(--text-2);line-height:1.55}
+.consent input{margin-top:4px;flex-shrink:0}
+.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:12px;padding:13px 22px;min-height:48px;font-family:var(--font-head);font-weight:700;font-size:14px;white-space:nowrap;transition:background .2s,transform .2s}
+.btn-primary{background:var(--accent);color:#231803}
+.btn-primary:hover{background:var(--accent-deep)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.status{font-size:13.5px;color:var(--text-2);min-height:20px}
+.status.ok{color:#1d7a46}
+.status.err{color:#b3261e}
+.site-footer{background:#061f3d;color:rgba(255,255,255,.6);padding:32px 0;font-size:13px}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-width:1200px}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .row2{grid-template-columns:1fr;gap:0}
+  .form{padding:20px}
+  .header-inner{gap:8px;padding:0 18px}
+  .brand-sub{display:none}
+  .lang-switch button{padding:5px 6px;font-size:10px;min-height:30px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">VY</span>
+      <span>
+        <span class="brand-name">VICKY YANG</span>
+        <span class="brand-sub" data-i18n="brand_sub">China Sourcing Partner</span>
+      </span>
+    </a>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="is-on" id="lang-en" aria-label="English">EN</button>
+        <button type="button" id="lang-zh" aria-label="中文">中文</button>
+      </div>
+      <a class="back-link" href="index.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="back_home">Home</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero-head">
+    <span class="kicker" data-i18n="u_kicker">Share with Vicky</span>
+    <h1 data-i18n="u_title">Send a Requirement or Share Delivery Feedback</h1>
+    <p class="lead" data-i18n="u_lead">Use this page to send your sourcing requirement or to share photos and videos of the goods you have received. Files are uploaded directly, with no size limit.</p>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab is-on" id="tab-inquiry" data-i18n="tab_inquiry">Send a Requirement</button>
+    <button type="button" class="tab" id="tab-delivery" data-i18n="tab_delivery">Delivery Feedback</button>
+  </div>
+
+  <!-- 需求提交 -->
+  <form class="form" id="formInquiry" novalidate>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" data-i18n-ignore>
+    <div class="row2">
+      <label class="field"><span data-i18n="f_name">Name *</span><input type="text" name="name" required></label>
+      <label class="field"><span data-i18n="f_company">Company</span><input type="text" name="company"></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span data-i18n="f_country">Country</span><input type="text" name="country"></label>
+      <label class="field"><span data-i18n="f_contact">Email or WhatsApp *</span><input type="text" name="contact" required></label>
+    </div>
+    <label class="field"><span data-i18n="f_product">Product required *</span><input type="text" name="product" required></label>
+    <div class="row2">
+      <label class="field"><span data-i18n="f_qty">Quantity</span><input type="text" name="qty"></label>
+      <label class="field"><span data-i18n="f_target">Target price</span><input type="text" name="target"></label>
+    </div>
+    <label class="field"><span data-i18n="f_notes">Details *</span><textarea name="notes" rows="5" required></textarea></label>
+    <label class="field">
+      <span data-i18n="f_files">Photos / videos (optional)</span>
+      <div class="file-note" data-i18n="note_direct">Files are uploaded directly to our storage. No size limit.</div>
+      <input type="file" name="files" id="inqFiles" multiple accept="image/*,video/*">
+    </label>
+    <div class="filelist" id="inqFileList"></div>
+    <div class="progress" id="inqProgress"><i></i></div>
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" id="inqBtn" data-i18n="btn_send">Submit</button>
+      <div class="status" id="inqStatus"></div>
+    </div>
+  </form>
+
+  <!-- 收货回传 -->
+  <form class="form hidden" id="formDelivery" novalidate>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row2">
+      <label class="field"><span data-i18n="f_name">Name *</span><input type="text" name="name" required></label>
+      <label class="field"><span data-i18n="f_company">Company</span><input type="text" name="company"></label>
+    </div>
+    <div class="row2">
+      <label class="field"><span data-i18n="f_country">Country</span><input type="text" name="country"></label>
+      <label class="field"><span data-i18n="f_contact_opt">Email or WhatsApp</span><input type="text" name="contact"></label>
+    </div>
+    <label class="field"><span data-i18n="f_order">Order reference (optional)</span><input type="text" name="order"></label>
+    <label class="field"><span data-i18n="f_feedback">Your feedback *</span><textarea name="notes" rows="5" required></textarea></label>
+    <label class="field">
+      <span data-i18n="f_files_del">Photos / videos of the goods received</span>
+      <div class="file-note" data-i18n="note_direct">Files are uploaded directly to our storage. No size limit.</div>
+      <input type="file" name="files" id="delFiles" multiple accept="image/*,video/*">
+    </label>
+    <div class="filelist" id="delFileList"></div>
+    <div class="progress" id="delProgress"><i></i></div>
+    <label class="consent"><input type="checkbox" name="consent" id="delConsent"><span data-i18n="f_consent">I agree that this feedback and its photos/videos may be shown publicly on the Customer Deliveries page.</span></label>
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" id="delBtn" data-i18n="btn_send">Submit</button>
+      <div class="status" id="delStatus"></div>
+    </div>
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© <span id="year">2026</span> Vicky Yang · <span data-i18n="ft_role">China Sourcing Partner</span></div>
+    <div data-i18n="ft_loc">Guangzhou · Serving International Buyers</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var LANGS = ['en', 'zh'];
+  var lang = 'en';
+  var UI = {
+    brand_sub: { en: "China Sourcing Partner", zh: "中国采购伙伴" },
+    back_home: { en: "Home", zh: "首页" },
+    u_kicker: { en: "Share with Vicky", zh: "与 Vicky 分享" },
+    u_title: { en: "Send a Requirement or Share Delivery Feedback", zh: "提交需求 / 回传收货" },
+    u_lead: { en: "Use this page to send your sourcing requirement or to share photos and videos of the goods you have received. Files are uploaded directly, with no size limit.", zh: "在这里提交你的采购需求，或分享你收到货的照片和视频。文件直接上传，不限大小。" },
+    tab_inquiry: { en: "Send a Requirement", zh: "提交需求" },
+    tab_delivery: { en: "Delivery Feedback", zh: "回传收货" },
+    f_name: { en: "Name *", zh: "姓名 *" },
+    f_company: { en: "Company", zh: "公司" },
+    f_country: { en: "Country", zh: "国家" },
+    f_contact: { en: "Email or WhatsApp *", zh: "邮箱或 WhatsApp *" },
+    f_contact_opt: { en: "Email or WhatsApp", zh: "邮箱或 WhatsApp" },
+    f_product: { en: "Product required *", zh: "需要找的产品 *" },
+    f_qty: { en: "Quantity", zh: "数量" },
+    f_target: { en: "Target price", zh: "目标价" },
+    f_notes: { en: "Details *", zh: "需求说明 *" },
+    f_order: { en: "Order reference (optional)", zh: "订单号（可选）" },
+    f_feedback: { en: "Your feedback *", zh: "收货反馈 *" },
+    f_files: { en: "Photos / videos (optional)", zh: "照片 / 视频（可选）" },
+    f_files_del: { en: "Photos / videos of the goods received", zh: "收货照片 / 视频" },
+    f_consent: { en: "I agree that this feedback and its photos/videos may be shown publicly on the Customer Deliveries page.", zh: "我同意这段反馈及照片/视频可以公开展示在「客户实拍」页面。" },
+    note_direct: { en: "Files are uploaded directly to our storage. No size limit.", zh: "文件直接上传到我们的存储，不限大小。" },
+    btn_send: { en: "Submit", zh: "提交" },
+    uploading: { en: "Uploading {i}/{n}: {name} …", zh: "正在上传 {i}/{n}：{name} …" },
+    sending: { en: "Submitting …", zh: "正在提交 …" },
+    success_inquiry: { en: "Thank you. Your requirement has been received.", zh: "已收到，谢谢！我们会尽快联系你。" },
+    success_delivery: { en: "Thank you. Your feedback has been received.", zh: "已收到，谢谢！" },
+    error_msg: { en: "Submission failed. Please try again.", zh: "提交失败，请重试。" },
+    need_files: { en: "Please choose at least one photo or video.", zh: "请至少选择一张照片或一个视频。" },
+    ft_role: { en: "China Sourcing Partner", zh: "中国采购伙伴" },
+    ft_loc: { en: "Guangzhou · Serving International Buyers", zh: "广州 · 服务全球买家" }
+  };
+
+  function t(k) { var d = UI[k]; if (!d) return ''; return d[lang] || d.en || ''; }
+  function fmt(s, map) { return String(s).replace(/\{(\w+)\}/g, function (m, k2) { return map[k2] != null ? map[k2] : m; }); }
+  function $id(id) { return document.getElementById(id); }
+
+  function applyLang(next) {
+    lang = next;
+    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : lang;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var d = UI[nodes[i].getAttribute('data-i18n')];
+      if (d) nodes[i].textContent = d[lang] || d.en;
+    }
+    for (var b = 0; b < LANGS.length; b++) {
+      var btn = $id('lang-' + LANGS[b]);
+      if (btn) btn.className = (lang === LANGS[b]) ? 'is-on' : '';
+    }
+    try { localStorage.setItem('vy-lang', lang); } catch (e) {}
+  }
+
+  function fileSize(n) {
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + ' MB';
+    return (n / 1024 / 1024 / 1024).toFixed(2) + ' GB';
+  }
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function renderFileList(listEl, files) {
+    listEl.innerHTML = Array.prototype.map.call(files, function (f) {
+      return '<div class="fileitem"><span class="fname">' + escapeHtml(f.name) + '</span><span class="fsize">' + fileSize(f.size) + '</span></div>';
+    }).join('');
+  }
+  function signUpload(file) {
+    return fetch('/api/cos-sign', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: file.name, type: file.type, size: file.size })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('sign failed ' + r.status);
+      return r.json();
+    });
+  }
+  function putFile(sig, file, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open('PUT', sig.url);
+      xhr.upload.onprogress = function (e) { if (e.lengthComputable) onProgress(e.loaded / e.total); };
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) resolve({ url: sig.publicUrl, name: file.name, type: file.type, size: file.size });
+        else reject(new Error('upload failed ' + xhr.status));
+      };
+      xhr.onerror = function () { reject(new Error('upload error')); };
+      xhr.send(file);
+    });
+  }
+  function uploadAll(files, statusEl, progressEl) {
+    var bar = progressEl ? progressEl.firstElementChild : null;
+    var results = [];
+    var i = 0;
+    function next() {
+      if (i >= files.length) return Promise.resolve(results);
+      var file = files[i];
+      statusEl.className = 'status';
+      statusEl.textContent = fmt(t('uploading'), { i: i + 1, n: files.length, name: file.name });
+      return signUpload(file).then(function (sig) {
+        return putFile(sig, file, function (p) {
+          if (bar) bar.style.width = Math.round(((i + p) / files.length) * 100) + '%';
+        }).then(function (item) { results.push(item); i++; return next(); });
+      });
+    }
+    return next();
+  }
+
+  function wireForm(form, kind, opts) {
+    var btn = opts.btn, statusEl = opts.status, progressEl = opts.progress, listEl = opts.fileList, fileInput = opts.fileInput, consentEl = opts.consent;
+    var fileListEl = listEl;
+    if (fileInput) fileInput.addEventListener('change', function () { renderFileList(fileListEl, fileInput.files); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var name = (fd.get('name') || '').toString().trim();
+      var website = (fd.get('website') || '').toString();
+      if (website) return; // honeypot
+      var notes = (fd.get('notes') || '').toString().trim();
+      var contact = (fd.get('contact') || '').toString().trim();
+      var product = (fd.get('product') || '').toString().trim();
+      if (!name || !notes) { statusEl.className = 'status err'; statusEl.textContent = t('error_msg'); return; }
+      if (kind === 'inquiry' && (!contact || !product)) { statusEl.className = 'status err'; statusEl.textContent = t('error_msg'); return; }
+      var files = fileInput && fileInput.files ? fileInput.files : [];
+      if (kind === 'delivery' && files.length === 0) {
+        statusEl.className = 'status err'; statusEl.textContent = t('need_files'); return;
+      }
+      btn.disabled = true;
+      statusEl.className = 'status'; statusEl.textContent = t('sending');
+      if (progressEl) progressEl.firstElementChild.style.width = '0%';
+      uploadAll(files, statusEl, progressEl).then(function (uploaded) {
+        statusEl.textContent = t('sending');
+        var payload = {
+          kind: kind,
+          name: name,
+          company: (fd.get('company') || '').toString(),
+          country: (fd.get('country') || '').toString(),
+          contact: contact,
+          product: product,
+          qty: (fd.get('qty') || '').toString(),
+          target: (fd.get('target') || '').toString(),
+          order: (fd.get('order') || '').toString(),
+          notes: notes,
+          consent: !!(consentEl && consentEl.checked),
+          files: uploaded
+        };
+        return fetch('/api/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (r) { if (!r.ok) throw new Error('submit failed ' + r.status); return r.json(); });
+      }).then(function () {
+        statusEl.className = 'status ok';
+        statusEl.textContent = kind === 'inquiry' ? t('success_inquiry') : t('success_delivery');
+        form.reset();
+        if (fileInput) renderFileList(fileListEl, []);
+        if (progressEl) progressEl.firstElementChild.style.width = '0%';
+        btn.disabled = false;
+      }).catch(function (err) {
+        statusEl.className = 'status err';
+        statusEl.textContent = t('error_msg');
+        btn.disabled = false;
+      });
+    });
+  }
+
+  wireForm($id('formInquiry'), 'inquiry', {
+    btn: $id('inqBtn'), status: $id('inqStatus'), progress: $id('inqProgress'),
+    fileList: $id('inqFileList'), fileInput: $id('inqFiles'), consent: null
+  });
+  wireForm($id('formDelivery'), 'delivery', {
+    btn: $id('delBtn'), status: $id('delStatus'), progress: $id('delProgress'),
+    fileList: $id('delFileList'), fileInput: $id('delFiles'), consent: $id('delConsent')
+  });
+
+  // tabs
+  var tabInq = $id('tab-inquiry'), tabDel = $id('tab-delivery');
+  var fInq = $id('formInquiry'), fDel = $id('formDelivery');
+  tabInq.addEventListener('click', function () {
+    tabInq.classList.add('is-on'); tabDel.classList.remove('is-on');
+    fInq.classList.remove('hidden'); fDel.classList.add('hidden');
+  });
+  tabDel.addEventListener('click', function () {
+    tabDel.classList.add('is-on'); tabInq.classList.remove('is-on');
+    fDel.classList.remove('hidden'); fInq.classList.add('hidden');
+  });
+
+  for (var c = 0; c < LANGS.length; c++) {
+    (function (code) {
+      var btn = $id('lang-' + code);
+      if (btn) btn.addEventListener('click', function () { applyLang(code); });
+    })(LANGS[c]);
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('vy-lang'); } catch (e) {}
+  applyLang(saved === 'zh' ? 'zh' : 'en');
+
+  var year = $id('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
