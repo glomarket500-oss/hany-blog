@@ -2,7 +2,7 @@
 /* 英文为默认母语；AR 需 RTL；JS 按 data-i18n key 切换 */
 var I18N = {
   /* ---------- header ---------- */
-  "brand_name": { en: "VICKY YANG", zh: "杨欣琪", ru: "ВИККИ ЯН", ar: "فيكي يانغ", es: "VICKY YANG" },
+  "brand_name": { en: "VICKY YANG", zh: "杨碧霞", ru: "ВИККИ ЯН", ar: "فيكي يانغ", es: "VICKY YANG" },
   "brand_sub": { en: "China Sourcing Partner", zh: "中国采购伙伴", ru: "Ваш партнёр по закупкам в Китае", ar: "شريككم في التوريد من الصين", es: "Su socio de abastecimiento en China" },
   "nav_services": { en: "Services", zh: "服务", ru: "Услуги", ar: "الخدمات", es: "Servicios" },
   "nav_why": { en: "Why Vicky", zh: "为什么是我", ru: "Почему Викки", ar: "لماذا فيكي", es: "Por qué Vicky" },
@@ -19,7 +19,7 @@ var I18N = {
   "hero_h1_b": { en: "Partner in China.", zh: "替你找到。", ru: "в Китае.", ar: "في الصين.", es: "en China." },
   "hero_lead": {
     en: "I am Vicky Yang. Since 2003, I have assisted international buyers with sourcing in China, from product identification and factory verification to quality inspection and export. Based in China, I provide on-site support so that you do not have to rely on assumptions.",
-    zh: "我是杨欣琪（Vicky），2003 年起在中国替海外买家找货。从选品、验厂、验货到出口，我帮你在本地把每一分钱花在刀刃上。",
+    zh: "我是杨碧霞（Vicky），2003 年起在中国替海外买家找货。从选品、验厂、验货到出口，我帮你在本地把每一分钱花在刀刃上。",
     ru: "Я Викки Ян. С 2003 года помогаю зарубежным покупателям закупать товары в Китае — от подбора продукции и проверки заводов до инспекции и экспорта. Я на месте, чтобы вам не приходилось гадать.",
     ar: "أنا فيكي يانغ. منذ عام 2003، أساعد المشترين الأجانب على التوريد من الصين — من مطابقة المنتجات والتحقق من المصانع إلى الفحص والتصدير. أنا على الأرض، فلا داعي للتخمين.",
     es: "Soy Vicky Yang. Desde 2003 ayudo a compradores extranjeros a abastecerse en China — desde la selección de productos y verificación de fábricas hasta inspección y exportación. Estoy en el terreno, para que usted no tenga que adivinar."
@@ -239,7 +239,7 @@ var I18N = {
   "abt_h2": { en: "Twenty Years of Sourcing in China.", zh: "20 年，只做一件事：帮你在中国找品", ru: "20 лет. Одна работа: закупки в Китае.", ar: "20 عامًا. مهمة واحدة: التوريد في الصين.", es: "20 años. Un oficio: abastecer en China." },
   "abt_p1": {
     en: "I am Vicky Yang, a graduate of Central South University. A chance encounter led me into foreign trade, where I have worked for twenty years. Over the years I have served clients from around the world and sourced a wide range of products on their behalf, including daily necessities, household appliances, furniture, hotel supplies, agricultural machinery, industrial equipment, chemical products, food and complete production lines.",
-    zh: "我叫杨欣琪（Vicky Yang），毕业于中南大学。一次机缘巧合让我接触到了外贸，从此在这行深耕了 20 年。这些年我遇上了世界各地的客户，他们委托我找的产品各式各样——从日用品、家用电器，到各种家具家居、酒店用品；从各种农用机、农用品，到各种机械设备、化工产品；还有各类食品，以及完整的各种工厂生产线。",
+    zh: "我叫杨碧霞（Vicky Yang），毕业于中南大学。一次机缘巧合让我接触到了外贸，从此在这行深耕了 20 年。这些年我遇上了世界各地的客户，他们委托我找的产品各式各样——从日用品、家用电器，到各种家具家居、酒店用品；从各种农用机、农用品，到各种机械设备、化工产品；还有各类食品，以及完整的各种工厂生产线。",
     ru: "Я Викки Ян, выпускница Центрального южного университета. Случай привёл меня во внешнюю торговлю, и вот уже 20 лет я в этой сфере. Клиенты со всего мира доверяли мне закупки по всем категориям — товары повседневного спроса, бытовая техника, мебель, гостиничные принадлежности, сельхозтехника, промышленное оборудование, химия, продукты питания и целые производственные линии.",
     ar: "أنا فيكي يانغ، خريجة جامعة جنوب وسط الصين. قادني الصدفة إلى التجارة الخارجية، وها أنا أعمل فيها منذ 20 عامًا. وثق بي عملاء من جميع أنحاء العالم في التوريد عبر كل الفئات — السلع اليومية والأجهزة المنزلية والأثاث ومستلزمات الفنادق والآلات الزراعية والمعدات الصناعية والكيماويات والأغذية وخطوط الإنتاج الكاملة.",
     es: "Soy Vicky Yang, graduada de la Universidad Central del Sur. El azar me llevó al comercio exterior y llevo 20 años inmersa en él. Clientes de todo el mundo me han confiado abastecimiento en todas las categorías — bienes de consumo, electrodomésticos, muebles, suministros hoteleros, maquinaria agrícola, equipo industrial, químicos, alimentos y líneas de producción completas."
