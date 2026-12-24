@@ -2,14 +2,14 @@
 var I18N_ARTICLE = {
   "page_title": {
     en: "My First Order | Vicky Yang, China Sourcing Partner",
-    zh: "我的第一次生意 | 杨欣琪 — 中国采购伙伴",
+    zh: "我的第一次生意 | 杨碧霞 — 中国采购伙伴",
     ru: "Моя первая сделка | Викки Ян — партнёр по закупкам в Китае",
     ar: "صفقتي الأولى | فيكي يانغ — شريك التوريد من الصين",
     es: "Mi primer negocio | Vicky Yang — socio de abastecimiento en China"
   },
   "page_desc": {
     en: "Vicky Yang's first sourcing order in China: the lesson that shaped more than twenty years of assisting international buyers to source products in China.",
-    zh: "杨欣琪的第一笔中国采购订单——教会她后来二十年如何替海外买家在中国找货。",
+    zh: "杨碧霞的第一笔中国采购订单——教会她后来二十年如何替海外买家在中国找货。",
     ru: "Первая сделка Викки Ян в закупках в Китае — урок, который сформировал её 20 лет помощи зарубежным покупателям.",
     ar: "صفقة فيكي يانغ الأولى في التوريد من الصين — الدرس الذي صاغ عشرين عامًا من مساعدة المشترين الأجانب.",
     es: "El primer negocio de Vicky Yang en abastecimiento en China — la lección que moldeó sus 20 años ayudando a compradores extranjeros."
@@ -18,7 +18,7 @@ var I18N_ARTICLE = {
   "back": { en: "All Articles", zh: "返回文章", ru: "Все статьи", ar: "كل المقالات", es: "Todos los artículos" },
   "kicker": { en: "Experience", zh: "经验分享", ru: "Опыт", ar: "خبرة", es: "Experiencia" },
   "title": { en: "My First Order", zh: "我的第一次生意", ru: "Моя первая сделка", ar: "صفقتي الأولى", es: "Mi primer negocio" },
-  "author": { en: "Vicky Yang", zh: "杨欣琪（Vicky Yang）", ru: "Викки Ян", ar: "فيكي يانغ", es: "Vicky Yang" },
+  "author": { en: "Vicky Yang", zh: "杨碧霞（Vicky Yang）", ru: "Викки Ян", ar: "فيكي يانغ", es: "Vicky Yang" },
   "read": { en: "5-minute read", zh: "约 5 分钟读完", ru: "5 мин чтения", ar: "قراءة 5 دقائق", es: "5 min de lectura" },
   "p1": {
     en: "In 2003, I received my first sourcing order. The client required one small item, and the order was modest. I still remember the feeling: an unfamiliar requirement had been placed in my hands, and I had to locate that item in China. If I failed to find it, the order would be lost; if I found it and managed it poorly, the order would equally be lost.",
@@ -104,7 +104,7 @@ var I18N_ARTICLE = {
     ar: "هذه هي طريقتي في العمل. منذ أكثر من عشرين عامًا أفعل شيئًا واحدًا: في الصين، أجد البضاعة لكم، وأفحصها لكم، وأشحنها إليكم.",
     es: "Así es como trabajo. Durante más de veinte años he hecho una sola cosa: en China, encontrarle la mercancía, verificársela y enviársela."
   },
-  "sign": { en: "— Vicky Yang", zh: "—— 杨欣琪（Vicky Yang）", ru: "— Викки Ян", ar: "— فيكي يانغ", es: "— Vicky Yang" },
+  "sign": { en: "— Vicky Yang", zh: "—— 杨碧霞（Vicky Yang）", ru: "— Викки Ян", ar: "— فيكي يانغ", es: "— Vicky Yang" },
   "cta_h": {
     en: "State Your Requirements, and I Will Source the Product for You.",
     zh: "说说你要找什么，我来帮你找",
