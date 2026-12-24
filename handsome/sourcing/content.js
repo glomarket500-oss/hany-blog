@@ -58,6 +58,17 @@ var VICKY_CONTENT = {
         zh: "面向海外买家的实操指南：从选品到清关，如何启动一项进出口贸易。"
       },
       tag: { en: "Guide", zh: "实操指南" }
+    },
+    {
+      slug: "factory-visit-inspection",
+      date: "2026-12-25",
+      href: "articles/factory-visit-inspection.html",
+      title: { en: "The Inspection Trip: A German Buyer's 'Factory' Turned Out to Be a Trading Company", zh: "验厂那一趟：陪德国客人看「工厂」，我摸清了那家贸易公司的底" },
+      excerpt: {
+        en: "Vicky accompanied German buyer Mr. Hale to verify a supplier before Chinese New Year — only to discover the 'factory' was a trading company outsourcing to a small workshop. Pre-shipment inspection failed; they found a real factory.",
+        zh: "2026 年 12 月，Vicky 陪德国客户 Mr. Hale 验厂，发现「工厂」其实是贸易公司外包，验货失败后重新找厂，赶在春节前装柜。一个代采购的真实故事。"
+      },
+      tag: { en: "Experience", zh: "经验分享" }
     }
   ]
 };
