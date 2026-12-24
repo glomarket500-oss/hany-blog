@@ -51,6 +51,7 @@ h3{font-size:20px;line-height:1.35;letter-spacing:-.01em;font-weight:700}
 p{margin:0}
 .lead{font-size:18px;color:var(--text-2);line-height:1.75}
 .muted{color:var(--text-2)}
+.section-more{margin-top:36px;text-align:center}
 .section-head{margin-bottom:48px;max-width:720px}
 .section-head p{margin-top:16px;color:var(--text-2);font-size:16px}
 
@@ -136,6 +137,22 @@ p{margin:0}
 .why-item p{margin-top:6px;color:var(--text-2);font-size:15px}
 
 #services,#why,#markets,#about{display:none}
+
+.video-thumb{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden;border-radius:var(--radius)}
+.video-thumb img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;transition:transform .45s cubic-bezier(.2,0,0,1),opacity .3s;opacity:.92}
+.video-thumb:hover img{transform:scale(1.03);opacity:1}
+.video-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(232,163,61,.95);color:#231803;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.3);transition:transform .25s,background .25s}
+.video-play svg{margin-left:2px}
+.video-thumb:hover .video-play{transform:translate(-50%,-50%) scale(1.08);background:var(--accent-deep)}
+.video-thumb-label{position:absolute;left:14px;bottom:14px;background:rgba(7,42,82,.82);color:#fff;font-family:var(--font-head);font-weight:700;font-size:12px;letter-spacing:.04em;padding:7px 12px;border-radius:8px;backdrop-filter:blur(6px)}
+.video-modal{position:fixed;inset:0;z-index:200;background:rgba(4,16,32,.86);display:none;align-items:center;justify-content:center;padding:24px}
+.video-modal.open{display:flex}
+.video-modal-box{position:relative;width:min(1080px,100%);max-height:90vh}
+.video-modal-box video{width:100%;max-height:84vh;display:block;border-radius:14px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.video-modal-close{position:absolute;top:-44px;right:0;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.video-modal-close:hover{background:rgba(255,255,255,.28)}
+@media (max-width:640px){.video-play{width:54px;height:54px}.video-thumb-label{left:10px;bottom:10px;font-size:11px;padding:5px 9px}.video-modal-close{top:-42px}}
+
 /* video */
 .video-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 .video-frame{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#000}
@@ -439,10 +456,11 @@ html[dir="rtl"] .contact-lines .v{direction:ltr}
       </div>
       <div class="video-layout">
         <div class="video-frame reveal">
-          <video controls preload="metadata" poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/video-poster.jpg">
-            <source src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-videos/5OXGBUPWGmM.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
+          <button type="button" class="video-thumb" id="openVideo" data-video="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-videos/5OXGBUPWGmM.mp4" data-poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/video-poster.jpg" aria-label="Play video">
+            <img src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/video-poster.jpg" alt="Vicky Yang sourcing video" loading="lazy">
+            <span class="video-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-label" data-i18n="vid_play">Watch the Video</span>
+          </button>
         </div>
         <div class="video-copy reveal">
           <h3 data-i18n="vid_h3">Genuine Sourcing, Recorded</h3>
@@ -454,6 +472,7 @@ html[dir="rtl"] .contact-lines .v{direction:ltr}
           </div>
         </div>
       </div>
+      <div class="section-more reveal"><a class="btn btn-navy" href="videos.html" data-i18n="vid_all">View All Videos</a></div>
     </div>
   </section>
 
@@ -485,6 +504,7 @@ html[dir="rtl"] .contact-lines .v{direction:ltr}
           <a class="article-link" href="#" data-i18n="art_cs">Coming Soon <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
+      <div class="section-more reveal"><a class="btn btn-navy" href="articles.html" data-i18n="art_all">View All Articles</a></div>
     </div>
   </section>
 
@@ -542,6 +562,15 @@ html[dir="rtl"] .contact-lines .v{direction:ltr}
     </div>
   </section>
 </main>
+
+<!-- 视频弹窗 -->
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video">
+  <div class="video-modal-box">
+    <button type="button" class="video-modal-close" id="videoClose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <video id="modalVideo" controls playsinline preload="metadata"></video>
+  </div>
+</div>
+
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -629,6 +658,30 @@ html[dir="rtl"] .contact-lines .v{direction:ltr}
   } else {
     for (var q = 0; q < revealEls.length; q++) { revealEls[q].classList.add('in'); }
     for (var w = 0; w < counters.length; w++) { counters[w].textContent = counters[w].getAttribute('data-count') + (counters[w].getAttribute('data-suffix') || ''); }
+  }
+
+
+  // 视频弹窗
+  var modal = document.getElementById('videoModal');
+  var mv = document.getElementById('modalVideo');
+  var openBtn = document.getElementById('openVideo');
+  function closeVideo() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (mv) { mv.pause(); mv.removeAttribute('src'); mv.load(); }
+  }
+  if (openBtn && modal && mv) {
+    openBtn.addEventListener('click', function () {
+      mv.src = openBtn.getAttribute('data-video');
+      mv.poster = openBtn.getAttribute('data-poster') || '';
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      mv.play().catch(function () {});
+    });
+    document.getElementById('videoClose').addEventListener('click', closeVideo);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeVideo(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeVideo(); });
   }
 
   var year = document.getElementById('year');
