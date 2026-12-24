@@ -67,8 +67,8 @@ p{margin:0}
 .nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent);transition:width .25s}
 .nav a:hover::after{width:100%}
 .header-actions{display:flex;align-items:center;gap:14px}
-.lang-switch{display:flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden}
-.lang-switch button{border:0;background:transparent;color:var(--text-3);font-size:12px;font-weight:700;padding:7px 11px;min-height:36px;transition:all .2s}
+.lang-switch{display:flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.lang-switch button{border:0;background:transparent;color:var(--text-3);font-size:12px;font-weight:700;padding:7px 9px;min-height:36px;transition:all .2s}
 .lang-switch button.is-on{background:var(--primary);color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:var(--radius-sm);padding:13px 22px;min-height:48px;font-family:var(--font-head);font-weight:700;font-size:14px;letter-spacing:.01em;transition:transform .2s,box-shadow .25s,background .2s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
@@ -170,6 +170,28 @@ p{margin:0}
 .photo-caption{margin-top:12px;font-size:12.5px;color:var(--text-3);text-align:center}
 @media (max-width:640px){.photo-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* markets（全球采购情报） */
+.market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.market-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:22px;transition:transform .3s,box-shadow .3s,border-color .3s;box-shadow:var(--shadow)}
+.market-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
+.market-flag{font-size:28px;line-height:1}
+.market-card h3{font-size:16px;margin-top:12px}
+.market-lang{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-deep)}
+.market-card p{margin-top:10px;font-size:13px;color:var(--text-2);line-height:1.55}
+.mkt-note{margin-top:32px;padding:14px 18px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm);font-size:13.5px;color:var(--text-2);text-align:center}
+@media (max-width:900px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.market-grid{grid-template-columns:1fr}}
+
+/* RTL（阿拉伯语） */
+html[dir="rtl"] body{direction:rtl;text-align:right}
+html[dir="rtl"] .nav a::after{left:auto;right:0}
+html[dir="rtl"] .product-card::before{left:auto;right:0}
+html[dir="rtl"] .step::after{right:auto;left:-11px}
+html[dir="rtl"] .eyebrow{flex-direction:row-reverse}
+html[dir="rtl"] .check-list li{flex-direction:row-reverse}
+html[dir="rtl"] .why-item{grid-template-columns:1fr 48px;direction:rtl}
+html[dir="rtl"] .contact-lines .v{direction:ltr}
+
 /* contact */
 .contact{background:var(--panel-2)}
 .contact-card{background:var(--primary-deep);border-radius:24px;padding:clamp(32px,5vw,64px);color:#fff;position:relative;overflow:hidden}
@@ -227,6 +249,7 @@ p{margin:0}
   .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
+<script src="i18n.js"></script>
 </head>
 <body>
 
@@ -235,23 +258,27 @@ p{margin:0}
     <a class="brand" href="#top" aria-label="Vicky Yang home">
       <span class="brand-mark">VY</span>
       <span>
-        <span class="brand-name" data-zh="杨欣琪">VICKY YANG</span>
-        <span class="brand-sub" data-zh="中国采购伙伴">China Sourcing Partner</span>
+        <span class="brand-name" data-i18n="brand_name">VICKY YANG</span>
+        <span class="brand-sub" data-i18n="ft_role">China Sourcing Partner</span>
       </span>
     </a>
     <nav class="nav" id="nav">
-      <a href="#services" data-zh="服务">Services</a>
-      <a href="#why" data-zh="为什么是我">Why Me</a>
-      <a href="#video" data-zh="我的视频">Video</a>
-      <a href="#articles" data-zh="我的文章">Articles</a>
-      <a href="#about" data-zh="关于我">About</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#why" data-i18n="nav_why">Why Me</a>
+      <a href="#markets" data-i18n="nav_markets">Markets</a>
+      <a href="#video" data-i18n="nav_video">Video</a>
+      <a href="#articles" data-i18n="nav_articles">Articles</a>
+      <a href="#about" data-i18n="nav_about">About</a>
     </nav>
     <div class="header-actions">
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="is-on" id="lang-en" aria-label="English">EN</button>
-        <button type="button" id="lang-zh" aria-label="Chinese">中文</button>
+        <button type="button" id="lang-zh" aria-label="中文">中文</button>
+        <button type="button" id="lang-ru" aria-label="Русский">RU</button>
+        <button type="button" id="lang-ar" aria-label="العربية">AR</button>
+        <button type="button" id="lang-es" aria-label="Español">ES</button>
       </div>
-      <a class="btn btn-primary" href="https://wa.me/8613798018188" target="_blank" rel="noopener"><span data-zh="立即询价">Get a Quote</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-primary" href="https://wa.me/8613798018188" target="_blank" rel="noopener"><span data-i18n="btn_quote">Get a Quote</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -263,24 +290,24 @@ p{margin:0}
   <section class="hero">
     <div class="wrap hero-inner">
       <div>
-        <span class="eyebrow" data-zh="广州 · 服务全球买家">Guangzhou · Serving Buyers Worldwide</span>
-        <h1><span data-zh="我在中国，">Your Sourcing</span><br><span class="hi" data-zh="替你找到。">Partner in China.</span></h1>
-        <p class="hero-lead" data-zh="我是杨欣琪（Vicky），2003 年起在中国替海外买家找货。从选品、验厂、验货到出口，我帮你在本地把每一分钱花在刀刃上。">I'm Vicky Yang. Since 2003, I've been helping overseas buyers source in China — from product matching and factory verification to inspection and export. I'm on the ground, so you don't have to guess.</p>
+        <span class="eyebrow" data-i18n="hero_eyebrow">Guangzhou · Serving Buyers Worldwide</span>
+        <h1><span data-i18n="hero_h1_a">Your Sourcing</span><br><span class="hi" data-i18n="hero_h1_b">Partner in China.</span></h1>
+        <p class="hero-lead" data-i18n="hero_lead">I'm Vicky Yang. Since 2003, I've been helping overseas buyers source in China — from product matching and factory verification to inspection and export. I'm on the ground, so you don't have to guess.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#services"><span data-zh="看看我能做什么">What I Do</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="https://wa.me/8613798018188" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.51 3.83 1.47 5.5L2 22l4.79-1.63a9.8 9.8 0 0 0 5.25 1.5h.01c5.44 0 9.85-4.4 9.85-9.84C21.9 6.4 17.48 2 12.04 2Zm5.78 13.9c-.24.68-1.4 1.31-1.94 1.36-.52.05-1 .24-3.37-.7-2.84-1.12-4.63-4.02-4.77-4.2-.14-.18-1.14-1.52-1.14-2.9 0-1.37.72-2.05.97-2.33.25-.28.55-.35.73-.35.18 0 .36 0 .52.01.17.01.39-.06.61.47.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.61-.07.17-.18.71-.83.9-1.11.19-.28.38-.23.64-.14.26.1 1.64.77 1.92.91.28.14.47.21.54.33.07.11.07.66-.17 1.34Z"/></svg><span data-zh="WhatsApp 咨询">Chat on WhatsApp</span></a>
+          <a class="btn btn-primary" href="#services"><span data-i18n="svc_eyebrow">What I Do</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="https://wa.me/8613798018188" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.51 3.83 1.47 5.5L2 22l4.79-1.63a9.8 9.8 0 0 0 5.25 1.5h.01c5.44 0 9.85-4.4 9.85-9.84C21.9 6.4 17.48 2 12.04 2Zm5.78 13.9c-.24.68-1.4 1.31-1.94 1.36-.52.05-1 .24-3.37-.7-2.84-1.12-4.63-4.02-4.77-4.2-.14-.18-1.14-1.52-1.14-2.9 0-1.37.72-2.05.97-2.33.25-.28.55-.35.73-.35.18 0 .36 0 .52.01.17.01.39-.06.61.47.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.61-.07.17-.18.71-.83.9-1.11.19-.28.38-.23.64-.14.26.1 1.64.77 1.92.91.28.14.47.21.54.33.07.11.07.66-.17 1.34Z"/></svg><span data-i18n="ct_whatsapp">Chat on WhatsApp</span></a>
         </div>
         <div class="hero-stats">
-          <div><div class="num" data-count="20" data-suffix="+">20+</div><div class="lbl" data-zh="年找货经验">Years sourcing</div></div>
-          <div><div class="num" data-count="2003">2003</div><div class="lbl" data-zh="服务始于">Serving since</div></div>
-          <div><div class="num" data-count="30" data-suffix="+">30+</div><div class="lbl" data-zh="服务国家">Countries served</div></div>
-          <div><div class="num"><em>1</em>-Stop</div><div class="lbl" data-zh="一站式找货">One-stop sourcing</div></div>
+          <div><div class="num" data-count="20" data-suffix="+">20+</div><div class="lbl" data-i18n="stat_years">Years sourcing</div></div>
+          <div><div class="num" data-count="2003">2003</div><div class="lbl" data-i18n="stat_since">Serving since</div></div>
+          <div><div class="num" data-count="30" data-suffix="+">30+</div><div class="lbl" data-i18n="stat_countries">Countries served</div></div>
+          <div><div class="num"><em>1</em>-Stop</div><div class="lbl" data-i18n="stat_onestop">One-stop sourcing</div></div>
         </div>
       </div>
       <div class="hero-art">
-        <div class="hero-chip chip-1"><b>01</b><span data-zh="本地找货">On the Ground</span></div>
-        <div class="hero-chip chip-2"><b>02</b><span data-zh="严格验货">Quality Checked</span></div>
-        <div class="hero-chip chip-3"><b>03</b><span data-zh="全球交付">Worldwide Delivery</span></div>
+        <div class="hero-chip chip-1"><b>01</b><span data-i18n="chip_ground">On the Ground</span></div>
+        <div class="hero-chip chip-2"><b>02</b><span data-i18n="chip_quality">Quality Checked</span></div>
+        <div class="hero-chip chip-3"><b>03</b><span data-i18n="chip_delivery">Worldwide Delivery</span></div>
         <svg class="globe" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop stop-color="#E8A33D" stop-opacity=".32"/><stop offset="1" stop-color="#E8A33D" stop-opacity="0"/></radialGradient>
@@ -322,40 +349,40 @@ p{margin:0}
   <section class="section" id="services">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow" data-zh="我的服务">What I Do</span>
-        <h2 data-zh="你在中国的采购伙伴，不只是中间商">Your Sourcing Partner. Not Just a Middleman.</h2>
-        <p data-zh="客户提供需求，我在中国本地找货、验厂、验货、出口。每一步都有人盯着，每一步都透明。">You send the requirement; I do the legwork in China. Sourcing, factory verification, inspection and export — every step handled, every step transparent.</p>
+        <span class="eyebrow" data-i18n="svc_eyebrow">What I Do</span>
+        <h2 data-i18n="svc_h2">Your Sourcing Partner. Not Just a Middleman.</h2>
+        <p data-i18n="svc_lead">You send the requirement; I do the legwork in China. Sourcing, factory verification, inspection and export — every step handled, every step transparent.</p>
       </div>
       <div class="grid-2">
         <article class="product-card reveal">
           <div class="product-top"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg></div><span class="card-index">01</span></div>
-          <h3 data-zh="找货与选品">Product Sourcing</h3>
-          <p data-zh="你给我产品、规格或目标价，我在中国帮你匹配靠谱工厂。20 年积累的供应商网络，比临时搜索快得多。">Give me a product, spec or target price. I match it against a supplier network built over 20 years — faster than searching from scratch.</p>
+          <h3 data-i18n="svc1_h">Product Sourcing</h3>
+          <p data-i18n="svc1_p">Give me a product, spec or target price. I match it against a supplier network built over 20 years — faster than searching from scratch.</p>
         </article>
         <article class="product-card reveal">
           <div class="product-top"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4Z"/></svg></div><span class="card-index">02</span></div>
-          <h3 data-zh="验厂与背调">Factory Verification</h3>
-          <p data-zh="工厂是不是真的？资质、产能、管理是否过关？我去现场看，给你真实反馈，不靠照片。">Is the factory real? Are credentials, capacity and management sound? I visit on-site and give you honest feedback — not just photos.</p>
+          <h3 data-i18n="svc2_h">Factory Verification</h3>
+          <p data-i18n="svc2_p">Is the factory real? Are credentials, capacity and management sound? I visit on-site and give you honest feedback — not just photos.</p>
         </article>
         <article class="product-card reveal">
           <div class="product-top"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></div><span class="card-index">03</span></div>
-          <h3 data-zh="打样与验货">Sample &amp; Inspection</h3>
-          <p data-zh="样品确认、生产跟进、出货前检验。规格、包装、数量逐项核对，把问题拦在发货之前。">Sample approval, production follow-up, pre-shipment inspection. Specs, packaging and quantity checked item by item — problems stopped before they ship.</p>
+          <h3 data-i18n="svc3_h">Sample &amp; Inspection</h3>
+          <p data-i18n="svc3_p">Sample approval, production follow-up, pre-shipment inspection. Specs, packaging and quantity checked item by item — problems stopped before they ship.</p>
         </article>
         <article class="product-card reveal">
           <div class="product-top"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><span class="card-index">04</span></div>
-          <h3 data-zh="拼柜与出口">Consolidation &amp; Export</h3>
-          <p data-zh="多供应商拼柜、单据、报关、订舱。帮你把中国多家的货，变成一个柜子发到你的港口。">Multi-supplier consolidation, documentation, customs and booking — turn several Chinese suppliers into one container to your port.</p>
+          <h3 data-i18n="svc4_h">Consolidation &amp; Export</h3>
+          <p data-i18n="svc4_p">Multi-supplier consolidation, documentation, customs and booking — turn several Chinese suppliers into one container to your port.</p>
         </article>
         <article class="product-card reveal">
           <div class="product-top"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><span class="card-index">05</span></div>
-          <h3 data-zh="市场信息与建议">Market Intelligence</h3>
-          <p data-zh="中国行情、价格走势、替代货源。我不只帮你买，还告诉你什么时候买、怎么买更划算。">China market trends, price movements, alternative sources. I help you buy — and tell you when and how to buy smarter.</p>
+          <h3 data-i18n="svc5_h">Market Intelligence</h3>
+          <p data-i18n="svc5_p">China market trends, price movements, alternative sources. I help you buy — and tell you when and how to buy smarter.</p>
         </article>
         <article class="product-card reveal">
           <div class="product-top"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg></div><span class="card-index">06</span></div>
-          <h3 data-zh="长期采购代理">Long-term Procurement</h3>
-          <p data-zh="成为你在中国的固定采购负责人：需求来了就办，货到了就验，有问题就反馈，不用每次重新磨合。">Become your standing procurement contact in China: requirements handled, goods inspected, issues reported — no re-learning every time.</p>
+          <h3 data-i18n="svc6_h">Long-term Procurement</h3>
+          <p data-i18n="svc6_p">Become your standing procurement contact in China: requirements handled, goods inspected, issues reported — no re-learning every time.</p>
         </article>
       </div>
     </div>
@@ -366,19 +393,81 @@ p{margin:0}
     <div class="wrap">
       <div class="why-layout">
         <div class="why-intro reveal">
-          <span class="eyebrow" data-zh="为什么是我">Why Vicky</span>
-          <h2 style="margin-top:16px" data-zh="20 年，我只做找货这一件事">20 Years. One Job: Sourcing.</h2>
-          <div class="big-quote"><span data-zh="买家不缺供应商，">Buyers don't lack suppliers. They lack </span><span class="hl" data-zh="一个能信的人。">someone they can trust.</span></div>
-          <p class="muted" style="margin-top:20px;font-size:15px" data-zh="我在中国替海外买家找货，从 2003 年到现在。质量、沟通、交期、价格，每一件我都替你想在前面。">Since 2003 I've been sourcing in China for overseas buyers. Quality, communication, lead time, price — I think ahead on every one of them.</p>
+          <span class="eyebrow" data-i18n="why_eyebrow">Why Vicky</span>
+          <h2 style="margin-top:16px" data-i18n="why_h2">20 Years. One Job: Sourcing.</h2>
+          <div class="big-quote"><span data-i18n="why_quote_a">Buyers don't lack suppliers. They lack </span><span class="hl" data-i18n="why_quote_b">someone they can trust.</span></div>
+          <p class="muted" style="margin-top:20px;font-size:15px" data-i18n="why_lead">Since 2003 I've been sourcing in China for overseas buyers. Quality, communication, lead time, price — I think ahead on every one of them.</p>
         </div>
         <div class="why-list reveal">
-          <div class="why-item"><div class="mini">01</div><div><h3 data-zh="本地有人，看得见摸得着">On the ground in China</h3><p data-zh="工厂就在我身边，我直接去看、去谈、去验，不隔着时差猜。">Factories are close. I visit, negotiate and inspect directly — no guessing across time zones.</p></div></div>
-          <div class="why-item"><div class="mini">02</div><div><h3 data-zh="20 年工厂网络">20-year supplier network</h3><p data-zh="哪些厂靠谱、哪些会糊弄，我心里有数。给你的是筛过的选项，不是一堆链接。">Which factories are solid and which cut corners — I know. You get screened options, not a pile of links.</p></div></div>
-          <div class="why-item"><div class="mini">03</div><div><h3 data-zh="替你验货，挡掉风险">I inspect, you're safe</h3><p data-zh="出货前逐项核对规格与数量，发现问题当场处理，不让坏货上船。">Specs and quantity checked before shipment; issues handled on the spot, not on the vessel.</p></div></div>
-          <div class="why-item"><div class="mini">04</div><div><h3 data-zh="小单也接，灵活起订">Small orders welcome</h3><p data-zh="你想先试市场？小批量、混装拼柜都行，用低风险的方式验证你的选品。">Testing the market? Small batches and mixed containers are fine — validate your product at lower risk.</p></div></div>
-          <div class="why-item"><div class="mini">05</div><div><h3 data-zh="全程一个人对接">One contact, end to end</h3><p data-zh="从询盘到到港，你只跟我一个人沟通。信息不断层，责任不推诿。">From inquiry to port arrival, you talk to one person. No gaps in communication, no passing the buck.</p></div></div>
+          <div class="why-item"><div class="mini">01</div><div><h3 data-i18n="why1_h">On the ground in China</h3><p data-i18n="why1_p">Factories are close. I visit, negotiate and inspect directly — no guessing across time zones.</p></div></div>
+          <div class="why-item"><div class="mini">02</div><div><h3 data-i18n="why2_h">20-year supplier network</h3><p data-i18n="why2_p">Which factories are solid and which cut corners — I know. You get screened options, not a pile of links.</p></div></div>
+          <div class="why-item"><div class="mini">03</div><div><h3 data-i18n="why3_h">I inspect, you're safe</h3><p data-i18n="why3_p">Specs and quantity checked before shipment; issues handled on the spot, not on the vessel.</p></div></div>
+          <div class="why-item"><div class="mini">04</div><div><h3 data-i18n="why4_h">Small orders welcome</h3><p data-i18n="why4_p">Testing the market? Small batches and mixed containers are fine — validate your product at lower risk.</p></div></div>
+          <div class="why-item"><div class="mini">05</div><div><h3 data-i18n="why5_h">One contact, end to end</h3><p data-i18n="why5_p">From inquiry to port arrival, you talk to one person. No gaps in communication, no passing the buck.</p></div></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- MARKETS（全球采购情报） -->
+  <section class="section" id="markets">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="mkt_eyebrow">Global Procurement Insights</span>
+        <h2 data-i18n="mkt_h2">Where My Clients Buy From</h2>
+        <p data-i18n="mkt_lead">I work with buyers across major procurement markets — each with its own language, culture and sourcing needs. Here's where quality buyers come from, and how I serve them.</p>
+      </div>
+      <div class="market-grid">
+        <div class="market-card reveal">
+          <div class="market-flag">🇺🇸</div>
+          <h3 data-i18n="mk_us_h">United States</h3>
+          <span class="market-lang" data-i18n="mk_us_lang">English</span>
+          <p data-i18n="mk_us_p">Large-volume buyers in consumer goods, electronics, machinery and factory equipment. English is the working language.</p>
+        </div>
+        <div class="market-card reveal">
+          <div class="market-flag">🇬🇧</div>
+          <h3 data-i18n="mk_uk_h">United Kingdom</h3>
+          <span class="market-lang" data-i18n="mk_uk_lang">English</span>
+          <p data-i18n="mk_uk_p">Consumer, retail and industrial importers. English communication, quality-first sourcing culture.</p>
+        </div>
+        <div class="market-card reveal">
+          <div class="market-flag">🇩🇪</div>
+          <h3 data-i18n="mk_de_h">Germany</h3>
+          <span class="market-lang" data-i18n="mk_de_lang">English · German</span>
+          <p data-i18n="mk_de_p">Machinery, auto parts, chemicals and precision goods. Technical specs and certifications come before price.</p>
+        </div>
+        <div class="market-card reveal">
+          <div class="market-flag">🇷🇺</div>
+          <h3 data-i18n="mk_ru_h">Russia &amp; CIS</h3>
+          <span class="market-lang" data-i18n="mk_ru_lang">Русский · English</span>
+          <p data-i18n="mk_ru_p">Machinery, agricultural equipment, consumer goods and building materials. Russian-language negotiation is a real advantage.</p>
+        </div>
+        <div class="market-card reveal">
+          <div class="market-flag">🇸🇦</div>
+          <h3 data-i18n="mk_sa_h">Saudi Arabia &amp; UAE</h3>
+          <span class="market-lang" data-i18n="mk_sa_lang">العربية · English</span>
+          <p data-i18n="mk_sa_p">Building materials, furniture, hotel supplies, food and consumer goods. Arabic is the trust language for serious buyers.</p>
+        </div>
+        <div class="market-card reveal">
+          <div class="market-flag">🇲🇽</div>
+          <h3 data-i18n="mk_mx_h">Mexico &amp; Latin America</h3>
+          <span class="market-lang" data-i18n="mk_es_lang">Español · English</span>
+          <p data-i18n="mk_es_p">Furniture, consumer goods, agricultural machinery and industrial equipment. Spanish-language outreach converts far better.</p>
+        </div>
+        <div class="market-card reveal">
+          <div class="market-flag">🇧🇷</div>
+          <h3 data-i18n="mk_br_h">Brazil</h3>
+          <span class="market-lang" data-i18n="mk_br_lang">Português · English</span>
+          <p data-i18n="mk_br_p">Industrial and consumer importers. Long-term relationships are built once, and they stay.</p>
+        </div>
+        <div class="market-card reveal">
+          <div class="market-flag">🇪🇸</div>
+          <h3 data-i18n="mk_sp_h">Spain &amp; Europe</h3>
+          <span class="market-lang" data-i18n="mk_sp_lang">Español · English</span>
+          <p data-i18n="mk_sp_p">Furniture, hotel supplies, food and consumer goods. A gateway to the Spanish-speaking world.</p>
+        </div>
+      </div>
+      <div class="mkt-note reveal" data-i18n="mkt_note">Site available in: English · 中文 · Русский · العربية · Español</div>
     </div>
   </section>
 
@@ -386,9 +475,9 @@ p{margin:0}
   <section class="section" id="video">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow" data-zh="我的视频">See Me in Action</span>
-        <h2 data-zh="视频里，看我怎么干活">Watch How I Work</h2>
-        <p data-zh="与其听我说，不如看我现场怎么做。真实场景、真实验货、真实交付。">Rather than read about me, watch me at work — real scenes, real inspection, real delivery.</p>
+        <span class="eyebrow" data-i18n="vid_eyebrow">See Me in Action</span>
+        <h2 data-i18n="vid_h2">Watch How I Work</h2>
+        <p data-i18n="vid_lead">Rather than read about me, watch me at work — real scenes, real inspection, real delivery.</p>
       </div>
       <div class="video-layout">
         <div class="video-frame reveal">
@@ -398,12 +487,12 @@ p{margin:0}
           </video>
         </div>
         <div class="video-copy reveal">
-          <h3 data-zh="真实采购现场">Real Sourcing, On Camera</h3>
-          <p data-zh="这段视频记录了我为客户处理化妆品香水定制采购的真实过程——从看样品到确认规格，每一步都按客户要求来。20 年经验不是嘴上说说，是每一批货都这样验过来的。">This clip shows a real cosmetics and fragrance sourcing engagement — from samples to spec confirmation, each step per the client's requirements. 20 years of experience isn't a slogan; it's how every batch gets inspected.</p>
+          <h3 data-i18n="vid_h3">Real Sourcing, On Camera</h3>
+          <p data-i18n="vid_p">This clip shows a real cosmetics and fragrance sourcing engagement — from samples to spec confirmation, each step per the client's requirements. 20 years of experience isn't a slogan; it's how every batch gets inspected.</p>
           <div class="video-tags">
-            <span data-zh="化妆品香水定制">Cosmetics &amp; Fragrance</span>
-            <span data-zh="样品确认">Sample Approval</span>
-            <span data-zh="现场验货">On-site Inspection</span>
+            <span data-i18n="vid_tag1">Cosmetics &amp; Fragrance</span>
+            <span data-i18n="vid_tag2">Sample Approval</span>
+            <span data-i18n="vid_tag3">On-site Inspection</span>
           </div>
         </div>
       </div>
@@ -414,28 +503,28 @@ p{margin:0}
   <section class="section tint" id="articles">
     <div class="wrap">
       <div class="section-head reveal">
-        <span class="eyebrow" data-zh="我的文章">From My Desk</span>
-        <h2 data-zh="写下来的经验，给想少走弯路的人">Lessons Written Down</h2>
-        <p data-zh="20 年踩过的坑、总结的经验，我写成文章。给正在找货、或准备从中国采购的你。">Pitfalls I've hit and lessons I've learned over 20 years, written down for buyers — current and future.</p>
+        <span class="eyebrow" data-i18n="art_eyebrow">From My Desk</span>
+        <h2 data-i18n="art_h2">Lessons Written Down</h2>
+        <p data-i18n="art_lead">Pitfalls I've hit and lessons I've learned over 20 years, written down for buyers — current and future.</p>
       </div>
       <div class="article-grid">
         <article class="article-card reveal">
-          <div class="article-meta" data-zh="经验分享">Experience</div>
-          <h3 data-zh="我的第一次生意">My First Deal</h3>
-          <p data-zh="每个人都有自己的第一次。我的第一次生意，教会了我后来 20 年最重要的道理。">Everyone has a first deal. Mine taught me the most important lesson of the next 20 years.</p>
-          <a class="article-link" href="articles/my-first-deal.html" data-zh="阅读全文">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="article-meta" data-i18n="art1_meta">Experience</div>
+          <h3 data-i18n="art1_h">My First Deal</h3>
+          <p data-i18n="art1_p">Everyone has a first deal. Mine taught me the most important lesson of the next 20 years.</p>
+          <a class="article-link" href="articles/my-first-deal.html" data-i18n="art1_link">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="article-card reveal">
-          <div class="article-meta" data-zh="即将上线">Coming Soon</div>
-          <h3 data-zh="为什么找货要找对人，不是找便宜">Why the Right Person Beats the Cheap Price</h3>
-          <p data-zh="便宜货后面往往跟着更高的隐性成本。这一篇讲怎么看穿。">Cheap goods often hide higher hidden costs. This piece is about seeing through them.</p>
-          <a class="article-link" href="#" data-zh="即将上线">Coming Soon <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="article-meta" data-i18n="art_cs">Coming Soon</div>
+          <h3 data-i18n="art2_h">Why the Right Person Beats the Cheap Price</h3>
+          <p data-i18n="art2_p">Cheap goods often hide higher hidden costs. This piece is about seeing through them.</p>
+          <a class="article-link" href="#" data-i18n="art_cs">Coming Soon <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="article-card reveal">
-          <div class="article-meta" data-zh="即将上线">Coming Soon</div>
-          <h3 data-zh="第一次从中国采购，你要注意什么">Your First Import from China: What to Watch</h3>
-          <p data-zh="从报价到验货到到港，一个清单帮你避坑。">From quote to inspection to arrival — a checklist to help you avoid the traps.</p>
-          <a class="article-link" href="#" data-zh="即将上线">Coming Soon <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="article-meta" data-i18n="art_cs">Coming Soon</div>
+          <h3 data-i18n="art3_h">Your First Import from China: What to Watch</h3>
+          <p data-i18n="art3_p">From quote to inspection to arrival — a checklist to help you avoid the traps.</p>
+          <a class="article-link" href="#" data-i18n="art_cs">Coming Soon <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
     </div>
@@ -446,30 +535,30 @@ p{margin:0}
     <div class="wrap">
       <div class="about-layout">
         <div class="about-art reveal">
-          <h3 data-zh="与客户同行">With Clients Worldwide</h3>
+          <h3 data-i18n="abt_photo_h">With Clients Worldwide</h3>
           <div class="photo-wall">
             <img src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/with-clients-dinner.jpg" alt="Vicky with clients at a business dinner" loading="lazy">
             <img src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/with-clients-chenjiaci.jpg" alt="Vicky with clients at Chenjiaci" loading="lazy">
             <img src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/with-clients-airport.jpg" alt="Vicky with clients at the airport" loading="lazy">
             <img src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/with-clients-factory.jpg" alt="Vicky with clients at a factory" loading="lazy">
           </div>
-          <div class="photo-caption" data-zh="真实的客户关系：从工厂验货到商务晚宴，我都在场。">Real client relationships — from factory visits to business dinners, I'm there.</div>
+          <div class="photo-caption" data-i18n="abt_photo_cap">Real client relationships — from factory visits to business dinners, I'm there.</div>
         </div>
         <div class="about-copy reveal">
-          <span class="eyebrow" data-zh="关于我">About Me</span>
-          <h2 style="margin-top:16px" data-zh="20 年，只做一件事：帮你在中国找品">20 Years. One Job: Sourcing in China.</h2>
-          <p data-zh="我叫杨欣琪（Vicky Yang），毕业于中南大学。一次机缘巧合让我接触到了外贸，从此在这行深耕了 20 年。这些年我遇上了世界各地的客户，他们委托我找的产品各式各样——从日用品、家用电器，到各种家具家居、酒店用品；从各种农用机、农用品，到各种机械设备、化工产品；还有各类食品，以及完整的各种工厂生产线。">I'm Vicky Yang, a graduate of Central South University. A twist of fate brought me into foreign trade, and I've been deep in it for 20 years. Clients from around the world have entrusted me with sourcing across every category — daily goods, home appliances, furniture, hotel supplies, agricultural machinery, industrial equipment, chemicals, food, and complete factory production lines.</p>
-          <p data-zh="这些经历让我的认知在各个领域不断提升，也让我接触到世界各地的文化与习俗。作为一位每天充满热情、性格外向的女性，我真的很热爱我的外贸工作。">Those years sharpened my knowledge across industries and opened the door to cultures and customs worldwide. As an outgoing woman full of daily passion, I truly love this work.</p>
+          <span class="eyebrow" data-i18n="abt_eyebrow">About Me</span>
+          <h2 style="margin-top:16px" data-i18n="abt_h2">20 Years. One Job: Sourcing in China.</h2>
+          <p data-i18n="abt_p1">I'm Vicky Yang, a graduate of Central South University. A twist of fate brought me into foreign trade, and I've been deep in it for 20 years. Clients from around the world have entrusted me with sourcing across every category — daily goods, home appliances, furniture, hotel supplies, agricultural machinery, industrial equipment, chemicals, food, and complete factory production lines.</p>
+          <p data-i18n="abt_p2">Those years sharpened my knowledge across industries and opened the door to cultures and customs worldwide. As an outgoing woman full of daily passion, I truly love this work.</p>
           <div class="cat-chips">
-            <span data-zh="日用品">Daily Goods</span><span data-zh="家用电器">Home Appliances</span><span data-zh="家具家居">Furniture</span><span data-zh="酒店用品">Hotel Supplies</span><span data-zh="农用机具">Agricultural Machinery</span><span data-zh="机械设备">Industrial Machinery</span><span data-zh="化工产品">Chemicals</span><span data-zh="食品">Food</span><span data-zh="整条生产线">Production Lines</span>
+            <span data-i18n="abt_c1">Daily Goods</span><span data-i18n="abt_c2">Home Appliances</span><span data-i18n="abt_c3">Furniture</span><span data-i18n="abt_c4">Hotel Supplies</span><span data-i18n="abt_c5">Agricultural Machinery</span><span data-i18n="abt_c6">Industrial Machinery</span><span data-i18n="abt_c7">Chemicals</span><span data-i18n="abt_c8">Food</span><span data-i18n="abt_c9">Production Lines</span>
           </div>
           <ul class="check-list">
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-zh="20+ 年专职中国找货">20+ years sourcing in China</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-zh="服务 30+ 国家买家">Buyers in 30+ countries</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-zh="报价 · 采购 · 物流，一条龙">Quote · Procurement · Logistics, end to end</span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-zh="从选品到出口，一个人全程负责">One person, sourcing to export</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="abt_l1">20+ years sourcing in China</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="abt_l2">Buyers in 30+ countries</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="abt_l3">Quote · Procurement · Logistics, end to end</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="abt_l4">One person, sourcing to export</span></li>
           </ul>
-          <p style="margin-top:24px;font-family:var(--font-head);font-weight:700;color:var(--primary)" data-zh="未来的日子里，我希望认识更多需要在中国找品的外国人——请相信，为你在中国找品，我们是专业的。">In the years ahead, I hope to meet more international buyers who need sourcing in China. Trust me — when it comes to finding products for you in China, we are the professionals.</p>
+          <p style="margin-top:24px;font-family:var(--font-head);font-weight:700;color:var(--primary)" data-i18n="abt_p3">In the years ahead, I hope to meet more international buyers who need sourcing in China. Trust me — when it comes to finding products for you in China, we are the professionals.</p>
         </div>
       </div>
     </div>
@@ -479,17 +568,17 @@ p{margin:0}
   <section class="section contact" id="contact">
     <div class="wrap">
       <div class="contact-card reveal">
-        <h2 data-zh="说说你要找什么，我来帮你找">Tell me what you need. I'll find it.</h2>
-        <p data-zh="一个产品名、一张照片、一个目标价——都可以作为开始。发给我，我会给你匹配的货源建议与报价。">A product name, a photo or a target price is enough to start. Send it over, and I'll come back with sourcing options and a quote.</p>
+        <h2 data-i18n="ct_h2">Tell me what you need. I'll find it.</h2>
+        <p data-i18n="ct_p">A product name, a photo or a target price is enough to start. Send it over, and I'll come back with sourcing options and a quote.</p>
         <div class="contact-actions">
-          <a class="btn btn-primary" href="https://wa.me/8613798018188" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.51 3.83 1.47 5.5L2 22l4.79-1.63a9.8 9.8 0 0 0 5.25 1.5h.01c5.44 0 9.85-4.4 9.85-9.84C21.9 6.4 17.48 2 12.04 2Zm5.78 13.9c-.24.68-1.4 1.31-1.94 1.36-.52.05-1 .24-3.37-.7-2.84-1.12-4.63-4.02-4.77-4.2-.14-.18-1.14-1.52-1.14-2.9 0-1.37.72-2.05.97-2.33.25-.28.55-.35.73-.35.18 0 .36 0 .52.01.17.01.39-.06.61.47.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.61-.07.17-.18.71-.83.9-1.11.19-.28.38-.23.64-.14.26.1 1.64.77 1.92.91.28.14.47.21.54.33.07.11.07.66-.17 1.34Z"/></svg><span data-zh="WhatsApp 在线咨询">Chat on WhatsApp</span></a>
-          <a class="btn btn-ghost" href="mailto:vky666@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span data-zh="发邮件">Email Me</span></a>
+          <a class="btn btn-primary" href="https://wa.me/8613798018188" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.51 3.83 1.47 5.5L2 22l4.79-1.63a9.8 9.8 0 0 0 5.25 1.5h.01c5.44 0 9.85-4.4 9.85-9.84C21.9 6.4 17.48 2 12.04 2Zm5.78 13.9c-.24.68-1.4 1.31-1.94 1.36-.52.05-1 .24-3.37-.7-2.84-1.12-4.63-4.02-4.77-4.2-.14-.18-1.14-1.52-1.14-2.9 0-1.37.72-2.05.97-2.33.25-.28.55-.35.73-.35.18 0 .36 0 .52.01.17.01.39-.06.61.47.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.1.18-.15.29-.29.45-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.61-.07.17-.18.71-.83.9-1.11.19-.28.38-.23.64-.14.26.1 1.64.77 1.92.91.28.14.47.21.54.33.07.11.07.66-.17 1.34Z"/></svg><span data-i18n="ct_whatsapp">Chat on WhatsApp</span></a>
+          <a class="btn btn-ghost" href="mailto:vky666@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span data-i18n="ct_email">Email Me</span></a>
         </div>
         <div class="contact-lines">
-          <div><div class="k" data-zh="电话 / WhatsApp / 微信">Phone / WhatsApp / WeChat</div><div class="v"><a href="tel:+8613798018188">+86 137 9801 8188</a></div></div>
-          <div><div class="k" data-zh="邮箱">Email</div><div class="v"><a href="mailto:vky666@gmail.com">vky666@gmail.com</a></div></div>
-          <div><div class="k" data-zh="办公地址">Office</div><div class="v" data-zh="广东省广州市天河区天河区五山路200号科技东街A115房">Room A115, Keji East Street, No. 200, Wushan Road, Tianhe District, Guangzhou, Guangdong, China</div></div>
-          <div><div class="k" data-zh="服务市场">Markets</div><div class="v" data-zh="全球买家">Buyers Worldwide</div></div>
+          <div><div class="k" data-i18n="ct_phone">Phone / WhatsApp / WeChat</div><div class="v"><a href="tel:+8613798018188">+86 137 9801 8188</a></div></div>
+          <div><div class="k" data-i18n="ct_email_k">Email</div><div class="v"><a href="mailto:vky666@gmail.com">vky666@gmail.com</a></div></div>
+          <div><div class="k" data-i18n="ct_office">Office</div><div class="v" data-i18n="ct_office_v">Room A115, Keji East Street, No. 200, Wushan Road, Tianhe District, Guangzhou, Guangdong, China</div></div>
+          <div><div class="k" data-i18n="ct_markets">Markets</div><div class="v" data-i18n="ct_markets_v">Buyers Worldwide</div></div>
         </div>
       </div>
     </div>
@@ -498,35 +587,47 @@ p{margin:0}
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>© <span id="year">2026</span> Vicky Yang · <span data-zh="中国采购伙伴">China Sourcing Partner</span></div>
-    <div data-zh="广州 · 服务全球买家">Guangzhou · Serving buyers worldwide</div>
+    <div>© <span id="year">2026</span> Vicky Yang · <span data-i18n="ft_role">China Sourcing Partner</span></div>
+    <div data-i18n="ft_loc">Guangzhou · Serving buyers worldwide</div>
   </div>
 </footer>
 
 <script>
 (function () {
+  var LANGS = ['en', 'zh', 'ru', 'ar', 'es'];
   var lang = 'en';
-  var nodes = document.querySelectorAll('[data-zh]');
+  var nodes = document.querySelectorAll('[data-i18n]');
   var store = [];
   for (var i = 0; i < nodes.length; i++) {
-    store.push({ el: nodes[i], en: nodes[i].textContent, zh: nodes[i].getAttribute('data-zh') });
+    store.push({ el: nodes[i], key: nodes[i].getAttribute('data-i18n') });
   }
   function apply(next) {
     lang = next;
     for (var j = 0; j < store.length; j++) {
       var item = store[j];
-      item.el.textContent = (lang === 'zh') ? item.zh : item.en;
+      var dict = (window.I18N && window.I18N[item.key]) || null;
+      if (dict && dict[lang]) {
+        item.el.textContent = dict[lang];
+      }
     }
-    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
-    var b1 = document.getElementById('lang-en');
-    var b2 = document.getElementById('lang-zh');
-    if (b1) b1.className = (lang === 'en') ? 'is-on' : '';
-    if (b2) b2.className = (lang === 'zh') ? 'is-on' : '';
+    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : lang;
+    // 阿拉伯语 RTL
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    for (var b = 0; b < LANGS.length; b++) {
+      var btn = document.getElementById('lang-' + LANGS[b]);
+      if (btn) btn.className = (lang === LANGS[b]) ? 'is-on' : '';
+    }
+    try { localStorage.setItem('vy-lang', lang); } catch (e) {}
   }
-  var enBtn = document.getElementById('lang-en');
-  var zhBtn = document.getElementById('lang-zh');
-  if (enBtn) enBtn.addEventListener('click', function () { apply('en'); });
-  if (zhBtn) zhBtn.addEventListener('click', function () { apply('zh'); });
+  var saved = null;
+  try { saved = localStorage.getItem('vy-lang'); } catch (e) {}
+  if (saved && LANGS.indexOf(saved) >= 0) { apply(saved); }
+  for (var b2 = 0; b2 < LANGS.length; b2++) {
+    (function (code) {
+      var btn = document.getElementById('lang-' + code);
+      if (btn) btn.addEventListener('click', function () { apply(code); });
+    })(LANGS[b2]);
+  }
 
   var toggle = document.getElementById('navToggle');
   var nav = document.getElementById('nav');
