@@ -4,6 +4,10 @@ var I18N = {
   /* ---------- header ---------- */
   "brand_name": { en: "VICKY YANG", zh: "杨碧霞", ru: "ВИККИ ЯН", ar: "فيكي يانغ", es: "VICKY YANG" },
   "brand_sub": { en: "China Sourcing Partner", zh: "中国采购伙伴", ru: "Ваш партнёр по закупкам в Китае", ar: "شريككم في التوريد من الصين", es: "Su socio de abastecimiento en China" },
+  "nav_home": { en: "Home", zh: "首页" },
+  "about_page_kicker": { en: "About Vicky", zh: "关于我" },
+  "about_page_title": { en: "Vicky Yang, China Sourcing Partner", zh: "杨碧霞，中国采购伙伴" },
+  "about_page_lead": { en: "A professional sourcing partner in China for international buyers, since 2003.", zh: "2003 年起，为国际买家提供专业的中国采购服务。" },
   "nav_services": { en: "Services", zh: "服务", ru: "Услуги", ar: "الخدمات", es: "Servicios" },
   "nav_why": { en: "Why Vicky", zh: "为什么是我", ru: "Почему Викки", ar: "لماذا فيكي", es: "Por qué Vicky" },
   "nav_markets": { en: "Markets", zh: "采购情报", ru: "Рынки", ar: "الأسواق", es: "Mercados" },
