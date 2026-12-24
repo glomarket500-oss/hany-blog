@@ -288,6 +288,7 @@ html[dir="rtl"] .contact-lines .v{direction:ltr}
 .page-hero p{margin-top:14px;max-width:680px;color:var(--text-2);font-size:16px;line-height:1.75}
 </style>
 <script src="i18n.js"></script>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
@@ -467,6 +468,23 @@ html[dir="rtl"] .contact-lines .v{direction:ltr}
   var saved = null;
   try { saved = localStorage.getItem('vy-lang'); } catch (e) {}
   applyLang(saved === 'zh' ? 'zh' : 'en');
+
+  // 滚动出现动画
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      for (var m = 0; m < entries.length; m++) {
+        if (entries[m].isIntersecting) {
+          entries[m].target.classList.add('in');
+          io.unobserve(entries[m].target);
+        }
+      }
+    }, { threshold: 0.12 });
+    for (var r = 0; r < revealEls.length; r++) { io.observe(revealEls[r]); }
+  } else {
+    for (var q = 0; q < revealEls.length; q++) { revealEls[q].classList.add('in'); }
+  }
+
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
