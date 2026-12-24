@@ -24,6 +24,7 @@ var I18N = {
     ar: "أنا فيكي يانغ. منذ عام 2003، أساعد المشترين الأجانب على التوريد من الصين — من مطابقة المنتجات والتحقق من المصانع إلى الفحص والتصدير. أنا على الأرض، فلا داعي للتخمين.",
     es: "Soy Vicky Yang. Desde 2003 ayudo a compradores extranjeros a abastecerse en China — desde la selección de productos y verificación de fábricas hasta inspección y exportación. Estoy en el terreno, para que usted no tenga que adivinar."
   },
+  "hero_articles": { en: "Articles by Vicky", zh: "Vicky 的文章" },
   "hero_watch": { en: "Watch the Video", zh: "看我的视频", ru: "Смотреть моё видео", ar: "شاهد الفيديو", es: "Ver mi vídeo" },
   "hero_what": { en: "My Services", zh: "看看我能做什么", ru: "Что я делаю", ar: "ماذا أقدم", es: "Lo que hago" },
   "hero_whatsapp": { en: "Contact via WhatsApp", zh: "WhatsApp 咨询", ru: "Написать в WhatsApp", ar: "تواصل عبر واتساب", es: "Chatear por WhatsApp" },
@@ -287,6 +288,8 @@ var I18N = {
   "ct_whatsapp": { en: "Contact via WhatsApp", zh: "WhatsApp 在线咨询", ru: "Написать в WhatsApp", ar: "تواصل عبر واتساب", es: "Chatear por WhatsApp" },
   "ct_email": { en: "Send an Email", zh: "发邮件", ru: "Написать на почту", ar: "راسلوني بالبريد", es: "Escríbame" },
   "ct_phone": { en: "Telephone / WhatsApp / WeChat", zh: "电话 / WhatsApp / 微信", ru: "Телефон / WhatsApp / WeChat", ar: "الهاتف / واتساب / ويتشات", es: "Teléfono / WhatsApp / WeChat" },
+  "ct_upload": { en: "Send Your Requirement", zh: "发送需求" },
+  "ct_gallery": { en: "View Customer Deliveries", zh: "客户实拍" },
   "ct_email_k": { en: "Email", zh: "邮箱", ru: "Почта", ar: "البريد الإلكتروني", es: "Correo" },
   "ct_office": { en: "Office", zh: "办公地址", ru: "Офис", ar: "المكتب", es: "Oficina" },
   "ct_office_v": {
