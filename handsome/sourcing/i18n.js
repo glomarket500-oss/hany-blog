@@ -11,10 +11,10 @@ var I18N = {
   "nav_services": { en: "Services", zh: "服务", ru: "Услуги", ar: "الخدمات", es: "Servicios" },
   "nav_why": { en: "Why Vicky", zh: "为什么是我", ru: "Почему Викки", ar: "لماذا فيكي", es: "Por qué Vicky" },
   "nav_markets": { en: "Markets", zh: "采购情报", ru: "Рынки", ar: "الأسواق", es: "Mercados" },
-  "nav_video": { en: "Video", zh: "我的视频", ru: "Видео", ar: "الفيديو", es: "Vídeo" },
-  "nav_articles": { en: "Articles", zh: "我的文章", ru: "Статьи", ar: "المقالات", es: "Artículos" },
+  "nav_video": { en: "Video", zh: "视频", ru: "Видео", ar: "الفيديو", es: "Vídeo" },
+  "nav_articles": { en: "Notes", zh: "笔记", ru: "Статьи", ar: "المقالات", es: "Artículos" },
   "nav_contact": { en: "Contact", zh: "联系", ru: "Контакты", ar: "اتصل بي", es: "Contacto" },
-  "nav_about": { en: "About", zh: "关于我", ru: "Обо мне", ar: "نبذة عني", es: "Sobre mí" },
+  "nav_about": { en: "About", zh: "关于", ru: "Обо мне", ar: "نبذة عني", es: "Sobre mí" },
   "btn_quote": { en: "Request a Quote", zh: "立即询价", ru: "Запросить цену", ar: "اطلب عرض سعر", es: "Solicitar cotización" },
 
   /* ---------- hero ---------- */
