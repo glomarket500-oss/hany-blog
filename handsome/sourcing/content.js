@@ -59,6 +59,16 @@ var VICKY_CONTENT = {
       poster: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/nEna-gi9-VA-poster.jpg",
       tags: { en: ["Sourcing"], zh: ["采购"] },
       article: "articles/nEna-gi9-VA.html"
+    },
+    {
+      id: "nEna-gi9-VA",
+      date: "2026-12-25",
+      title: { en: "nEna-gi9-VA", zh: "nEna-gi9-VA" },
+      desc: { en: "A sourcing record.", zh: "一条采购现场记录。" },
+      video: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-videos/nEna-gi9-VA.mp4",
+      poster: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/nEna-gi9-VA-poster.jpg",
+      tags: { en: ["Sourcing"], zh: ["采购"] },
+      article: "articles/nEna-gi9-VA.html"
     }
   ],
   articles: [
@@ -94,6 +104,14 @@ var VICKY_CONTENT = {
         zh: "2026 年 12 月，Vicky 陪德国客户 Mr. Hale 验厂，发现「工厂」其实是贸易公司外包，验货失败后重新找厂，赶在春节前装柜。一个代采购的真实故事。"
       },
       tag: { en: "Experience", zh: "经验分享" }
+    },
+    {
+      slug: "nEna-gi9-VA",
+      date: "2026-12-25",
+      href: "articles/nEna-gi9-VA.html",
+      title: { en: "nEna-gi9-VA", zh: "nEna-gi9-VA" },
+      excerpt: { en: "A sourcing record.", zh: "一条采购现场记录。" },
+      tag: { en: "Guide", zh: "实操指南" }
     },
     {
       slug: "nEna-gi9-VA",
