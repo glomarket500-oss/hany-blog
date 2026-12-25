@@ -1,11 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/sourcing",
-      "destination": "/sourcing/",
-      "statusCode": 301
-    },
-    {
       "source": "/handsome",
       "destination": "/handsome/",
       "statusCode": 301
