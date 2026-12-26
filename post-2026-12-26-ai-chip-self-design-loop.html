@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《AI 自己造自己：OpenAI 自研推理晶片 Jalapeño 落地，芯片設計閉環轉起來》 | 鄭哥 Hany</title>
+  <meta name="description" content="2026年12月26日，OpenAI 首款自研推理芯片 Jalapeño 由 GPT 辅助设计、联合博通研发，低延迟下吞吐达英伟达 Vera Rubin NVL72 的 17.1 倍；谷歌 Gemini Titanium 48 小时挖出上百漏洞。郑哥以26年外贸老兵视角拆解芯片设计闭环对算力、API、外贸人的意义。">
+  <meta name="keywords" content="鄭哥Hany,OpenAI,Jalapeño,自研推理芯片,芯片设计闭环,AI芯片,博通,谷歌,Gemini Titanium,算力,API,外贸">
+  <meta name="author" content="鄭哥博客點評">
+  <link rel="canonical" href="https://www.glomarket.online/post-2026-12-26-ai-chip-self-design-loop.html">
+  <meta property="og:title" content="《AI 自己造自己：OpenAI 自研推理晶片 Jalapeño 落地，芯片設計閉環轉起來》">
+  <meta property="og:description" content="2026年12月26日，OpenAI 自研推理芯片 Jalapeño 落地，吞吐达英伟达 Vera Rubin NVL72 的 17.1 倍；谷歌 Gemini Titanium 48 小时挖出上百漏洞。郑哥拆解芯片设计闭环。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.glomarket.online/post-2026-12-26-ai-chip-self-design-loop.html">
+  <meta property="og:image" content="https://www.glomarket.online/hany-2026-12-26-ai-chip-self-design-loop-cover.webp">
+  <meta property="og:site_name" content="鄭哥 Hany">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="《AI 自己造自己：OpenAI 自研推理晶片 Jalapeño 落地，芯片設計閉環轉起來》 | 鄭哥 Hany">
+  <meta name="twitter:description" content="2026年12月26日，OpenAI 自研推理芯片 Jalapeño 落地，吞吐达英伟达 Vera Rubin NVL72 的 17.1 倍；谷歌 Gemini Titanium 48 小时挖出上百漏洞。郑哥拆解芯片设计闭环。">
+  <meta name="article:published_time" content="2026-12-26T14:00:00+08:00">
+  <meta name="article:section" content="科技觀察">
+  <meta name="article:tag" content="OpenAI,Jalapeño,自研推理芯片,芯片设计闭环,博通,谷歌,Gemini Titanium,算力,API,外贸">
+  <style>
+    :root { --bg:#0b0b0b; --fg:#e8e8e8; --muted:#888; --accent:#d4a843; --card:#131313; --border:#2a2a2a; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; background:var(--bg); color:var(--fg); line-height:1.8; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    nav { padding:1rem 2rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; background:rgba(11,11,11,.95); position:sticky; top:0; z-index:100; }
+    nav a { color:var(--fg); margin-right:1.5rem; font-size:.95rem; }
+    nav a:hover { color:var(--accent); }
+    .lang-toggle { margin-left:auto; }
+    article { max-width:860px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+    .post-header { text-align:center; margin-bottom:2.5rem; }
+    .post-header img { max-width:100%; height:auto; border-radius:8px; margin-bottom:.5rem; }
+    .post-header p.caption { font-size:.8rem; color:var(--muted); margin-bottom:1rem; }
+    .post-header h1 { font-size:1.8rem; line-height:1.35; margin-bottom:.5rem; }
+    .post-header .subtitle { color:var(--muted); font-size:1rem; margin-bottom:1rem; }
+    .post-meta { display:flex; justify-content:center; gap:1.5rem; font-size:.85rem; color:var(--muted); flex-wrap:wrap; }
+    .post-meta .tag { color:var(--accent); }
+    .post-content { font-size:1.05rem; }
+    .post-content blockquote { border-left:3px solid var(--accent); padding-left:1rem; margin:1.5rem 0; color:var(--accent); font-style:italic; }
+    .post-content h2 { font-size:1.4rem; margin:2.5rem 0 1rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:.3rem; }
+    .post-content p { margin-bottom:1.2rem; }
+    .post-content img { max-width:100%; height:auto; border-radius:8px; margin:1.5rem 0; display:block; margin-left:auto; margin-right:auto; }
+    .post-content .img-caption { text-align:center; font-size:.8rem; color:var(--muted); margin-top:-.8rem; margin-bottom:1.5rem; display:block; }
+    .post-content strong { color:var(--accent); }
+    .prev-next { display:flex; justify-content:space-between; margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:.9rem; }
+    .post-footer { margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:.85rem; color:var(--muted); text-align:center; }
+    .post-footer .tags { margin-bottom:.5rem; }
+    .post-footer .tags a { margin:0 .3rem; color:var(--accent); }
+    .author-card { margin-top:2.5rem; padding:1.5rem; background:var(--card); border:1px solid var(--border); border-radius:8px; display:flex; gap:1rem; align-items:flex-start; }
+    .author-card img { width:64px; height:64px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+    .author-card h3 { margin-bottom:.3rem; font-size:1.1rem; }
+    .author-card p { font-size:.9rem; color:var(--muted); line-height:1.6; }
+    footer { text-align:center; padding:2rem; border-top:1px solid var(--border); color:var(--muted); font-size:.85rem; }
+    footer a { color:var(--accent); margin:0 .5rem; }
+    @media (max-width:600px) {
+      .post-header h1 { font-size:1.4rem; }
+      nav { padding:1rem; }
+      article { padding:1.5rem 1rem 3rem; }
+      .author-card { flex-direction:column; align-items:center; text-align:center; }
+    }
+  </style>
+  <style id="typography-v2">
+    .post-content blockquote { background:rgba(212,168,67,.08); border-radius:0 8px 8px 0; padding:1rem 1.2rem; }
+    .post-content h2 { position:relative; }
+    .post-content h2::before { content:""; position:absolute; left:0; bottom:-1px; width:40px; height:2px; background:var(--accent); }
+    .post-content ul, .post-content ol { margin:1rem 0 1rem 1.5rem; }
+    .post-content li { margin:.4rem 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="about.html">關於</a>
+    <a href="blog.html">點評</a>
+    <a href="contact.html">聯繫</a>
+    <span class="lang-toggle"><a href="#" onclick="toggleLang();return false;">EN</a></span>
+  </nav>
+  <article>
+    <header class="post-header">
+      <img src="hany-2026-12-26-ai-chip-self-design-loop-cover.webp" alt="AI 自研推理芯片设计闭环：发光芯片与神经网络交织的未来科技概念图">
+      <p class="caption">圖片由 AI輔助創作（Kwai-Kolors/Kolors）</p>
+      <h1>《AI 自己造自己：OpenAI 自研推理晶片 Jalapeño 落地，芯片設計閉環轉起來》</h1>
+      <p class="subtitle">AI Building Itself: OpenAI's Jalapeño Inference Chip Lands, and the Chip Design Loop Starts Spinning</p>
+      <div class="post-meta">
+        <time datetime="2026-12-26T14:00:00+08:00">2026年12月26日 14:00:00</time>
+        <span class="tag">科技觀察</span>
+      </div>
+    </header>
+    <div class="post-content">
+      <blockquote>【鄭哥點評】</blockquote>
+
+      <p>我畀人叫做「老外貿」。1995 年大學畢業，當過中學教師，1998 年入行做貿易，跑過電子消費品、家用電器、服裝、鞋履、珠寶、教育培訓；近年賣 API 模型、做生圖、短視頻、直播、亞馬遜自動化，手邊累積過幾百 GB 嘅國外客戶電郵。做咗這麼多年，最大嘅體會係：技術永遠先於生意，但生意永遠追得上技術——只要你肯學。</p>
+
+      <p>今日係 2026 年 12 月 26 號，節禮日 Boxing Day，歐美聖誕連假消費高峰嘅尾聲。喺行業群、喺外貿客戶微信、喺 AI 圈嘅 Telegram 頻道，同一時間跳出兩條消息：OpenAI 首款自研推理芯片 Jalapeño 落地，由 GPT 輔助設計、聯合博通研發，低延遲下吞吐達英偉達 Vera Rubin NVL72 嘅 17.1 倍，計劃 2026 年底小規模部署；同期谷歌 12 月 16 日發布網絡安全模型 Gemini Titanium，48 小時測試挖出 100+ 個未公開漏洞。兩件事撞埋一齐，本質上係同一場「AI 自己造自己」嘅兩面：一邊係 AI 幫人類設計芯片，一邊係 AI 幫人類抓漏洞。芯片設計閉環，開始轉起來。</p>
+
+      <img src="hany-2026-12-26-ai-chip-self-design-loop-scene1.webp" alt="AI芯片设计师与硬件工程师在半导体无尘车间讨论芯片设计">
+      <p class="img-caption">圖片由 AI輔助創作（Kwai-Kolors/Kolors）</p>
+
+      <h2>幕一：Jalapeño — 唔再係「買芯片」，係「造芯片」</h2>
+
+      <p>OpenAI 嘅 Jalapeño，係佢哋首款自研推理芯片。關鍵字有三個：GPT 輔助設計、聯合博通、低延遲高吞吐。GPT 輔助設計，意味住 OpenAI 用自己嘅大模型去輔助設計硬件，呢個係「AI 造 AI」嘅第一步；聯合博通，意味住 OpenAI 揀咗一個做網絡芯片、定制芯片嘅老手做拍檔，唔係自己由零開始；低延遲下吞吐達英偉達 Vera Rubin NVL72 嘅 17.1 倍，呢個數字係喺特定場景（推理解碼、低延遲）下比較，唔係全面超越——但呢個「特定場景」正正就係推理市場嘅主戰場。</p>
+
+      <p>我喺 2018 年認識一個做芯片貿易嘅客戶阿Ken，跑深圳、香港兩邊。佢講過一句話：「芯片呢行，唔係賣規格，係賣場景。」OpenAI 而家做嘅嘢，正正就係咁：唔係要造一個「通用之王」，而係造一個「推理場景之王」。Jalapeño 計劃 2026 年底小規模部署，意思係佢哋唔係想一次過取代英偉達，而係想喺自己嘅推理集群入面，用自研芯片做「場景專用」嘅加速。呢個思路，跟我喺外貿行業見過嘅成熟供應商一樣：唔係同巨頭正面硬碰，而係搵一個佢哋睇唔上眼嘅細分場景，做深做透。</p>
+
+      <p>做貿易 26 年，我見過太多「想一步登天、最後死喺半路」嘅創業者。OpenAI 嘅做法係：先小規模部署、先做場景優化、先同博通夾埋一齊做——呢三條，本質上係「進可攻、退可守」。對做 AI 應用、賣 API 嘅人來講，呢個信號好重要：OpenAI 開始自己造芯片，意味住佢哋嘅推理成本會慢慢降，API 價格有機會往下走，但同時對外部算力供應商嘅依賴會變細。</p>
+
+      <img src="hany-2026-12-26-ai-chip-self-design-loop-scene2.webp" alt="AI模型辅助芯片设计：双屏显示GPU架构图与AI代码的全息界面">
+      <p class="img-caption">圖片由 AI輔助創作（Kwai-Kolors/Kolors）</p>
+
+      <h2>幕二：Gemini Titanium — AI 幫你抓漏洞，48 小時挖出上百個</h2>
+
+      <p>谷歌 12 月 16 日發布網絡安全模型 Gemini Titanium，48 小時測試挖出 100+ 個未公開漏洞。呢個數字點解值得講？因為佢展示咗「AI 做安全」嘅能力，唔係得個講字。以前搵漏洞靠人手、靠工具、靠經驗，一個資深安全工程師一個月可能搵到十幾個；而家一個 AI 模型，48 個鐘挖出一百幾個——唔係話 AI 取代安全工程師，而係話 AI 可以幫安全工程師做「前置篩查」，將佢哋嘅時間解放出嚟做更重要嘅嘢。</p>
+
+      <p>呢個係一個好重要嘅信號。我做外貿做咗 26 年，見過太多企業「出事先嚟補救」，例如數據洩漏、供應鏈被黑客入侵、客戶電郵被釣魚。每一次，企業嘅反應都係事後先嚟請人、先嚟買工具、先嚟做合規。而 Gemini Titanium 呢類模型，代表「安全」可以前置：喺開發階段、喺部署之前，就由 AI 幫你掃一輪。呢個唔係細改進，係安全行業嘅工作方式改變。</p>
+
+      <p>對做 AI 應用、賣 API 嘅人來講，呢個意味住：你嘅產品如果唔做安全，客戶遲早會走；你嘅產品如果識得用 AI 做安全，呢個就係你嘅差異化賣點。安全，由「合規成本」變成「競爭力」。呢一點，跟我在外貿行業見過嘅質量認證一模一樣：以前 ISO 係成本，而家 ISO 係入場券。</p>
+
+      <img src="hany-2026-12-26-ai-chip-self-design-loop-scene3.webp" alt="AI安全审计界面：网络安全实验室分析软件漏洞的代码审查屏幕">
+      <p class="img-caption">圖片由 AI輔助創作（Kwai-Kolors/Kolors）</p>
+
+      <h2>幕三：芯片設計閉環 — 「AI 造 AI」嘅飛輪點樣轉</h2>
+
+      <p>Jalapeño 用 GPT 輔助設計，Gemini Titanium 用 AI 挖漏洞——兩件事放埋一齐，就係「AI 自己造自己」嘅完整閉環：AI 幫人類設計芯片，芯片令 AI 跑得更快，更快嘅 AI 再幫人類設計更好嘅芯片。呢個飛輪一旦開始轉，速度只會越來越快。</p>
+
+      <p>呢個閉環對做算力、賣 API 嘅人意味住乜嘢？三點：</p>
+
+      <p><strong>第一，算力嘅性價比會持續提升。</strong> 當 AI 可以幫人類設計芯片，芯片設計週期會縮短、成本會下降、性能會上升。對做算力嘅人來講，你唔需要再擔心「芯片太貴」——你需要擔心嘅係「點樣用得更聰明」。</p>
+
+      <p><strong>第二，API 嘅成本會持續下降。</strong> OpenAI 自己造推理芯片，其中一個目的就係降低推理成本。當推理成本下降，API 價格就有空間往下走。對賣 API 嘅人來講，呢個係好消息：市場會變大，因為更多應用可以負擔得起 AI；但同時係挑戰：你嘅毛利會變薄，因為對手都可能減價。</p>
+
+      <p><strong>第三，安全會成為新嘅護城河。</strong> 當 AI 可以幫你挖漏洞，識得用 AI 做安全嘅企業，會比唔識嘅企業有明顯優勢。呢個唔係「加分項」，係「入場券」——正如我以前做外貿，冇 ISO 認證連報價資格都冇。</p>
+
+      <p>做貿易 26 年，我見過太多「技術改變，但生意模式唔變」嘅企業，最後都係被淘汰。芯片設計閉環轉起嚟，唔單止係技術進步，係成個產業嘅運作方式改變。對做算力、賣 API、做 AI 應用嘅人來講，你要問嘅唔係「AI 會唔會取代我」，而係「我點樣用 AI 令自己更強」。</p>
+
+      <img src="hany-2026-12-26-ai-chip-self-design-loop-scene4.webp" alt="外贸老兵郑哥在办公室看电脑屏幕上的算力成本与API走势">
+      <p class="img-caption">圖片由 AI輔助創作（Kwai-Kolors/Kolors）</p>
+
+      <h2>幕四：鄭哥點評 — AI 自己造自己，你點樣搭上呢班車</h2>
+
+      <p>OpenAI 自研推理芯片 Jalapeño、谷歌 Gemini Titanium 挖漏洞，兩件事放埋一齐，係 2026 年底 AI 產業嘅真實寫照：AI 唔再係「被造嘅產品」，而係「造嘢嘅工具」。呢個轉變，係根本性嘅。</p>
+
+      <p><strong>第一，唔好再問「AI 會唔會取代我」，要問「我點樣用 AI」。 </strong> 我做外貿 26 年，見過太多人抗拒新技術，最後被新技術淘汰。芯片設計閉環轉起嚟，唔係技術嘅事，係思維嘅事。你唔需要識造芯片，你需要識用 AI 嚟做你嘅嘢。</p>
+
+      <p><strong>第二，算力嘅價值會從「擁有」轉向「使用」。 </strong> 當芯片設計閉環令算力性價比提升，擁有算力嘅優勢會變細，使用算力嘅能力會變大。對做算力、賣 API 嘅人來講，你要諗嘅唔係「我擁有幾多張卡」，而係「我點樣用啲卡賺最多錢」。</p>
+
+      <p><strong>第三，安全會成為 AI 應用嘅標準配置。 </strong> Gemini Titanium 48 小時挖出上百漏洞，展示咗 AI 做安全嘅能力。對做 AI 應用嘅人來講，安全唔再係「可選」，係「必須」——正如我以前做外貿，質量認證係入場券一樣。</p>
+
+      <p>節禮日 Boxing Day，歐美聖誕連假，香港嘅街頭仍然熱鬧。我喺旺角嘅辦公室寫呢篇。窗外維港嘅燈火還是咁亮，但 AI 產業嘅燈火，今年特別刺眼。芯片設計閉環轉起嚟，唔係一個新技術，係一個新時代嘅開始——AI 自己造自己，然後造出一個我哋想像唔到嘅世界。做貿易 26 年，我見過傳真機取代電報、電郵取代傳真、互聯網取代電郵，每一次都覺得「呢次唔同」，每一次都挺過來咗。AI 自己造自己，只係下一輪嘅測試。問題唔係 AI 會唔會取代你，而係你肯唔肯用 AI。</p>
+
+      <p>如果你喺做 AI 應用、賣算力、賣 API、或者搞供應鏈，歡迎同我傾。技術係工具，政策係環境，商業模型先係目的。芯片設計閉環會轉，AI 會自己造自己，但外貿人嘅核心能力——學習新嘢、擁抱變化、抓住機會——永遠不變。</p>
+
+      <h2>常見問題 FAQ</h2>
+
+      <p><strong>Q1: OpenAI 自研推理芯片 Jalapeño 對普通用戶有什麼影響？</strong><br>
+      A: 短期內影響有限，因為計劃 2026 年底小規模部署。但中長期，OpenAI 自己造推理芯片可能降低推理成本，令 API 價格有機會下調，最終惠及普通用戶（更低價嘅 AI 服務）。</p>
+
+      <p><strong>Q2: Jalapeño 嘅吞吐達英偉達 Vera Rubin NVL72 嘅 17.1 倍，係唔係代表全面超越英偉達？</strong><br>
+      A: 唔係。呢個數字係喺「低延遲推理」呢個特定場景下比較，唔係全面超越。OpenAI 造嘅係「場景專用芯片」，唔係通用之王。呢個策略同成熟供應商一樣：唔係正面硬碰，而係做深一個細分場景。</p>
+
+      <p><strong>Q3: 谷歌 Gemini Titanium 48 小時挖出上百漏洞，代表 AI 可以取代安全工程師嗎？</strong><br>
+      A: 唔可以取代，但可以大幅提升效率。AI 做「前置篩查」，工程師做「深入分析」，兩者互補。呢個代表安全行業嘅工作方式改變，AI 由「工具」變成「同事」。</p>
+
+      <p><strong>Q4: 對做算力、賣 API 嘅人來講，芯片設計閉環意味住什麼？</strong><br>
+      A: 算力性價比會提升（芯片設計成本下降）、API 成本會下降（推理成本降低）、安全會成為標準配置。你要問嘅唔係「AI 會唔會取代我」，而係「我點樣用 AI 令自己更強」。</p>
+
+      <p>發布於 2026年12月26日 | 鄭哥 Hany</p>
+
+      <img src="hany-portrait.webp" alt="鄭哥 Hany">
+
+      <div class="author-card">
+        <img src="hany-portrait.webp" alt="鄭哥 Hany">
+        <div>
+          <h3>鄭哥 / Hany</h3>
+          <p>90年代大學畢業，26年橫跨電子、家電、服裝、珠寶、教育、AI算力多個行業。做過中學教師、翻譯、外貿，現在搞七善門科技和星辰算力。口頭禪：「點解唔得？」<br>
+          Hany, university grad from the 90s, 26 years across electronics, appliances, fashion, jewelry, education, and AI compute. Former teacher, translator, trader. Now running Qishanmen Tech and Star Compute. Catchphrase: "Why not?"</p>
+        </div>
+      </div>
+    </div>
+    <nav class="prev-next">
+      <a href="post-2026-12-24-chip-export-fund-game.html">← 《一邊收緊管制，一邊賣晶片賺錢：SK海力士 100 億美元基金同日落地》</a>
+      <a href="blog.html">文章列表 →</a>
+    </nav>
+    <div class="post-footer">
+      <div class="tags">
+        <a href="#">OpenAI</a>
+        <a href="#">Jalapeño</a>
+        <a href="#">自研推理芯片</a>
+        <a href="#">芯片设计闭环</a>
+        <a href="#">谷歌</a>
+        <a href="#">Gemini Titanium</a>
+        <a href="#">算力</a>
+        <a href="#">API</a>
+      </div>
+      <div>發布時間：2026-12-26T14:00:00+08:00 | 專題：科技觀察</div>
+    </div>
+  </article>
+  <footer>
+    <a href="https://www.xiaohongshu.com/user/profile/66417912" target="_blank">小紅書同步</a> ·
+    <a href="https://wa.me/85266417912" target="_blank">WhatsApp</a>
+    <br>
+    © 2026 鄭哥 / Hany · 七善門科技 · 星辰算力 · 香港旺角
+  </footer>
+  <script>
+    function toggleLang() {
+      document.body.classList.toggle('en');
+      const btn = document.querySelector('.lang-toggle a');
+      btn.textContent = document.body.classList.contains('en') ? '中文' : 'EN';
+    }
+  </script>
+</body>
+</html>
