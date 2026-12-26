@@ -225,6 +225,53 @@ img { max-width: 100%; height: auto; }
       .social-links { max-width: 320px; }
       .social-links a { flex: 0 1 100%; }
     }
+
+    /* ===== 視頻卡片格 + 共用彈窗播放器（2026-12-26） ===== */
+    .vgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin:0 0 24px; }
+    /* 驗收要求在 1024px 也是 2 欄；單靠 900px 查詢會令 1024px 仍是 3 欄，故補 1024px 一層 */
+    @media (max-width:1024px) { .vgrid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:900px) { .vgrid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:600px) { .vgrid { grid-template-columns:1fr; } }
+    .vcard { display:flex; flex-direction:column; min-width:0; padding:0; background:var(--bg-elevated);
+      border:1px solid var(--border-light); border-radius:var(--radius); overflow:hidden;
+      box-shadow:var(--shadow); cursor:pointer; text-align:left;
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .vcard:hover, .vcard:focus-visible { transform:translateY(-2px); box-shadow:var(--shadow-hover);
+      border-color:var(--border); }
+    .vcard:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .vthumb { position:relative; aspect-ratio:16/9; background:#000; overflow:hidden; }
+    .vthumb img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .4s ease; }
+    .vcard:hover .vthumb img { transform:scale(1.03); }
+    .vplay { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      width:52px; height:52px; border-radius:50%; background:rgba(0,0,0,.55); color:#fff;
+      display:flex; align-items:center; justify-content:center; border:2px solid rgba(255,255,255,.85);
+      transition:background .2s, transform .2s; }
+    .vplay svg { margin-left:3px; }
+    .vcard:hover .vplay { background:var(--accent); transform:translate(-50%,-50%) scale(1.06); }
+    .vdur { position:absolute; right:10px; bottom:10px; background:rgba(0,0,0,.72); color:#fff;
+      font-size:.72rem; line-height:1; padding:5px 8px; border-radius:6px; font-variant-numeric:tabular-nums; }
+    .vbody { padding:14px 16px 16px; display:flex; flex-direction:column; flex:1; }
+    .vbody h3 { font-size:1rem; font-weight:600; line-height:1.4; margin:0 0 6px; }
+    .vdesc { margin:0; font-size:.86rem; line-height:1.65; color:var(--text-secondary); flex:1;
+      overflow-wrap:anywhere; }
+    .vnote { font-size:.9rem; color:var(--text-secondary); line-height:1.7; margin:0 0 8px; }
+    /* 卡片內中英切換保持 inline（site.css 的 .en 在 show-en 時是 block） */
+    .vcard .cn, .vnote .cn { display:inline; }
+    .vcard .en, .vnote .en { display:none; }
+    body.show-en .vcard .cn, body.show-en .vnote .cn { display:none; }
+    body.show-en .vcard .en, body.show-en .vnote .en { display:inline; }
+    .vmodal { position:fixed; inset:0; z-index:2000; display:none; align-items:center;
+      justify-content:center; padding:24px; background:rgba(8,8,16,.88); }
+    .vmodal.open { display:flex; }
+    .vmodal-box { position:relative; width:min(960px,100%); }
+    .vmodal-box video { display:block; width:100%; max-height:82vh; background:#000;
+      border-radius:12px; box-shadow:0 24px 70px rgba(0,0,0,.6); }
+    .vmodal-close { position:absolute; top:-46px; right:0; width:38px; height:38px; border-radius:50%;
+      border:0; background:rgba(255,255,255,.16); color:#fff; font-size:1.15rem; line-height:1; cursor:pointer; }
+    .vmodal-close:hover { background:rgba(255,255,255,.3); }
+    .vmodal-title { color:#fff; font-size:.95rem; margin:10px 2px 0; line-height:1.5; opacity:.9; }
+    body.vmodal-open { overflow:hidden; }
+    @media (max-width:600px) { .vmodal { padding:12px; } .vmodal-close { top:-42px; } }
 </style>
 </head>
 <body data-page="videos">
@@ -310,74 +357,53 @@ img { max-width: 100%; height: auto; }
           <span class="en">City travel · Full-length video</span>
         </div>
       </header>
-      <div class="cn">
-        <figure class="post-figure">
-          <video controls playsinline preload="metadata" poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-ai-short-cover.jpg" style="width:100%;height:auto;border-radius:12px" width="1280" height="720">
-            <source src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-720p-cn.mp4" type="video/mp4">
-            你的瀏覽器唔支援播放影片。
-          </video>
-          <figcaption>由溫哥華 West End 的海堤出發，行過 Sunset Beach 同 English Bay，睇 Laughing Statues 的大笑銅像，再轉入 Denman Street 食土耳其烤肉，然後沿 Coal Harbour 行到 Canada Place，最後上 Bute Street 入金融區。22 分鐘。</figcaption>
-        </figure>
-        <figure class="post-figure">
-          <video controls playsinline preload="metadata" poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-athens-cover.jpg"
-                 style="width:100%;height:auto;border-radius:12px" width="1280" height="720">
-            <source src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-athens-720p-cn.mp4" type="video/mp4">
-            你的瀏覽器唔支援播放影片。
-          </video>
-          <figcaption>由雅典憲法廣場的衛兵換班儀式開始，飲一杯在熱沙上煮的希臘咖啡，再行入中央街市睇肉、魚、橄欖同香料，仲有人用炭火烤八爪魚。之後經過大都會教堂同莫納斯提拉基廣場，坐地鐵去比雷埃夫斯港，最後返到 Ermou 步行街。20 分鐘。</figcaption>
-        </figure>
-        <figure class="post-figure">
-          <video controls playsinline preload="metadata" poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-tokyo-cover.jpg"
-                 style="width:100%;height:auto;border-radius:12px" width="1280" height="720">
-            <source src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-tokyo-720p-cn.mp4" type="video/mp4">
-            你的瀏覽器唔支援播放影片。
-          </video>
-          <figcaption>14 日東京：澀谷十字路口、自動販賣機、有熊、有豬同女僕的咖啡店、相撲道場、世界最大的魚市場，夜晚在新宿 Golden Gai 唱卡拉 OK，還租了一位日本「爺爺」去看 J-pop 演出；其間講到東京的孤獨——一蘭拉麵一人一格，街頭有人賣陪伴。38 分鐘。</figcaption>
-        </figure>
-        <figure class="post-figure">
-          <video controls playsinline preload="metadata" poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-geneva-cover.jpg"
-                 style="width:100%;height:auto;border-radius:12px" width="1280" height="720">
-            <source src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-geneva-720p-cn.mp4" type="video/mp4">
-            你的瀏覽器唔支援播放影片。
-          </video>
-          <figcaption>兩位創作者互相為對方安排一日行程：先在 Victorinox 做一把自己的瑞士軍刀，第二天清晨跳入日內瓦湖，背景就是大噴泉，然後去萬國宮、植物園、食芝士火鍋，再上葡萄園試酒，最後在老城買芝士。13 分鐘。</figcaption>
-        </figure>
-        <p>四條片，四個城市：溫哥華的海堤與 Coal Harbour、雅典的街市與港口、東京的澀谷與新宿、日內瓦的湖邊與葡萄園。</p>
+      <div class="vgrid" id="vgrid">
+        <article class="vcard" role="button" tabindex="0" data-video="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-720p-cn.mp4" data-poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-ai-short-cover.jpg" aria-label="加拿大溫哥華 / Vancouver, Canada · 22 分鐘">
+          <div class="vthumb">
+            <img src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-ai-short-cover.jpg" alt="加拿大溫哥華 / Vancouver, Canada" loading="lazy" width="1280" height="720">
+            <span class="vplay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="vdur"><span class="cn">22 分鐘</span><span class="en">22 min</span></span>
+          </div>
+          <div class="vbody">
+            <h3><span class="cn">加拿大溫哥華</span><span class="en">Vancouver, Canada</span></h3>
+            <p class="vdesc"><span class="cn">由溫哥華 West End 的海堤出發，行過 Sunset Beach 同 English Bay，睇 Laughing Statues 的大笑銅像，再轉入 Denman Street 食土耳其烤肉，然後沿 Coal Harbour 行到 Canada Place，最後上 Bute Street 入金融區。</span><span class="en">A walk from Vancouver's West End seawall past Sunset Beach and English Bay to the Laughing Statues, a Turkish sandwich on Denman Street, then along Coal Harbour to Canada Place and up Bute Street into the financial district.</span></p>
+          </div>
+        </article>
+        <article class="vcard" role="button" tabindex="0" data-video="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-athens-720p-cn.mp4" data-poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-athens-cover.jpg" aria-label="希臘雅典 / Athens, Greece · 20 分鐘">
+          <div class="vthumb">
+            <img src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-athens-cover.jpg" alt="希臘雅典 / Athens, Greece" loading="lazy" width="1280" height="720">
+            <span class="vplay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="vdur"><span class="cn">20 分鐘</span><span class="en">20 min</span></span>
+          </div>
+          <div class="vbody">
+            <h3><span class="cn">希臘雅典</span><span class="en">Athens, Greece</span></h3>
+            <p class="vdesc"><span class="cn">由雅典憲法廣場的衛兵換班儀式開始，飲一杯在熱沙上煮的希臘咖啡，再行入中央街市睇肉、魚、橄欖同香料，仲有人用炭火烤八爪魚。之後經過大都會教堂同莫納斯提拉基廣場，坐地鐵去比雷埃夫斯港，最後返到 Ermou 步行街。</span><span class="en">From the changing of the guard in Syntagma Square to a Greek coffee cooked on hot sand, the central market — meat, fish, olives, spices, an octopus grilling over charcoal — the cathedral, Monastiraki Square, the metro to the port of Piraeus and finally Ermou Street.</span></p>
+          </div>
+        </article>
+        <article class="vcard" role="button" tabindex="0" data-video="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-tokyo-720p-cn.mp4" data-poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-tokyo-cover.jpg" aria-label="日本東京 / Tokyo, Japan · 38 分鐘">
+          <div class="vthumb">
+            <img src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-tokyo-cover.jpg" alt="日本東京 / Tokyo, Japan" loading="lazy" width="1280" height="720">
+            <span class="vplay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="vdur"><span class="cn">38 分鐘</span><span class="en">38 min</span></span>
+          </div>
+          <div class="vbody">
+            <h3><span class="cn">日本東京</span><span class="en">Tokyo, Japan</span></h3>
+            <p class="vdesc"><span class="cn">14 日東京：澀谷十字路口、自動販賣機、有熊、有豬同女僕的咖啡店、相撲道場、世界最大的魚市場，夜晚在新宿 Golden Gai 唱卡拉 OK，還租了一位日本「爺爺」去看 J-pop 演出；其間講到東京的孤獨——一蘭拉麵一人一格，街頭有人賣陪伴。</span><span class="en">Fourteen days in Tokyo: Shibuya Crossing, vending machines, cafés with bears, pigs and maids, a sumo training hall, the world's largest fish market, karaoke in the tiny bars of Shinjuku's Golden Gai, and a rented "grandpa" taken along to a J-pop show; in between, the film keeps coming back to Tokyo's loneliness — Ichiran's one-person ramen booths, companionship sold on the street.</span></p>
+          </div>
+        </article>
+        <article class="vcard" role="button" tabindex="0" data-video="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-geneva-720p-cn.mp4" data-poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-geneva-cover.jpg" aria-label="瑞士日內瓦 / Geneva, Switzerland · 13 分鐘">
+          <div class="vthumb">
+            <img src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-geneva-cover.jpg" alt="瑞士日內瓦 / Geneva, Switzerland" loading="lazy" width="1280" height="720">
+            <span class="vplay" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="vdur"><span class="cn">13 分鐘</span><span class="en">13 min</span></span>
+          </div>
+          <div class="vbody">
+            <h3><span class="cn">瑞士日內瓦</span><span class="en">Geneva, Switzerland</span></h3>
+            <p class="vdesc"><span class="cn">兩位創作者互相為對方安排一日行程：先在 Victorinox 做一把自己的瑞士軍刀，第二天清晨跳入日內瓦湖，背景就是大噴泉，然後去萬國宮、植物園、食芝士火鍋，再上葡萄園試酒，最後在老城買芝士。</span><span class="en">Two creators plan a day for each other in Geneva: first a custom Swiss Army knife at Victorinox, then an early-morning swim in the lake with the Jet d'Eau behind, the UN, the botanical gardens, a pot of cheese fondue, wine up in the vineyards and finally cheese in the old town.</span></p>
+          </div>
+        </article>
       </div>
-      <div class="en">
-        <figure class="post-figure">
-          <video controls playsinline preload="metadata" poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-ai-short-cover.jpg" style="width:100%;height:auto;border-radius:12px" width="1280" height="720">
-            <source src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-720p-cn.mp4" type="video/mp4">
-            Your browser does not support video playback.
-          </video>
-          <figcaption>A walk from Vancouver's West End seawall past Sunset Beach and English Bay to the Laughing Statues, a Turkish sandwich on Denman Street, then along Coal Harbour to Canada Place and up Bute Street into the financial district. 22 min.</figcaption>
-        </figure>
-        <figure class="post-figure">
-          <video controls playsinline preload="metadata" poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-athens-cover.jpg"
-                 style="width:100%;height:auto;border-radius:12px" width="1280" height="720">
-            <source src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-athens-720p-cn.mp4" type="video/mp4">
-            Your browser does not support video playback.
-          </video>
-          <figcaption>From the changing of the guard in Syntagma Square to a Greek coffee cooked on hot sand, the central market — meat, fish, olives, spices, an octopus grilling over charcoal — the cathedral, Monastiraki Square, the metro to the port of Piraeus and finally Ermou Street. 20 min.</figcaption>
-        </figure>
-        <figure class="post-figure">
-          <video controls playsinline preload="metadata" poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-tokyo-cover.jpg"
-                 style="width:100%;height:auto;border-radius:12px" width="1280" height="720">
-            <source src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-tokyo-720p-cn.mp4" type="video/mp4">
-            Your browser does not support video playback.
-          </video>
-          <figcaption>Fourteen days in Tokyo: Shibuya Crossing, vending machines, cafés with bears, pigs and maids, a sumo training hall, the world's largest fish market, karaoke in the tiny bars of Shinjuku's Golden Gai, and a rented "grandpa" taken along to a J-pop show; in between, the film keeps coming back to Tokyo's loneliness — Ichiran's one-person ramen booths, companionship sold on the street. 38 min.</figcaption>
-        </figure>
-        <figure class="post-figure">
-          <video controls playsinline preload="metadata" poster="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-geneva-cover.jpg"
-                 style="width:100%;height:auto;border-radius:12px" width="1280" height="720">
-            <source src="https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/hany-videos/city-travel-geneva-720p-cn.mp4" type="video/mp4">
-            Your browser does not support video playback.
-          </video>
-          <figcaption>Two creators plan a day for each other in Geneva: first a custom Swiss Army knife at Victorinox, then an early-morning swim in the lake with the Jet d'Eau behind, the UN, the botanical gardens, a pot of cheese fondue, wine up in the vineyards and finally cheese in the old town. 13 min.</figcaption>
-        </figure>
-        <p>Four videos, four cities: Vancouver's seawall and Coal Harbour, Athens' markets and port, Tokyo's Shibuya and Shinjuku, and Geneva's lake and vineyards.</p>
-      </div>
+      <p class="vnote"><span class="cn">四條片，四個城市：溫哥華的海堤與 Coal Harbour、雅典的街市與港口、東京的澀谷與新宿、日內瓦的湖邊與葡萄園。</span><span class="en">Four videos, four cities: Vancouver's seawall and Coal Harbour, Athens' markets and port, Tokyo's Shibuya and Shinjuku, and Geneva's lake and vineyards.</span></p>
     </div>
   </article>
 </div></main>
@@ -410,6 +436,16 @@ img { max-width: 100%; height: auto; }
     </div>
 
   </footer>
+
+<!-- 視頻彈窗：共用一個 video 元素，src 只在點擊卡片時設定，關閉即清空 -->
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vmodalTitle" aria-hidden="true">
+  <div class="vmodal-box">
+    <button type="button" class="vmodal-close" id="vmodalClose" aria-label="關閉 / Close">✕</button>
+    <video id="vmodalVideo" controls playsinline preload="metadata"></video>
+    <div class="vmodal-title" id="vmodalTitle"></div>
+  </div>
+</div>
+
 
 <script type="application/ld+json">
 
@@ -585,5 +621,59 @@ function toggleNavPanel(btn){
   }
 }
 </script>
+<script>
+(function () {
+  var modal = document.getElementById('vmodal');
+  var video = document.getElementById('vmodalVideo');
+  var title = document.getElementById('vmodalTitle');
+  var closeBtn = document.getElementById('vmodalClose');
+  var lastCard = null;
+  if (!modal || !video) return;
+
+  function openCard(card) {
+    lastCard = card;
+    video.src = card.getAttribute('data-video');
+    video.poster = card.getAttribute('data-poster') || '';
+    var h = card.querySelector('h3');
+    if (title && h) title.innerHTML = h.innerHTML;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('vmodal-open');
+    try { video.play().catch(function () {}); } catch (e) {}
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('vmodal-open');
+    video.pause();
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.load();
+    if (title) title.innerHTML = '';
+    if (lastCard && lastCard.focus) lastCard.focus();
+    lastCard = null;
+  }
+
+  var cards = document.querySelectorAll('.vcard');
+  for (var i = 0; i < cards.length; i++) {
+    (function (card) {
+      card.addEventListener('click', function () { openCard(card); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          openCard(card);
+        }
+      });
+    })(cards[i]);
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+})();
+</script>
+
 </body>
 </html>
