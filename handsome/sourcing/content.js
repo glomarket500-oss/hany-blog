@@ -86,6 +86,16 @@ var VICKY_CONTENT = {
         en: ["Import-Export", "India Market", "Original Footage"],
         zh: ["进出口贸易", "印度市场", "原始素材"]
       }
+    },
+    {
+      id: "VWtAK6U2CBE",
+      date: "2026-12-28",
+      title: { en: "VWtAK6U2CBE", zh: "VWtAK6U2CBE" },
+      desc: { en: "A sourcing record.", zh: "一条采购现场记录。" },
+      video: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-videos/VWtAK6U2CBE.mp4",
+      poster: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/VWtAK6U2CBE-poster.jpg",
+      tags: { en: ["Sourcing"], zh: ["采购"] },
+      article: "articles/VWtAK6U2CBE.html"
     }
   ],
   articles: [
@@ -134,6 +144,14 @@ var VICKY_CONTENT = {
     },
 
     {
+      slug: "supplier-subcontract-surprise",
+      date: "2026-12-27",
+      href: "articles/supplier-subcontract-surprise.html",
+      title: { en: "The 'Factory Direct' Batch: Half Unusable at Inspection — Vicky Exposes the Subcontracting Trap", zh: "那批「合格」的货，验货时只剩一半能用——Vicky 揭开转外包陷阱" },
+      excerpt: { en: "A 'factory direct' supplier quoted 8% below market — at inspection the 12,000 storage boxes had been subcontracted to three workshops: swapped materials, crooked logos, mixed batches. How Vicky blocked the risk before shipment.", zh: "「自家工厂直供」报价低了 8%，验货时才发现 12,000 套收纳盒被转包给三家小作坊——辅料被偷换、logo 印歪、批次混杂。Vicky 如何在发货前把风险挡下。" },
+      tag: { en: "Sourcing Risk", zh: "代采购风险" }
+    },
+    {
       slug: "factory-visit-inspection",
       date: "2026-12-25",
       href: "articles/factory-visit-inspection.html",
@@ -143,6 +161,14 @@ var VICKY_CONTENT = {
         zh: "2026 年 12 月，Vicky 陪德国客户 Mr. Hale 验厂，发现「工厂」其实是贸易公司外包，验货失败后重新找厂，赶在春节前装柜。一个代采购的真实故事。"
       },
       tag: { en: "Experience", zh: "经验分享" }
+    },
+    {
+      slug: "VWtAK6U2CBE",
+      date: "2026-12-28",
+      href: "articles/VWtAK6U2CBE.html",
+      title: { en: "VWtAK6U2CBE", zh: "VWtAK6U2CBE" },
+      excerpt: { en: "A sourcing record.", zh: "一条采购现场记录。" },
+      tag: { en: "Guide", zh: "实操指南" }
     }
   ]
 };
