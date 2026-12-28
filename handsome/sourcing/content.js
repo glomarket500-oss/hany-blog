@@ -96,6 +96,16 @@ var VICKY_CONTENT = {
       poster: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/VWtAK6U2CBE-poster.jpg",
       tags: { en: ["Sourcing"], zh: ["采购"] },
       article: "articles/VWtAK6U2CBE.html"
+    },
+    {
+      id: "L_1KLnyWbtw",
+      date: "2026-12-28",
+      title: { en: "L_1KLnyWbtw", zh: "L_1KLnyWbtw" },
+      desc: { en: "A sourcing record.", zh: "一条采购现场记录。" },
+      video: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-videos/L_1KLnyWbtw.mp4",
+      poster: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/L_1KLnyWbtw-poster.jpg",
+      tags: { en: ["Sourcing"], zh: ["采购"] },
+      article: "articles/L_1KLnyWbtw.html"
     }
   ],
   articles: [
@@ -167,6 +177,14 @@ var VICKY_CONTENT = {
       date: "2026-12-28",
       href: "articles/VWtAK6U2CBE.html",
       title: { en: "VWtAK6U2CBE", zh: "VWtAK6U2CBE" },
+      excerpt: { en: "A sourcing record.", zh: "一条采购现场记录。" },
+      tag: { en: "Guide", zh: "实操指南" }
+    },
+    {
+      slug: "L_1KLnyWbtw",
+      date: "2026-12-28",
+      href: "articles/L_1KLnyWbtw.html",
+      title: { en: "L_1KLnyWbtw", zh: "L_1KLnyWbtw" },
       excerpt: { en: "A sourcing record.", zh: "一条采购现场记录。" },
       tag: { en: "Guide", zh: "实操指南" }
     }
