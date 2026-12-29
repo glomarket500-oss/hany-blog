@@ -110,6 +110,14 @@ var VICKY_CONTENT = {
   ],
   articles: [
     {
+      slug: "smart-shower-bathtub-quote",
+      date: "2026-12-29",
+      href: "articles/smart-shower-bathtub-quote.html",
+      title: { en: "Two Smart Showers and a 1.6 m Bathtub: Inside an Inquiry-to-Quotation", zh: "两台智能花洒、一个 1.6 米浴缸：从询盘到报价的全过程" },
+      excerpt: { en: "A client sent two photos: a smart shower with music and a 1.6 m whirlpool bathtub. Hours later, a video and a price list went back. This is what a quotation is made of.", zh: "一位客户发来两张图片：一台带音乐的智能花洒，一个 1.6 米的按摩浴缸。几小时后，一份视频和一份报价单发了回去。一份报价里到底有什么。" },
+      tag: { en: "Case Study", zh: "真实案例" }
+    },
+    {
 
       slug: "my-first-deal",
 
