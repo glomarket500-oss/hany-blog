@@ -214,7 +214,7 @@ h1{font-family:var(--font-head);font-size:clamp(26px,3vw,36px);line-height:1.15;
     (function (code) {
       var btn = document.getElementById('lang-' + code);
       if (btn) btn.addEventListener('click', function () { apply(code); });
-    })(code);
+    })(LANGS[c]);
   }
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
