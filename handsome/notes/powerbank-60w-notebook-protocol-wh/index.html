@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>60W 充电宝带笔记本，问题在协议协商，不在瓦数 | 涵哥（Alan）· 16 岁</title>
+<meta name="description" content="今天贝尔金 UltraCharge Pro 在国内开售（半固态、单口 60W、三口同时只有 30W），中午有人拆了华为 P0024 自带线那款（20000mAh、双向 100W、72.52Wh、两颗 ATL 软包串联）。带笔记本这件事，难的不是标多少瓦，是笔记本肯不肯跟它谈成那个电压。">
+<link rel="canonical" href="https://www.gulangma.com/notes/powerbank-60w-notebook-protocol-wh/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="60W 充电宝带笔记本，问题在协议协商，不在瓦数 | 涵哥（Alan）· 16 岁">
+<meta property="og:description" content="今天贝尔金 UltraCharge Pro 在国内开售（半固态、单口 60W、三口同时只有 30W），中午有人拆了华为 P0024 自带线那款（20000mAh、双向 100W、72.52Wh、两颗 ATL 软包串联）。带笔记本这件事，难的不是标多少瓦，是笔记本肯不肯跟它谈成那个电压。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/powerbank-60w-notebook-protocol-wh-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/powerbank-60w-notebook-protocol-wh/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero notes">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">Powering a Laptop From a Power Bank Is a Protocol Problem, Not a Wattage Problem</span><span class="t-cn">60W 充电宝带笔记本，问题在协议协商，不在瓦数</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">Belkin launched a 60W power bank at home today; a Huawei teardown showed two pouch cells in series. The wattage is easy. Getting the laptop to negotiate the right voltage is not.</span><span class="t-cn">今天贝尔金在国内上架半固态充电宝，单口 60W；今天中午有人拆了华为 100W 自带线那款，里面是两颗软包串联。瓦数不难，难的是笔记本肯不肯跟它谈成那个电压。</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-29 15:01:13</span><span class="t-cn">发布于 2026-12-29 15:01:13</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/powerbank-60w-notebook-protocol-wh-cover.webp" alt="一只白色充电宝斜放在浅木纹桌面上，右侧三个黑色接口，一根白线绕在旁边" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">Cover · A white power bank lying at an angle on pale wood grain, three black ports on its right edge, a white cable curled beside it</span><span class="t-cn">封面 · 一只白色充电宝斜放在浅木纹桌面上，右侧三个黑色接口，一根白线绕在它身侧</span><span class="cover-time">封面 · Cover · 2026-12-29 15:01:13</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><h2 class="story-chapter"><span class="story-num">01</span><span>今天两条新闻，说的是同一件事</span></h2>
+<p class="dropcap">12 月 28 日，贝尔金在国内市场推出 UltraCharge Pro 移动电源，10000mAh，机身三个 USB 接口，用半固态电池（BoostSolid Cell），单口使用时最高输出 60W，官方写的是「可用于笔记本和掌机补电」；但规格表里还有一行更要紧的：三口同时工作时，总输出 30W（ITBear，2026-12-29 02:17）。整机最大输入 40W。</p>
+<p>同一天中午，有人把华为那款自带线全能充智能移动电源拆了。型号 P0024，20000mAh，双向 100W，总输出 106W Max，机身约 116.34×66.74×27.43mm，重约 358.8g，额定能量 72.52Wh，过了 3C；电池组是两颗 ATL C16281B 软包电芯串联，单颗标称 3.7V、9840mAh、36.4Wh（szthrk.cn，2026-12-29 14:12）。</p>
+<p>一条是新货上架，一条是旧款被剖开。两件事凑在 12 月 29 日这天，指向的是同一个地方：**60W 以上这一档充电宝的门槛，已经不在「能不能做到 60W」，而在「这 60W 怎么分、怎么谈成」。**</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>60W 和 30W，中间隔着一次协商</span></h2>
+<p>我先把贝尔金那组数字摆出来看：单口 60W，三口一起用总共 30W。</p>
+<p>这不是「功率不够」，这是**协商没谈成**。</p>
+<p>一台笔记本插上去，第一件事不是灌电，是双方说话。充电宝报自己支持哪些电压档，笔记本说要哪一档，两边对上了，才开始按那个电压跑电流。这个来回在 USB PD 里叫协商。谈成了，笔记本拿 20V，60W 就是 20V×3A，稳稳的；谈不成，它退回 5V，那 60W 就变成 5V 那档的十几瓦，机器只会告诉你「正在充电」，然后一晚上都充不满。</p>
+<p>所以「单口 60W、三口 30W」这句话，翻译成大白话是：**你单独插一台笔记本，它有机会谈到 20V，拿到 60W；你插三台，它必须先把总预算切成三份，谁也别想拿满。**</p>
+<p>我自己的判断是：**给笔记本供电这一档，「单口最高瓦数」这个参数大概率会越来越不值钱，而「多口同时用的分配表」会变成买不买的真正依据**。这个判断成立的条件是——大家开始拿「笔记本加手机同时充，笔记本还能不能保住 60W」去验收，而不是看详情页那个最大的数字；反向信号是，如果哪天动态功率分配做到「每加一个口都不影响主口瓦数」，那这张分配表就不再是分水岭，而是标配，我这话说得就早了。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>半固态和软包串联，是两条不同的账</span></h2>
+<p>贝尔金那款用的是半固态电池。半固态的说法是电解质里固体成分更多，同容量下体积和重量能压小一点，代价是制造成本更高（ITBear 那篇原文就是这么写的，我没实测，只转述它的说法）。</p>
+<p>华为 P0024 走的是另一条路：两颗软包串联，单颗 36.4Wh，串起来 74.0Wh 典型、72.52Wh 额定，电芯能量密度 343Wh/L（szthrk.cn 那篇拆解）。这个 343Wh/L 是关键——它决定了 20000mAh 能做进 27.43mm 的厚度里，还要塞得下双层 PCBA、石墨散热贴和那条提手式自带线。</p>
+<p>一个是换化学体系，一个是把现有体系用到极致。这两条路都能走，但账不一样。</p>
+<p>我算了一下这组数字。两颗软包单颗 36.4Wh，标称 3.7V，也就是单颗约 9840mAh，串起来额定 72.52Wh；整机 358.8 克，摊到每 Wh 约 4.95 克。贝尔金那款 10000mAh、整机输入 40W，半固态把体积重量压下来的那部分，正好拿去换「单口 60W」这个功率——同一台机器里，能量、功率、体积三者是抢同一笔预算的。这就是为什么你会看到「标 60W 的往往容量偏小、标 20000mAh 的往往功率上不去」：它们不是在比谁强，是在分同一笔账。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-60w-notebook-protocol-wh-scene1.webp" alt="一排竖起来的圆柱电芯，顶端圆形正极朝上，落在深色背景上" loading="eager"><figcaption><span class="t-en">Cylindrical battery cells standing upright in a row, round positive terminals facing up, on a dark background</span><span class="t-cn">一排竖起来的圆柱电芯，顶端圆形正极朝上，落在深色背景上</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">04</span><span>航空那条线，卡的是 Wh 不是 W</span></h2>
+<p>我注意到一个容易被忽略的点：华为 P0024 的额定能量是 72.52Wh，这个数被写进了拆解稿，也被写进了 3C 认证那一栏。</p>
+<p>为什么反复强调它？因为航空规则卡的是**能量**，单位是 Wh，不是功率 W。</p>
+<p>100Wh 大约对应 27000mAh 那一档。市面上绝大多数 20000mAh 的百瓦级充电宝，额定能量在 70 到 76Wh 之间，72.52Wh 是这条带的正常值。你想把容量往上堆到 100Wh 以上，功率自然跟着上去，但登机这件事立刻变复杂。</p>
+<p>这里有个反直觉的地方：**功率做大不难，能量做大才难。** 60W 是电压和电流谈出来的，20000mAh 是电芯一节一节码出来的。前者是协议问题，后者是物理问题。所以你会看到今天这两条新闻里的产品，功率都不算激进（60W、100W），但能量都老老实实压在 100Wh 以内——10000mAh 的 36Wh、20000mAh 的 72.52Wh。</p>
+<p>我的判断是：**60W 以上这一档，主流产品大概率会继续把额定能量卡在 100Wh 以内，用「不用批准、直接随身」当卖点**。成立条件是机场和赛场对「超 100Wh 未经批准」「无 3C 标识」的抽查继续变严，旅客被拦一次就记住；反向信号是，如果出现专门给 100Wh 以上开的承运通道，或者规则明确放宽，那卡 100Wh 的动力就弱了，我这条就得改。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>拆机稿里最值钱的一行，往往不是瓦数</span></h2>
+<p>我把今天那篇华为拆解读了几遍。写它的人把电芯型号、BMS 芯片、NTC 热敏电阻探头、泡棉缓冲、双层 PCBA 全写了。</p>
+<p>但对我来说最值钱的一行，是「单节电芯状态可视」。</p>
+<p>这句话的意思是：充电宝能告诉你**里面那一颗**电芯现在多少伏、多少度。不是整包一个数，是一颗一颗报。</p>
+<p>这跟 60W 有什么关系？关系很大。两颗电芯串联，如果一颗先衰减、一颗还健康，整包的可用容量就不是两颗的平均，而是被那颗差的决定。你标 20000mAh，实际能放出来的可能只有一半多，而用户看不出来，只觉得「这充电宝怎么这么不禁用」。</p>
+<p>单节可视加主动均衡，就是把这件事摊开给你看。华芯智源那颗锂电管理芯片，带高精度 ADC、充放电硬件保护、电芯主动均衡，还有 SHA256/ECC 的安全加密认证（szthrk.cn 原文）。这些词听着像参数表，但它们真正回答的问题是：**这台机器用到第二年，你怎么知道它还好不好。**</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-60w-notebook-protocol-wh-scene2.webp" alt="一只白色充电宝平放在浅米色丝绸布料上，右侧三个黑色接口" loading="eager"><figcaption><span class="t-en">A white power bank lying flat on pale beige satin fabric, three black ports on its right edge</span><span class="t-cn">一只白色充电宝平放在浅米色丝绸布料上，右侧三个黑色接口</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我自己的结论：先看能不能谈成，再看能撑多久</span></h2>
+<p>我 16 岁，买不起 1299 元的旗舰移动电源，但我看今天这两条新闻看明白一件事：**带笔记本这件事，难的不是标多少瓦，是笔记本肯不肯跟它谈成那个电压，以及这台机器用到明年还剩多少。**</p>
+<p>所以真要我挑，我的顺序是：</p>
+<p>先看协商。单口 60W 是不是能在 20V 档拿到，多口同时用的分配表写没写清楚——这决定你「现在能不能用」。</p>
+<p>再看能量。额定能量在 100Wh 以内、有 3C、能查到编码——这决定你「能不能带上飞机、能不能过检」。</p>
+<p>最后才看电芯和 BMS。单节可视、主动均衡、热敏电阻探头在不在——这决定你「明年还灵不灵」。</p>
+<p>那个最大的标称瓦数，排最后。它是最容易被参数页放大、也最容易被实际场景打回的数字。</p>
+<p>我的判断是：**给笔记本供电的充电宝，下一步大概率不是继续往上堆瓦数，而是把「单口能谈到多少瓦 + 多口分配表 + 额定能量卡在 100Wh 以内 + 单节状态可视」做成高端款的标配**。成立条件是消费者开始用「能不能同时充、能不能上飞机、能不能用满三年」验收，而不是看参数页那个最大功率；反向信号是，如果出现一款瓦数很大、既没有单节可视也没有明确分配表还能卖爆的机型，说明价格把这几件事压下去了，那我这套排序就得重新想。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
