@@ -216,7 +216,7 @@ figcaption{margin-top:10px;font-size:13px;color:var(--text-3);text-align:center}
     (function (code) {
       var btn = document.getElementById('lang-' + code);
       if (btn) btn.addEventListener('click', function () { apply(code); });
-    })(code);
+    })(LANGS[c]);
   }
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
