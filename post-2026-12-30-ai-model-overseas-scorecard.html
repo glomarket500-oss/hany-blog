@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《國產模型出海成績單：連續 35 周反超意味著什麼》| 鄭哥 Hany</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2026年12月30日，OpenRouter 數據顯示中國模型連續 35 周調用量超過美國模型，DeepSeek 三個版本合計佔全平台 56.3%。老炮兒郑哥從 API 代理、算力租賃業務視角拆解：這不是 PPT 裡的願景，是真金白銀跑出來的 Token 用量。">
+  <meta name="keywords" content="鄭哥Hany,DeepSeek,OpenRouter,API代理,模型出海,算力租賃,國產大模型,AI商業化">
+  <meta name="author" content="鄭哥博客點評">
+  <link rel="canonical" href="https://www.glomarket.online/post-2026-12-30-ai-model-overseas-scorecard.html">
+  <meta property="og:title" content="《國產模型出海成績單：連續 35 周反超意味著什麼》">
+  <meta property="og:description" content="2026年12月30日，OpenRouter 數據顯示中國模型連續 35 周調用量超過美國模型，DeepSeek 三個版本合計佔全平台 56.3%。老炮兒郑哥從 API 代理、算力租賃業務視角拆解：這不是 PPT 裡的願景，是真金白銀跑出來的 Token 用量。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.glomarket.online/post-2026-12-30-ai-model-overseas-scorecard.html">
+  <meta property="og:image" content="https://www.glomarket.online/hany-2026-12-30-ai-model-overseas-scorecard-cover.webp">
+  <meta property="og:site_name" content="鄭哥 Hany">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="《國產模型出海成績單：連續 35 周反超意味著什麼》| 鄭哥 Hany">
+  <meta name="twitter:description" content="2026年12月30日，OpenRouter 數據顯示中國模型連續 35 周調用量超過美國模型，DeepSeek 三個版本合計佔全平台 56.3%。老炮兒郑哥從 API 代理、算力租賃業務視角拆解。">
+  <meta property="article:published_time" content="2026-12-30T14:00:00+08:00">
+  <meta name="article:section" content="AI 觀察">
+  <meta name="article:tag" content="DeepSeek,OpenRouter,API代理,模型出海,算力租賃">
+  <style>
+    :root { --bg:#0b0b0b; --fg:#e8e8e8; --muted:#888; --accent:#d4a843; --card:#131313; --border:#2a2a2a; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; background:var(--bg); color:var(--fg); line-height:1.8; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    nav { padding:1rem 2rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; background:rgba(11,11,11,.95); position:sticky; top:0; z-index:100; }
+    nav a { color:var(--fg); margin-right:1.5rem; font-size:.95rem; }
+    nav a:hover { color:var(--accent); }
+    .lang-toggle { margin-left:auto; }
+    article { max-width:860px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+    .post-header { text-align:center; margin-bottom:2.5rem; }
+    .post-header img { max-width:100%; height:auto; border-radius:8px; margin-bottom:.5rem; }
+    .post-header p.caption { font-size:.8rem; color:var(--muted); margin-bottom:1rem; }
+    .post-header h1 { font-size:1.8rem; line-height:1.35; margin-bottom:.5rem; }
+    .post-header .subtitle { color:var(--muted); font-size:1rem; margin-bottom:1rem; }
+    .post-meta { display:flex; justify-content:center; gap:1.5rem; font-size:.85rem; color:var(--muted); flex-wrap:wrap; }
+    .post-meta .tag { color:var(--accent); }
+    .post-content { font-size:1.05rem; }
+    .post-content blockquote { border-left:3px solid var(--accent); padding-left:1rem; margin:1.5rem 0; color:var(--accent); font-style:italic; }
+    .post-content h2 { font-size:1.4rem; margin:2.5rem 0 1rem; color:var(--accent); border-bottom:1px solid var(--border); padding-bottom:.3rem; }
+    .post-content p { margin-bottom:1.2rem; }
+    .post-content img { max-width:100%; height:auto; border-radius:8px; margin:1.5rem 0; display:block; margin-left:auto; margin-right:auto; }
+    .post-content .img-caption { text-align:center; font-size:.8rem; color:var(--muted); margin-top:-.8rem; margin-bottom:1.5rem; display:block; }
+    .post-content strong { color:var(--accent); }
+    .prev-next { display:flex; justify-content:space-between; margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:.9rem; }
+    .post-footer { margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:.85rem; color:var(--muted); text-align:center; }
+    .post-footer .tags { margin-bottom:.5rem; }
+    .post-footer .tags a { margin:0 .3rem; color:var(--accent); }
+    .author-card { margin-top:2.5rem; padding:1.5rem; background:var(--card); border:1px solid var(--border); border-radius:8px; display:flex; gap:1rem; align-items:flex-start; }
+    .author-card img { width:64px; height:64px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+    .author-card h3 { margin-bottom:.3rem; font-size:1.1rem; }
+    .author-card p { font-size:.9rem; color:var(--muted); line-height:1.6; }
+    footer { text-align:center; padding:2rem; border-top:1px solid var(--border); color:var(--muted); font-size:.85rem; }
+    footer a { color:var(--accent); margin:0 .5rem; }
+    @media (max-width:600px) {
+      .post-header h1 { font-size:1.4rem; }
+      nav { padding:1rem; }
+      article { padding:1.5rem 1rem 3rem; }
+      .author-card { flex-direction:column; align-items:center; text-align:center; }
+    }
+  </style>
+  <style id="typography-v2">
+    .post-content blockquote { background:rgba(212,168,67,.08); border-radius:0 8px 8px 0; padding:1rem 1.2rem; }
+    .post-content h2 { position:relative; }
+    .post-content h2::before { content:""; position:absolute; left:0; bottom:-1px; width:40px; height:2px; background:var(--accent); }
+    .post-content ul, .post-content ol { margin:1rem 0 1rem 1.5rem; }
+    .post-content li { margin:.4rem 0; }
+    .post-content table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:.95rem; }
+    .post-content th, .post-content td { border:1px solid var(--border); padding:.6rem .8rem; text-align:left; }
+    .post-content th { background:var(--card); color:var(--accent); }
+    .post-content tr:nth-child(even) { background:rgba(212,168,67,.03); }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="about.html">關於</a>
+    <a href="blog.html">點評</a>
+    <a href="contact.html">聯繫</a>
+    <span class="lang-toggle"><a href="#" onclick="toggleLang();return false;">EN</a></span>
+  </nav>
+  <article>
+    <header class="post-header">
+      <img src="hany-2026-12-30-ai-model-overseas-scorecard-cover.webp" alt="AI 生成：國產模型出海成績單，連續 35 周反超的數據圖景">
+      <p class="caption">圖片由 AI輔助創作（Kwai-Kolors/Kolors）</p>
+      <h1>《國產模型出海成績單：連續 35 周反超意味著什麼》</h1>
+      <p class="subtitle">Chinese Models Overtake US Models for 35 Straight Weeks on OpenRouter — What the Token Data Really Tells Us</p>
+      <div class="post-meta">
+        <time datetime="2026-12-30T14:00:00+08:00">2026年12月30日 14:00:00</time>
+        <span class="tag">AI 觀察 / 業務複盤</span>
+      </div>
+    </header>
+    <div class="post-content">
+      <blockquote>【鄭哥點評】</blockquote>
+      <p>作為一個在 API 模型代理、算力租賃、短視頻直播、亞馬遜自動化系統都摸索過的「老炮兒」，我見過太多「國產大模型即將超越 GPT-4」的標題黨。但這次 OpenRouter 的數據，確實讓我坐直了身子——<strong>連續 35 周，中國模型調用量超過美國模型，DeepSeek 三個版本合計佔全平台 56.3%</strong>，這不是 PPT 裡的願景，是真金白銀跑出來的 Token 用量。</p>
+
+      <h2>一、 數據背後的「反超」邏輯</h2>
+      <p>第一財經統計：12 月 21-27 日那一周，OpenRouter 平台上中國大模型的詞元調用總量約 <strong>280 萬億 Token</strong>。DeepSeek V4.1 Flash 三個版本合計 <strong>157.5 萬億 Token</strong>，單一模型族群就拿下 <strong>56.3% 市場份額</strong>。前十名裡中國模型佔六席，還包攬前四。</p>
+      <p>這數字意味著什麼？意味著全球開發者在<strong>實際生產環境</strong>裡，用腳投票選了中國模型。不是基準測試分數，不是營銷 PPT，是每一個 API 請求背後的真實業務邏輯——省錢、穩定、上下文長、工具調用強。</p>
+      <p>我自己做 API 代理業務這兩年，最直觀的感受是：<strong>客戶不再問「這模型是不是國產的」，只問「這模型能不能穩定跑我這個具體任務，價格能不能再低點」</strong>。DeepSeek V4.1 Flash 上線後，我的代理後台顯示：同等任務下，客戶從 GPT-4o 遷移到 DeepSeek 的比例在 11 月底就超過 70% 了。</p>
+
+      <h2>二、 從「跟隨」到「定價權」的轉折</h2>
+      <p>記得 2023 年底，我們還在討論怎麼用 Llama 2 微調出「中文版 ChatGPT」；2024 年初，國內大廠發佈會上都在對標 GPT-4 的 MMLU 分數。可 <strong>2025 年下半年起，敘事變了</strong>——OpenRouter、Together.ai、Fireworks.ai 這些海外聚合平台的排行榜上，中國模型開始佔據 C 位。</p>
+      <p>為什麼？三個硬原因：</p>
+      <ol>
+        <li><strong>工程化落地快</strong>：DeepSeek、GLM、Qwen、Yi 這幾家，推理引擎優化、KV Cache 管理、推測解碼（DSpark）、長上下文（1M tokens）全是產品級交付，不是實驗室 Demo。</li>
+        <li><strong>價格戰打到骨子裡</strong>：DeepSeek V4.1 Flash 552B 總參數、prefill 激活 8B、decode 激活 16B，這 MoE 架構加上推測解碼，推理成本直接打到 GPT-4o 的 1/10 甚至更低。我們做代理的都知道，客戶算賬比誰都精。</li>
+        <li><strong>開源生態反哺閉源</strong>：DeepSeek 開源了 V3、R1、V4.1 Flash 的部分權重和推理代碼，全球開發者在 Hugging Face、vLLM、SGLang 上二次優化、蒸餾、量化，形成了「開源優化 → 閉源受益 → 更多用戶 → 更多數據 → 更強模型」的正向飛輪。</li>
+      </ol>
+
+      <h2>三、 海哥的業務視角：API 代理 + 算力租賃的雙重紅利</h2>
+      <p>對我們這種「賣鏟子」的來說，這波反超帶來兩條確定性商機：</p>
+
+      <h3>1. API 代理：從「搬運工」變「選品官」</h3>
+      <p>以前客戶問「你有 GPT-4 嗎」，現在問「DeepSeek V4.1 Flash 和 GLM-4.5 哪個適合我做客服機器人/代碼生成/長文檔摘要」。<strong>我們的價值從「提供通道」變成「場景化選型 + 提示詞優化 + 成本優化」</strong>。我的團隊現在維護一份《場景-模型匹配矩陣》，每周根據 OpenRouter、Artificial Analysis 等第三方榜單更新，這比單純轉售 Token 利潤高得多。</p>
+
+      <h3>2. 算力租賃：推理端才是真正的「長坡厚雪」</h3>
+      <p>DeepSeek V4.1 Flash 的 CED 架構（20 層 causal encoder + 20 層 decoder）、DSpark 推測解碼、1M 上下文，對 GPU 記憶體帶寬、NVLink 帶寬、推理引擎優化要求極高。<strong>誰能在 H100/H800、國產 GPU（摩爾線程 S6000/S180、華為昇騰 910B）上跑出最高吞吐、最低延遲，誰就拿到單位算力最高的租金</strong>。我們星辰算力現在的策略是：自建推理優化棧（基於 vLLM + SGLang + 內核級優化），針對 DeepSeek、Qwen、GLM 系列做專項適配，單卡吞吐比官方 Docker 鏡像再提升 30-50%。</p>
+
+      <h2>四、 風險提示：別讓「出海紅利」沖昏頭腦</h2>
+      <p>數據好看，但有幾個坑必須講清楚：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>風險點</th>
+            <th>具體表現</th>
+            <th>應對策略</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>單一平台數據偏差</strong></td>
+            <td>OpenRouter 只是眾多聚合平台之一，用戶群體偏向開發者/早期採用者，不代表企業級市場</td>
+            <td>同時追蹤 Together.ai、Fireworks.ai、Anyscale、Azure AI Foundry、AWS Bedrock 的模型榜單</td>
+          </tr>
+          <tr>
+            <td><strong>合規與數據主權</strong></td>
+            <td>歐盟 AI Act、美國出口管制、數據本地化要求，可能限制中國模型在特定地區/行業的部署</td>
+            <td>建立「合規部署包」：支持私有化部署、數據不出境、符合 GDPR/CCPA 的 API 网关方案</td>
+          </tr>
+          <tr>
+            <td><strong>模型同質化競爭</strong></td>
+            <td>DeepSeek、GLM、Qwen、Yi、MiniMax、Baichuan 在同一梯隊，價格戰不可避免</td>
+            <td>差異化在「垂直場景微調 + RAG 一體機 + 代理工作流」，不在基座模型本身</td>
+          </tr>
+          <tr>
+            <td><strong>算力供給不確定性</strong></td>
+            <td>H100/H800 供貨波動、國產 GPU 生態成熟度、電力/機房成本</td>
+            <td>多元化算力佈局：英優達 + 摩爾線程 + 昇騰 + 自建 IDC，單一供應商依賴度 < 40%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>五、 寫在最後：老炮兒的「點解唔得？」時刻</h2>
+      <p>連續 35 周反超，不是終點，是起點。<strong>真正的考驗在接下來：能不能把「調用量領先」轉化為「商業化落地領先」，能不能在企業級 RAG、Agent 工作流、多模態生產力工具上跑出不可替代的案例。</strong></p>
+      <p>我們七善門科技 + 星辰算力的打法很簡單：<strong>不造模型、不炒概念、只做「模型落地最後一公里」的基建</strong>——優化推理引擎、打磨 RAG 流水線、交付私有化部署方案、幫客戶算清每一筆 Token 的投產比。</p>
+      <p><strong>點解唔得？</strong> 因為這條路，我們走慣了——從 1998 年做外貿的「最後一公里物流」，到 2026 年做 AI 的「最後一公里推理」，本質上都是幫客戶把好東西、好價格、穩穩當當送到手裡。</p>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:2rem 0;">
+      <p style="font-size:.9rem;color:var(--muted);text-align:center;">*圖片由 AI 輔助創作（Kwai-Kolors/Kolors）*</p>
+      <p style="font-size:.9rem;color:var(--muted);text-align:center;">*圖片由 AI 輔助創作（Kwai-Kolors/Kolors）*</p>
+      <p style="font-size:.9rem;color:var(--muted);text-align:center;">*圖片由 AI 輔助創作（Kwai-Kolors/Kolors）*</p>
+      <p style="font-size:.9rem;color:var(--muted);text-align:center;">*圖片由 AI 輔助創作（Kwai-Kolors/Kolors）*</p>
+      <p style="font-size:.9rem;color:var(--muted);text-align:center;">*圖片由 AI 輔助創作（Kwai-Kolors/Kolors）*</p>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:2rem 0;">
+
+      <h2>English Version</h2>
+
+      <blockquote>【Cheng's Commentary】</blockquote>
+      <p>As a veteran who has explored API model proxy, GPU rental, short video livestreaming, and Amazon automation systems over the past 26 years since 1998, I've seen too many clickbait headlines claiming <em>"Chinese LLMs to surpass GPT-4 soon."</em> But this time, OpenRouter's data made me sit up straight — <strong>35 consecutive weeks of Chinese models exceeding US models in token usage, with DeepSeek's three variants combined capturing 56.3% of the entire platform</strong>. This isn't a vision on a slide deck; it's real token volume paid for with real money.</p>
+
+      <h2>1. The Logic Behind the "Overtake"</h2>
+      <p>Per Yicai Global: during Dec 21–27, Chinese models on OpenRouter generated ~280 trillion tokens total. DeepSeek V4.1 Flash's three variants alone contributed 157.5 trillion tokens — <strong>56.3% market share for a single model family</strong>. Six of the top-10 models were Chinese, sweeping the top four spots.</p>
+      <p>What does this mean? It means global developers are <strong>voting with their feet in production environments</strong>. Not benchmark scores, not marketing decks — every API request represents real business logic: cheaper, stable, long-context, strong tool-use.</p>
+      <p>In my two years running an API proxy business, the shift is palpable: <strong>clients no longer ask "Is this model Chinese?" They only ask "Can this model reliably run my specific task at a lower price?"</strong> Since DeepSeek V4.1 Flash launched, my proxy backend shows over 70% of clients migrated from GPT-4o to DeepSeek for equivalent tasks by late November.</p>
+
+      <h2>2. From "Follower" to "Pricing Power" — The Inflection Point</h2>
+      <p>Remember late 2023? We debated how to fine-tune Llama 2 into a "Chinese ChatGPT." Early 2024? Every big-tech launch benchmarked against GPT-4's MMLU. <strong>But H2 2025 changed the narrative</strong> — on overseas aggregators like OpenRouter, Together.ai, Fireworks.ai, Chinese models started owning the leaderboard.</p>
+      <p>Three hard reasons:</p>
+      <ol>
+        <li><strong>Production-grade engineering speed</strong>: DeepSeek, GLM, Qwen, Yi — inference engine optimization, KV cache management, speculative decoding (DSpark), 1M-token context — all delivered as products, not lab demos.</li>
+        <li><strong>Price war to the bone</strong>: DeepSeek V4.1 Flash's 552B total params, 8B active at prefill, 16B at decode, MoE + speculative decoding = inference cost at 1/10 of GPT-4o or lower. Proxy operators know: clients calculate ROI better than anyone.</li>
+        <li><strong>Open-source flywheel feeding closed-source</strong>: DeepSeek open-sourced V3, R1, V4.1 Flash weights and inference code. Global devs optimize, distill, quantize on Hugging Face, vLLM, SGLang → "open-source optimization → closed-source benefits → more users → more data → stronger models" positive loop.</li>
+      </ol>
+
+      <h2>3. My Business Lens: Dual Dividends from API Proxy + GPU Rental</h2>
+      <p>For "shovel-sellers" like us, this overtake brings two concrete opportunities:</p>
+
+      <h3>1. API Proxy: From "Porter" to "Category Manager"</h3>
+      <p>Clients used to ask "Do you have GPT-4?" Now they ask "DeepSeek V4.1 Flash or GLM-4.5 for my customer-service bot / code generation / long-doc summarization?" <strong>Our value shifted from "providing access" to "scenario-based selection + prompt optimization + cost optimization."</strong> My team maintains a weekly-updated <em>Scenario-Model Matching Matrix</em> based on OpenRouter, Artificial Analysis leaderboards — far higher margin than pure token reselling.</p>
+
+      <h3>2. GPU Rental: Inference Is the Real "Long Slope, Thick Snow"</h3>
+      <p>DeepSeek V4.1 Flash's CED architecture (20-layer causal encoder + 20-layer decoder), DSpark speculative decoding, 1M context — extreme demands on GPU memory bandwidth, NVLink, inference stack. <strong>Whoever delivers highest throughput, lowest latency on H100/H800, Moore Threads S6000/S180, Ascend 910B commands the highest rental yield per GPU.</strong> Our Xingchen Compute strategy: self-built inference optimization stack (vLLM + SGLang + kernel-level tuning), specialized for DeepSeek/Qwen/GLM families, achieving 30-50% higher single-GPU throughput vs. official Docker images.</p>
+
+      <h2>4. Risk Checklist: Don't Let "Overseas Dividend" Cloud Judgment</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Risk</th>
+            <th>Manifestation</th>
+            <th>Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Single-platform bias</strong></td>
+            <td>OpenRouter skews toward devs/early adopters, not enterprise</td>
+            <td>Track Together.ai, Fireworks.ai, Anyscale, Azure AI Foundry, AWS Bedrock concurrently</td>
+          </tr>
+          <tr>
+            <td><strong>Compliance &amp; data sovereignty</strong></td>
+            <td>EU AI Act, US export controls, data localization may restrict Chinese models in certain regions/sectors</td>
+            <td>Offer "compliant deployment packages": on-prem, data residency, GDPR/CCPA-ready API gateways</td>
+          </tr>
+          <tr>
+            <td><strong>Model commoditization</strong></td>
+            <td>DeepSeek, GLM, Qwen, Yi, MiniMax, Baichuan in same tier → inevitable price wars</td>
+            <td>Differentiate on "vertical fine-tuning + RAG appliance + agent workflows," not base models</td>
+          </tr>
+          <tr>
+            <td><strong>GPU supply uncertainty</strong></td>
+            <td>H100/H800 volatility, domestic GPU maturity, power/datacenter costs</td>
+            <td>Diversified compute: NVIDIA + Moore Threads + Ascend + self-built IDC; single-vendor dependency &lt; 40%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>5. Closing: The Veteran's "Why Not?" Moment</h2>
+      <p>35 weeks of overtaking isn't the finish line — it's the starting line. <strong>The real test: converting "usage leadership" into "commercial deployment leadership," producing irreplaceable case studies in enterprise RAG, agent workflows, multimodal productivity tools.</strong></p>
+      <p>Seven Gates Tech + Xingchen Compute's playbook is simple: <strong>Don't build models, don't hype concepts — only build the "last mile of model deployment" infrastructure</strong> — optimize inference engines, polish RAG pipelines, deliver on-prem solutions, help clients calculate ROI on every token.</p>
+      <p><strong>Why not?</strong> Because this path, we've walked before — from 1998's "last-mile logistics" in trade, to 2026's "last-mile inference" in AI. The essence is the same: deliver good products at good prices, steadily and reliably, into clients' hands.</p>
+
+      <p style="font-size:.9rem;color:var(--muted);text-align:center;">*Images generated with AI assistance (Kwai-Kolors/Kolors)* (×5)</p>
+    </div>
+    <nav class="prev-next">
+      <a href="post-2026-12-28-文旅欧洲古堡.html">← 上一篇：《古堡漫记：欧洲三城，三个下午的城堡与夕阳》</a>
+      <a href="blog.html">下一篇 →</a>
+    </nav>
+    <div class="post-footer">
+      <div class="tags">
+        <a href="search.html?q=DeepSeek">DeepSeek</a>
+        <a href="search.html?q=OpenRouter">OpenRouter</a>
+        <a href="search.html?q=API代理">API 代理</a>
+        <a href="search.html?q=模型出海">模型出海</a>
+        <a href="search.html?q=算力租賃">算力租賃</a>
+      </div>
+      發布時間: 2026-12-30
+    </div>
+    <div class="author-card">
+      <img src="hany-cover.webp" alt="鄭哥">
+      <h3>鄭哥</h3>
+      <p>26 年外貿老兵，做过中学教师、翻译、外贸。现搞七善门科技 + 星辰算力。</p>
+    </div>
+  </article>
+  <footer>小紅書同步連結 + 版權</footer>
+  <script>toggleLang</script>
+</body>
+</html>
