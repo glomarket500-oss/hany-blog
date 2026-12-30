@@ -126,6 +126,16 @@ var VICKY_CONTENT = {
       poster: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/pU0lp0LbQOs-poster.jpg",
       tags: { en: ["Sourcing"], zh: ["采购"] },
       article: "articles/pU0lp0LbQOs.html"
+    },
+    {
+      id: "2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig",
+      date: "2026-12-31",
+      title: { en: "2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig", zh: "2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig" },
+      desc: { en: "A sourcing record.", zh: "一条采购现场记录。" },
+      video: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-videos/2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig.mp4",
+      poster: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig-poster.jpg",
+      tags: { en: ["Sourcing"], zh: ["采购"] },
+      article: "articles/2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig.html"
     }
   ],
   articles: [
@@ -229,6 +239,14 @@ var VICKY_CONTENT = {
       date: "2026-12-31",
       href: "articles/pU0lp0LbQOs.html",
       title: { en: "pU0lp0LbQOs", zh: "pU0lp0LbQOs" },
+      excerpt: { en: "A sourcing record.", zh: "一条采购现场记录。" },
+      tag: { en: "Guide", zh: "实操指南" }
+    },
+    {
+      slug: "2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig",
+      date: "2026-12-31",
+      href: "articles/2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig.html",
+      title: { en: "2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig", zh: "2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig" },
       excerpt: { en: "A sourcing record.", zh: "一条采购现场记录。" },
       tag: { en: "Guide", zh: "实操指南" }
     }
