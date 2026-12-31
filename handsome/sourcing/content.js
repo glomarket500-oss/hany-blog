@@ -140,6 +140,14 @@ var VICKY_CONTENT = {
   ],
   articles: [
     {
+      slug: "gratitude-2026-new-year-2027",
+      date: "2026-12-31",
+      href: "articles/gratitude-2026-new-year-2027.html",
+      title: { en: "Grateful for 2026: Thank You for Your Trust, and Happy New Year 2027", zh: "感恩2026：谢谢您的信任，2027新年快乐" },
+      excerpt: { en: "On the last day of 2026, Vicky Yang thanks her clients for their trust and wishes everyone a better 2027.", zh: "2026年最后一天，Vicky 感恩客户信任，祝福2027更好，继续陪您把货稳稳送到。" },
+      tag: { en: "Year-End Letter", zh: "岁末来信" }
+    },
+    {
       slug: "smart-shower-bathtub-quote",
       date: "2026-12-29",
       href: "articles/smart-shower-bathtub-quote.html",
