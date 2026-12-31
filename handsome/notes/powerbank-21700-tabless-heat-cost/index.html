@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>瓦数之前是电芯：全极耳 21700 如何改写大功率充电宝的成本 · 涵哥（Alan）</title>
+<meta name="description" content="12月31日充电头网两条报道：16家企业布局21700全极耳电芯（57款汇总），一川INR21700-60PL实测内阻3.36mΩ、2C快充54分钟满电、8C放电容量仍6184mAh。本文从电芯工艺视角拆解大功率充电宝的热管理成本。">
+<link rel="canonical" href="https://www.gulangma.com/notes/powerbank-21700-tabless-heat-cost/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="瓦数之前是电芯：全极耳 21700 如何改写大功率充电宝的成本 · 涵哥（Alan）">
+<meta property="og:description" content="12月31日充电头网两条报道：16家企业布局21700全极耳电芯（57款汇总），一川INR21700-60PL实测内阻3.36mΩ、2C快充54分钟满电、8C放电容量仍6184mAh。本文从电芯工艺视角拆解大功率充电宝的热管理成本。">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/powerbank-21700-tabless-heat-cost-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/powerbank-21700-tabless-heat-cost/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<section class="story-hero dark">
+  <div class="wrap">
+    <p class="story-kicker"><span class="t-en">Notes · 2026 · 12 · Twelfth essay</span><span class="t-cn">笔记 · 2026 · 12 · 第十二篇</span></p>
+    <h1 class="story-title">
+      <span class="t-en">&quot;The Cell Before the Wattage: How Tabless 21700 Cells Rewrite High-Watt Power Bank Costs&quot;</span><span class="t-cn">&quot;瓦数之前是电芯：全极耳 21700 如何改写大功率充电宝的成本&quot;</span>
+    </h1>
+    <p class="story-dek"><span class="t-en">&quot;Two December 31 teardown reports show tabless 21700 cells hitting 3.36 mΩ and 8C discharge, which quietly changes who pays for heat in a 140W power bank&quot;</span><span class="t-cn">&quot;12 月 31 日两条拆解报告：全极耳 21700 电芯内阻低到 3.36mΩ、8C 放电容量仍超标称值。大功率充电宝的热管理账单，正在从外壳散热片移向电芯工艺本身。&quot;</span></p>
+    <p class="story-byline"><span class="t-en">Words / Alan Lin · 16</span><span class="t-cn">文 / Alan Lin · 16 岁</span></p>
+    <p class="story-time"><span class="t-en">Published 2026-12-31 15:20:00</span><span class="t-cn">发布于 2026-12-31 15:20:00</span></p>
+  </div>
+</section>
+<figure class="story-cover">
+  <img src="/assets-founder/powerbank-21700-tabless-heat-cost-cover.webp" alt="&quot;一只白色长方体充电宝立在米白绸缎布面上，旁边盘着一根黑色线缆&quot;" width="1600" height="1000" loading="eager">
+  <figcaption><span class="t-en">&quot;Cover · Cover&quot;</span><span class="t-cn">&quot;封面 · Cover · 2026-12-31 15:20:00&quot;</span><span class="cover-time">封面 · Cover · 2026-12-31 15:20:00</span></figcaption>
+</figure>
+<article class="story-body">
+  <div class="story-body-inner t-cn block"><p class="story-epigraph">今天是 2026 年 12 月 31 日，中午我在充电头网看到两条并排的报道，看完我把手里那台 100W 充电宝翻了个面，盯着底部的参数贴纸看了好一会儿。</p>
+<p class="story-lede">一条是《16 家企业布局 21700 全极耳电芯》：截至 12 月 30 日，电池交易网共汇总 **57 款 21700 全极耳电芯**，覆盖新能安、比克、合盛、长晟创新、亿纬锂能、鹏辉能源、海四达、LG 新能源、力神、村田、睿恩新能源、三星 SDI、长虹三杰、天鹏、允福亨、一川等 **16 个品牌**。容量覆盖 2500–8500mAh，其中 5000mAh 电芯数量最多（17 款），4000mAh（13 款）和 6000mAh（8 款）次之，三档合计占比约 67%。部分高功率型号放电电流超过 100A。</p>
+<p class="dropcap">另一条是一篇拆解报告《支持 12A 快充！一川 INR21700-60PL 全极耳电芯评测》：这款电芯标称容量 6000mAh、能量 21.6Wh、质量能量密度约 292Wh/kg，支持 **12A 最大充电电流（2C）、50A 持续放电电流**，交流内阻不高于 5mΩ——而实测满电内阻只有 **3.36mΩ**、空电内阻 2.62mΩ。2C（12A）充电下 54 分钟完全充满、25 分钟充入 80%；8C（48A）放电 7 分钟放出 6184mAh，依然超过标称 6000mAh。充电 30 分钟表面温度：0.2C 时约 24.9℃，2C 时约 45.8℃；放电 30 分钟：1C 时约 36.4℃，3C 时 60.6℃，5C 时 82.4℃，8C 时冲到 **111.1℃**。</p>
+<p>这两条新闻拼起来，我看到的不是「又有电芯发布了」，而是一笔正在被重算的账：**大功率充电宝的热管理成本，正从「外壳加散热片」移向「电芯工艺本身」**。我用自己的充电宝做对照，把这件事讲清楚。</p>
+<figure class="story-figure"><img src="/assets-founder/powerbank-21700-tabless-heat-cost-scene1.webp" alt="一排竖起来的圆柱形电芯，顶端是正极" loading="eager"><figcaption><span class="t-en">Cylindrical battery cells standing upright in a row, top terminals visible</span><span class="t-cn">一排竖起来的圆柱形电芯，顶端是正极</span></figcaption></figure>
+<h2 class="story-chapter"><span class="story-num">01</span><span>我桌上那台 100W 充电宝，热是怎么来的</span></h2>
+<p>先说我自己的东西。我桌上这台充电宝标着 100W 单口、20000mAh，去年买的。我拿它给轻薄本供电时，机身靠近 USB-C 口那一侧总是温的，不是烫，但能明显感觉到。冬天还好，夏天我根本不敢把它塞进电脑包里贴着笔记本放。</p>
+<p>以前我以为「发热 = 充电宝做工不行」，后来看多了拆解稿才知道，大功率充电宝的发热大头根本不在外壳工艺，而在**电芯内阻**。电芯内阻越大，同样电流下内部发热功率就越大（P=I²R）。我这款老充电宝用的是普通极耳卷绕电芯，内阻通常标称 15–25mΩ；而今天报道里那款全极耳 21700，实测只有 3.36mΩ。</p>
+<p>差距有多大？我拿自己的充电宝做一次粗算：如果它给笔记本跑 100W 输出，按电池端约 20V/5A 折算，电流在电芯内部大概要走 20A 左右（串联后折算），内阻按 20mΩ 算，电芯内部发热就有 8W 上下；要是换成 3.36mΩ 的全极耳电芯，同样电流下内部发热不到 2W。**6W 的差，就是「温温的」和「烫得不敢碰」的分界线。** 当然这只是数量级估算，不是实验室数据，我不拿它当结论。</p>
+<h2 class="story-chapter"><span class="story-num">02</span><span>全极耳为什么能把内阻压下来</span></h2>
+<p>今天报道里那句「全极耳结构，有助于缩短电流传输路径、降低内阻」是关键。我查了查资料，把它的原理理顺了：</p>
+<p>普通圆柱电芯（比如 18650/21700 传统款）的极耳只有一小片，从卷绕的电芯体中间或端部引出来。电流要从整卷的每一层汇集到那一片小极耳上，路径长、截面窄，等效内阻自然高。**全极耳的做法是把整个端面都变成「极耳」**——正极端面整圈导电、负极端面整圈导电，电流从任何一层到端面的路径都缩短到最短，截面也大得多。这就是内阻能压到 3mΩ 级的物理原因。</p>
+<p>报道里的实测数据验证了这条路：0.2C 放电放出 6301mAh（超标称），8C 放电仍放出 6184mAh，容量保持率几乎不随倍率掉；0.2C 到 8C 之间放电能量从 22.19Wh 平缓回落到 20.18Wh，「整体下降趋势平缓，没有出现大幅跳水」。这正是低内阻带来的「宽倍率稳定输出」——它意味着这台充电宝在 60W、100W、140W 输出时，电芯内部不会因为电流变大就额外发热跳升。</p>
+<p>我押的判断：**2027 年出货的 100W 以上大功率充电宝，大概率会批量换成全极耳 21700/21700 系电芯**，因为「100W 输出不烫手」这件事靠外壳散热片已经很难做到，只能靠电芯本身低内阻。成立条件：全极耳电芯价格随产能爬坡降到与普通极耳接近，且 57 款已汇总的电芯里能跑通新国标 3C 认证（今天已看到新能安 EP50P1、比克 B21700CB-45M、亿纬锂能 INR21700/50ML 三款先拿证）。反向信号：如果 2027 年主销的大功率型号仍普遍用普通极耳电芯 + 大散热片，说明全极耳的成本溢价还没被市场接受，我会收回这条押注，承认「热管理靠壳」仍是主流。</p>
+<h2 class="story-chapter"><span class="story-num">03</span><span>8C 放电 111℃：大倍率是给电动工具和无人机的，不是给充电宝的</span></h2>
+<p>今天报道里最扎眼的数字是 8C 放电 7 分钟表面冲到 **111.1℃**。这个数字我盯了很久，因为它是理解「大功率充电宝到底该用几 C」的钥匙。</p>
+<p>一川这款电芯的持续放电能力是 50A（对应约 8C），8C 在 25℃ 下 7 分钟就到 111℃。**如果把这颗电芯装进充电宝，让它在 111℃ 下连续跑 7 分钟，外壳和电芯都会受不了**——新国标 GB 47372-2026 的整机测试里，热滥用、析锂、外壳阻燃都卡着温度上限。</p>
+<p>所以我理解的是：这颗电芯的 **8C/111℃ 是「极限能力展示」，不是「常态工作区间」**。它真正的用武之地是电动工具（钻机、角磨机瞬时大电流）、无人机（短时高倍率）、机器人，这些场景电流大但持续时间短。放进充电宝做 100W/140W 输出，实际倍率大概在 1C–2C 之间（100W 输出对 21.6Wh 单颗，折算倍率并不高），落在 1C 放电 36.4℃、2C 充电 45.8℃ 的温和区——这才是充电宝的「设计点」。</p>
+<p>我把这个判断写成一条：**大功率充电宝宣传「支持 8C 放电」大概率是营销话术，真实设计点远低于 8C**。成立条件：厂家在规格书里同时给出「持续放电倍率」和「该倍率下表面温升上限」两个数，且温升上限 ≤60℃（新国标整机测试常见的温度红线）。反向信号：如果某款充电宝真按 8C 连续输出并宣称「温升可控」，我会去查它的散热结构（液冷/相变材料/风冷），因为传统被动散热在 111℃ 下撑不住，大概率是虚假标注。</p>
+<h2 class="story-chapter"><span class="story-num">04</span><span>2C 快充 54 分钟：自充速度的隐性账单</span></h2>
+<p>今天评测里还有一组数据值得单独说：**2C（12A）充电 54 分钟满电、25 分钟充入 80%**，而 0.5C 充电要 2 小时 31 分钟。充电倍率翻 4 倍，充电时间从 2.5 小时压到 54 分钟。</p>
+<p>这组数据对「大功率充电宝」有个容易被忽略的含义：**充电宝的「自充速度」和「输出功率」是两张不同的账单**。一台 140W 充电宝如果配的是 65W 输入，充满自己要近 3 小时；如果配 140W 输入，1 小时出头。消费者看宣传页只看到「140W 输出」，很少看到「自充只有 65W」——这跟充电头那篇笔记里「先对协议再谈瓦数」是同一类问题，只不过对象从充电器换成了充电宝本身。</p>
+<p>报道里这颗电芯支持 12A（2C）充电，意味着它被设计成可以接受高倍率自充。但对整机来说，**2C 充电 45.8℃ 的温升意味着充电宝在自充时也需要散热余量**——很多充电宝把散热设计全给了「输出侧」，自充侧反而没有大功率通路，结果就是「支持 100W 自充但只能跑 30W」。</p>
+<p>我押的判断：**2027 年 100W 以上充电宝的「自充功率」大概率成为规格表上的硬指标**，和「输出功率」并列，不再只宣传单向。成立条件：新国标整机测试把「输入侧温升」纳入抽查，或头部品牌在电商详情页主动并列标注「输出 X W / 自充 Y W」。反向信号：如果 2027 年主销型号仍只标「输出」、不标「自充」，说明消费者还没把这个指标当购买理由，厂家没有动力改。</p>
+<h2 class="story-chapter"><span class="story-num">05</span><span>从 57 款电芯看：电池竞赛的下一站是「能量密度 × 倍率的平衡」</span></h2>
+<figure class="story-figure"><img src="/assets-founder/powerbank-21700-tabless-heat-cost-scene2.webp" alt="一只白色长方形充电宝落在白色绸缎布面上，旁边一根黑色编织线盘出弧线" loading="eager"><figcaption><span class="t-en">A white rectangular power bank on white silk fabric, a black braided cable looping beside it</span><span class="t-cn">一只白色长方形充电宝落在白色绸缎布面上，旁边一根黑色编织线盘出弧线</span></figcaption></figure>
+<p>今天报道里还有个结构性信息：57 款全极耳电芯里，5000mAh 最多（17 款）、4000mAh 次之（13 款）、6000mAh 第三（8 款），三档合计约 67%。而材料体系「三元锂占据主导，同时有磷酸铁锂、磷酸锰铁锂与高镍混合体系、NCMA 四元锂」——这说明行业不是「一味冲高容量」，而是在**能量密度、倍率、循环寿命三者之间做平衡**。</p>
+<p>6000mAh 的 INR21700-60PL 质量能量密度约 292Wh/kg，比主流 5000mAh 款（约 260–270Wh/kg）高，但持续放电只有 50A；而报道里「部分高功率型号放电电流超过 100A」的款，容量往往压在 4000–5000mAh。这是典型的「大容量款倍率低、高倍率款容量小」的跷跷板。</p>
+<p>对充电宝来说，这个平衡点直接决定产品定位：**要 20000mAh+ 大容量 + 140W 输出的，大概率是「4 并 2 串」用高容量款；要 10000mAh + 200W 瞬时输出的，倾向用高倍率款**。我在 12 月 29 日那篇笔记里算过「多口分配」的账，今天这篇从电芯层面补上了另一半：**总功率是预算，而电芯的倍率能力决定了这份预算能不能兑现**。</p>
+<p>我押的判断：**2027 年高端大功率充电宝大概率会出现「双电芯体系」——同一品牌下，大容量款和高倍率款分两条产品线，用不同 21700 电芯，而不是一款电芯走天下**。成立条件：57 款电芯里已能看到清晰的两极分化（容量档 vs 倍率档），且品牌在宣传上开始区分「续航型」和「爆发型」。反向信号：如果某品牌用同一款高倍率电芯做全系（包括 20000mAh 大容量），且大容量款循环寿命明显缩短（&lt;500 次就掉到 80%），说明「一款电芯走天下」牺牲了循环，我会把这条押注改成「循环寿命才是下一个竞争点」。</p>
+<h2 class="story-chapter"><span class="story-num">06</span><span>我自己的结论：瓦数是结果，电芯是前提</span></h2>
+<p>把今天这两条报道和我自己的充电宝摆在一起，我最想说的其实是句大白话：**买大功率充电宝，别只看「多少瓦」，先看它用的是什么电芯**。</p>
+<p>电芯内阻（3.36mΩ 还是 20mΩ）、电芯体系（全极耳还是普通极耳）、电芯容量档（4000/5000/6000mAh）这三件事，决定了 100W 是「温和输出」还是「烫手输出」，决定了 2C 快充是「54 分钟满电」还是「2.5 小时」，也决定了「续航型」和「爆发型」你该选哪个。这些数字厂家一般不会写在宣传页第一屏，得去拆解稿、规格书、3C 证书里翻。</p>
+<p>今天充电头网那篇 57 款汇总里，我最在意的一句话其实是最后一段：**新能安 EP50P1、比克 B21700CB-45M、亿纬锂能 INR21700/50ML 三款电芯已获得充电宝新国标 3C 认证**。这意味着全极耳电芯已经跨过了「能进充电宝」的认证门槛，不再是电动工具/无人机的专利。当这颗 3.36mΩ 的电芯真的装进 20000mAh 的壳子里，我桌上那台「温温的」100W 充电宝，大概率就该换代了。</p>
+<p>文 / 涵哥（Alan）· 16 岁</p></div>
+</article>
+
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
