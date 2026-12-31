@@ -136,17 +136,19 @@ var VICKY_CONTENT = {
       poster: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig-poster.jpg",
       tags: { en: ["Sourcing"], zh: ["采购"] },
       article: "articles/2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig.html"
+    },
+    {
+      id: "fxBFs_sub_zh",
+      date: "2026-12-31",
+      title: { en: "fxBFs_sub_zh", zh: "fxBFs_sub_zh" },
+      desc: { en: "A sourcing record.", zh: "一条采购现场记录。" },
+      video: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-videos/fxBFs_sub_zh.mp4",
+      poster: "https://afeng-media-1455467655.cos.ap-guangzhou.myqcloud.com/vicky-images/fxBFs_sub_zh-poster.jpg",
+      tags: { en: ["Sourcing"], zh: ["采购"] },
+      article: "articles/fxBFs_sub_zh.html"
     }
   ],
   articles: [
-    {
-      slug: "gratitude-2026-new-year-2027",
-      date: "2026-12-31",
-      href: "articles/gratitude-2026-new-year-2027.html",
-      title: { en: "Grateful for 2026: Thank You for Your Trust, and Happy New Year 2027", zh: "感恩2026：谢谢您的信任，2027新年快乐" },
-      excerpt: { en: "On the last day of 2026, Vicky Yang thanks her clients for their trust and wishes everyone a better 2027.", zh: "2026年最后一天，Vicky 感恩客户信任，祝福2027更好，继续陪您把货稳稳送到。" },
-      tag: { en: "Year-End Letter", zh: "岁末来信" }
-    },
     {
       slug: "smart-shower-bathtub-quote",
       date: "2026-12-29",
@@ -255,6 +257,14 @@ var VICKY_CONTENT = {
       date: "2026-12-31",
       href: "articles/2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig.html",
       title: { en: "2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig", zh: "2026-12-31_06-外贸采购贸易__RbsFofxBFs_orig" },
+      excerpt: { en: "A sourcing record.", zh: "一条采购现场记录。" },
+      tag: { en: "Guide", zh: "实操指南" }
+    },
+    {
+      slug: "fxBFs_sub_zh",
+      date: "2026-12-31",
+      href: "articles/fxBFs_sub_zh.html",
+      title: { en: "fxBFs_sub_zh", zh: "fxBFs_sub_zh" },
       excerpt: { en: "A sourcing record.", zh: "一条采购现场记录。" },
       tag: { en: "Guide", zh: "实操指南" }
     }
