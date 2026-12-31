@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>&quot;2026年买充电器，先对协议再谈瓦数 · 涵哥（Alan）&quot;</title>
+<meta name="description" content="&quot;2026年充电器选购逻辑已经变了：协议匹配决定充电速度上限，温控和安全冗余决定它值不值。涵哥（Alan）用三档预算方案讲清楚先对协议再谈瓦数。&quot;">
+<link rel="canonical" href="https://www.gulangma.com/notes/charger-protocol-match-budget-2026/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="&quot;2026年买充电器，先对协议再谈瓦数 · 涵哥（Alan）&quot;">
+<meta property="og:description" content="&quot;2026年充电器选购逻辑已经变了：协议匹配决定充电速度上限，温控和安全冗余决定它值不值。涵哥（Alan）用三档预算方案讲清楚先对协议再谈瓦数。&quot;">
+<meta property="og:image" content="https://www.gulangma.com/assets-founder/charger-protocol-match-budget-2026-cover.webp">
+<meta property="og:url" content="https://www.gulangma.com/notes/charger-protocol-match-budget-2026/">
+<meta property="og:site_name" content="Alan Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets-founder/founder.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Alan Lin","givenName":"Alan","familyName":"Lin","jobTitle":"Founder","url":"https://www.gulangma.com/","worksFor":{"@type":"Organization","name":"HANDSOME"}}</script>
+</head>
+<body><header class="top">
+  <div class="wrap">
+    <a class="brand serif" href="/">Alan Lin<span>.</span></a>
+    <nav class="main" id="siteNav">
+      <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+      <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+      <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+      <a href="/notes/" class="on"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+      <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="langbtn" id="langBtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="siteNav" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="wrap article">
+  <p class="meta"><span class="t-en">Notes · 2026 · 12</span><span class="t-cn">笔记 · 2026 · 12</span></p>
+  <p class="story-time"><span class="t-en">Published 2026-12-31 09:55:00</span><span class="t-cn">发布于 2026-12-31 09:55:00</span></p>
+  <h1 class="serif"><span class="t-en">&quot;The 2026 Charger Buyer's Rule: Match the Protocol Before the Wattage&quot;</span><span class="t-cn">&quot;2026年买充电器，先对协议再谈瓦数&quot;</span></h1>
+  <p class="dek"><span class="t-en">&quot;A budget-tier rule for chargers: protocol matching, temperature, and safety margin come before the number printed on the brick&quot;</span><span class="t-cn">&quot;预算党买充电器，先把协议对上，再看瓦数够不够&quot;</span></p>
+  <div class="body">
+    <p>今天是 2026 年 12 月 31 日。早上八点多，我在「机型实测站」看到一篇标题很直白的稿子——《手机充电器怎么选？2026 年按预算和人群推荐三档方案，协议匹配才是关键》。稿子里有句话我盯了很久：**2026 年氮化镓充电器渗透率已超 75%，但很多用户还在犯一个错误——把充电器的最高瓦数当成手机能跑到的充电速度。**</p>
+    <p>这句话戳中我。我自己桌上就躺着两颗充电头，一颗标着 120W，一颗标着 65W，可给同一台手机充，速度差远没有 120 对 65 那么夸张。问题从来不在瓦数，而在协议。今天我借着这篇稿子，把「先对协议，再谈瓦数」这个顺序从头捋一遍。</p>
+    <p>![一只白色充电器插在墙面的插座面板上，右侧一个深色接口向下拖出白色线缆|A white wall charger plugged into a wall socket panel, with a cable running down](charger-protocol-match-budget-2026-scene1.webp)</p>
+    <p>## 01 瓦数不是第一顺位，协议才是</p>
+    <p>稿子里的核心结论是这样的：一台标称 120W 快充的手机，如果接的是一只只支持通用 PD 协议的 65W 充电器，实际充电速度由手机端兼容的那个协议档位来决定，大概率跑不到 65W，更不用说 120W。反过来，一台只吃通用 PD/PPS 的手机，你给它配一只 240W 的氮化镓头，它也只会在自己支持的那个档位上停下来。</p>
+    <p>这不是谁在吓人。USB-C 充电的协商逻辑本来就是「充电器列它支持的档位，设备选它能吃的那个」，取交集，谁低听谁的。瓦数是充电器能力的上限，不是它承诺给你的结果。</p>
+    <p>所以我给自己定了一条规矩：**买之前先查手机支持什么协议，再查充电器覆盖不覆盖那个协议，最后才看瓦数够不够。**这条规矩今天就能用，不用等新机。</p>
+    <p>## 02 渗透率 75% 之后，选购逻辑换了</p>
+    <p>稿子给了一个我没想到的数字：**2026 年氮化镓充电器渗透率已超 75%。**这个数字的意思是，市面上大部分充电器已经是氮化镓方案，体积小、效率高、发热低——这些当年是卖点，现在成了「默认配置」。卖点没了，厂商就开始找新的差异点：协议匹配、温控、安全冗余。</p>
+    <p>我看懂了。三年前大家比「谁家瓦数大」，比的是纸面数字；现在渗透率上去了，比的是「谁家能把协议配明白、谁家温控稳、谁家安全冗余够」。对消费者是好事，因为这几个维度都是真实使用里能感知的。</p>
+    <p>但这里有个坑：**协议、温控、安全冗余都不是看参数表就能判断的。**协议要对着你的手机查，温控要看实测和口碑，安全冗余要看认证和电路设计。参数表只会写「支持 PD3.1、QC、PPS」，不会写「这台手机跑到第几档」。</p>
+    <p>## 03 三档预算方案，我照着对了一遍</p>
+    <p>稿子给了三档推荐。我不照着买，但我要用自己的逻辑把它验一遍。</p>
+    <p>**第一档，单设备够用档。**图拉斯小冰块 2026 款 60W 套装，198 元，PD 协议、南芯氮化镓方案、100-240V 宽幅电压。这个档位的判断是对的：如果你只给一部手机充电，65W 单口就够，重点是把协议对上，不是追瓦数。私有协议机型（比如国产 120W 快充）优先选原厂或授权方案，通用 PD/PPS 机型选覆盖对应协议的 65W 氮化镓即可。</p>
+    <p>**第二档，多设备留冗余档。**100W 以上大功率氮化镓。这个档位的逻辑也成立：同时给手机、平板、笔记本充电，65W 单口不够分，100W 以上才能保证每个口分到足够功率。但这里我要提醒一句——多口同时用的时候，总功率是动态分配的，不是每个口都吃 100W。</p>
+    <p>**第三档，车载出行档。**带温监 + CCC 认证车载充电器。这一档我最认同：12-24V 宽幅电压兼容、过压保护（GB4943 标准可防电压波动烧毁）、CCC 认证，三个条件缺一不可。2026 年起无 CCC 认证产品禁售，这个「禁售」是把安全冗余从可选变成了必选。</p>
+    <p>这里我得说清楚一个容易被忽略的点：**「CCC 认证」不是一个抽象的好感词，它是可以查的。**认证证书上会写产品名称、认证委托人、生产企业和证书编号，依据的是 GB 17625.1、GB 4943.1、GB/T 9254.1 这些具体标准。你拿着证书编号去查，能查到型号对应的输入规格、输出档位，比如某款 240W 氮化镓充电器就写了 100-120V~ 3.1A 以及 200-240V~ 1.56A 宽幅输入，输出从 5V3A 一路到 48V5A。**这些是公开可核验的事实，不是商家话术。**所以车载充电器我建议直接查认证，别只看电商页面写的「多重保护」。</p>
+    <p>## 04 协议匹配的真正代价：线材也在里面</p>
+    <p>稿子的 FAQ 里有个问答我看了三遍：「65W 氮化镓充电器能给 120W 快充手机用吗？充电会变慢吗？」答案是：能用，但速度取决于协议匹配。如果你手机是私有协议 120W 快充，充电器只支持通用 PD/PPS，实际充电功率由手机端兼容的 PD/PPS 档位决定，大概率跑不到 120W，但比普通慢充还是快不少。</p>
+    <p>这里我要补一个稿子没细说的坑：**协议匹配不止是「充电器对手机」，还有「线材对充电器」。**我踩过。一根不支持 PD 通信的老 USB-A 线，接在 65W 氮化镓头上，手机屏幕上大概率只显示「正在充电」而不是「超级快充」——因为 CC 引脚那套协商根本没进行，充电器只能降档到 5V 慢充。这就是典型的「头对了、线拖后腿」。</p>
+    <p>![一只白色多口充电器放在白色褶皱织物上，侧面三个接口并排，顶部密集分布磁吸触点|A white multi-port charger on wrinkled white fabric, three side ports and dense magnetic contacts on top](charger-protocol-match-budget-2026-scene2.webp)</p>
+    <p>所以「先对协议再谈瓦数」要完整说，其实是三样东西对：充电器对手机、线材对充电器、插头对插座。缺一环，瓦数就只是纸上数字。</p>
+    <p>## 05 概率判断：这条规矩大概率会成立，也大概率有反例</p>
+    <p>按我的写作规矩，涉及趋势我必须给出判断、成立条件和反向信号。关于「先对协议再谈瓦数」，我的判断是：</p>
+    <p>**大概率会成立。**因为氮化镓渗透率已经超过 75%，瓦数差异化的空间被压缩，厂商只能往协议匹配、温控、安全冗余这些真实使用维度去找差异。消费者端的感知也会越来越清晰——当每个人都被「120W 头充不出 120W」教育过一次，选购逻辑就会从看瓦数转向看匹配。</p>
+    <p>**成立条件：**协议匹配的信息门槛不能太高。也就是说，充电器厂商和媒体得把「支持哪些协议、手机端能跑到第几档」说清楚，消费者才有办法对。如果信息还是一团乱麻，大家就只能继续看瓦数。</p>
+    <p>**反向信号：**如果出现「某品牌私有协议机型，配非原厂充电器也能跑满原厂最高快充档位」这样的新进展，我的判断就要打问号——因为那意味着私有协议壁垒被打破了，通用 PD/PPS 就能覆盖更多机型，协议匹配的重要性反而会下降。目前我没看到这个信号，私有协议机型仍然需要原厂或授权方案才能跑满。</p>
+    <p>**大概率不会成立的部分：**「瓦数完全没用」这个极端结论。瓦数仍然是安全冗余的基础，也是多设备场景下「够不够分」的决定因素。你带三台设备出门，65W 就是不够，100W 就是够。只是它不再是唯一标准。</p>
+    <p>## 06 回到我的桌面</p>
+    <p>我低头看了看自己桌上那两颗充电头。120W 那颗是私有协议机型配的，65W 那颗是通用 PD 机型配的。以前我以为自己「一高一低」很聪明，现在按稿子的逻辑重新想：真正对的配置，应该是「每台设备配一只协议对得上的充电器」，而不是「有一只大瓦数头就能通吃」。</p>
+    <p>2026 年，我大概率不会再去追「更大的数字」。我会先把每台设备的协议查清楚，把线材换成支持对应档位的，再把安全冗余（认证、温控、过压保护）放在瓦数前面。这个顺序，我今年先这么定下来。</p>
+    <p>文 / 涵哥（Alan）· 16 岁</p>
+  </div>
+  
+</div>
+<div class="wrap" style="padding-bottom:70px">
+  <div class="cta" style="margin-top:0">
+    <a class="btn btn-solid" href="/contact/"><span class="t-en">Talk to me</span><span class="t-cn">联系我</span></a>
+    <a class="btn btn-ghost" href="/notes/"><span class="t-en">All notes</span><span class="t-cn">全部笔记</span></a>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand serif" href="/">Alan Lin</a>
+        <p><span class="t-en">Sixteen. Building consumer brands and software for global markets. HANDSOME, LUMIKEY and XINGCHEN are the first three ventures.</span><span class="t-cn">十六岁。做面向全球市场的消费品牌与软件。HANDSOME、LUMIKEY 与 XINGCHEN 是前三个项目。</span></p>
+      </div>
+      <div>
+        <h4><span class="t-en">Site</span><span class="t-cn">站点</span></h4>
+        <a href="/"><span class="t-en">Home</span><span class="t-cn">首页</span></a>
+        <a href="/about/"><span class="t-en">About</span><span class="t-cn">关于</span></a>
+        <a href="/ventures/"><span class="t-en">Ventures</span><span class="t-cn">项目</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+      <div>
+        <h4><span class="t-en">Elsewhere</span><span class="t-cn">别处</span></h4>
+        <a href="/handsome/"><span class="t-en">HANDSOME — phone cases</span><span class="t-cn">HANDSOME — 手机壳</span></a>
+        <a href="https://lumikeyskin.com/" target="_blank" rel="noopener"><span class="t-en">LUMIKEY — cosmetics OEM/ODM</span><span class="t-cn">LUMIKEY — 化妆品 OEM/ODM</span></a>
+        <a href="https://xingchenovo.com" target="_blank" rel="noopener"><span class="t-en">XINGCHEN — AI content software</span><span class="t-cn">XINGCHEN — AI 内容软件</span></a>
+        <a href="/notes/"><span class="t-en">Notes</span><span class="t-cn">笔记</span></a>
+        <a href="/contact/"><span class="t-en">Contact</span><span class="t-cn">联系</span></a>
+      </div>
+    </div>
+    <div class="copy">
+      <span><span class="t-en">© 2026 Alan Lin. All rights reserved.</span><span class="t-cn">© 2026 Alan Lin。保留所有权利。</span></span>
+      <span><span class="t-en">Built for the long term.</span><span class="t-cn">为长期而做。</span></span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleLang(){
+  var cn = document.body.classList.toggle('lang-cn');
+  document.getElementById('langBtn').textContent = cn ? 'EN' : '中文';
+  try { localStorage.setItem('alan-lang', cn ? 'cn' : 'en'); } catch(e) {}
+}
+function toggleMenu(force){
+  var h = document.querySelector('header.top');
+  if (!h) return;
+  var open = (typeof force === 'boolean') ? force : !h.classList.contains('nav-open');
+  h.classList.toggle('nav-open', open);
+  var b = document.getElementById('menuBtn');
+  if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function(e){
+  if (!e.target.closest('header.top')) toggleMenu(false);
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') toggleMenu(false);
+});
+document.querySelectorAll('#siteNav a').forEach(function(a){
+  a.addEventListener('click', function(){ toggleMenu(false); });
+});
+try {
+  if (localStorage.getItem('alan-lang') === 'cn') {
+    document.body.classList.add('lang-cn');
+    document.getElementById('langBtn').textContent = 'EN';
+  }
+} catch(e) {}
+/* cursor stars: desktop / fine pointer only */
+(function(){
+  try {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.__starTrail) return;
+    window.__starTrail = true;
+    var lead = document.createElement('span');
+    lead.className = 'star-cursor'; lead.textContent = '✦';
+    document.body.appendChild(lead);
+    var colors = ['#ffd43b', '#ff5a1f', '#8ed1fc', '#ffb7c5'];
+    var tx = 0, ty = 0, lx = 0, ly = 0, active = false, last = 0;
+    document.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      if (!active) { lx = tx; ly = ty; active = true; lead.classList.add('on'); }
+      var now = performance.now();
+      if (now - last < 32) return;
+      last = now;
+      if (document.querySelectorAll('.star-trail').length > 24) return;
+      var s = document.createElement('span');
+      s.className = 'star-trail'; s.textContent = '✦';
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      s.style.color = colors[Math.floor(Math.random() * colors.length)];
+      s.style.fontSize = (12 + Math.random() * 9) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+      s.style.setProperty('--dy', (-6 - Math.random() * 30) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+      document.body.appendChild(s);
+      s.addEventListener('animationend', function(){ s.remove(); });
+    }, { passive: true });
+    document.addEventListener('mouseout', function(e){
+      if (!e.relatedTarget) { active = false; lead.classList.remove('on'); }
+    });
+    (function loop(){
+      if (active) {
+        lx += (tx - lx) * 0.18; ly += (ty - ly) * 0.18;
+        lead.style.transform = 'translate(' + lx + 'px,' + ly + 'px) translate(-50%,-50%)';
+      }
+      requestAnimationFrame(loop);
+    })();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
