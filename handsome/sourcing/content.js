@@ -448,6 +448,23 @@ var VICKY_CONTENT = {
         "en": "Experience",
         "zh": "经验分享"
       }
+    },
+    {
+          "slug": "happy-new-year-2027-serve-you-better",
+          "date": "2027-01-01",
+          "href": "articles/happy-new-year-2027-serve-you-better.html",
+          "title": {
+                "en": "Happy New Year 2027: A New Year, and Our Promise to Serve You Better",
+                "zh": "2027新年快乐：新的一年，我们承诺把每一件事做得更好"
+          },
+          "excerpt": {
+                "en": "New Year wishes for 2027 and our promise: meticulous service for every client, featured products, and two pillars of trade from physical goods to technology solutions.",
+                "zh": "2027新年祝福与我们的承诺：一丝不苟服务每个客户，推出主推产品，从实物贸易到技术贸易。"
+          },
+          "tag": {
+                "en": "New Year Letter",
+                "zh": "新年信"
+          }
     }
   ]
 };
